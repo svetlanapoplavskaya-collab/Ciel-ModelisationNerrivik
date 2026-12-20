@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz de révision 3 — Séances 10 à 12</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#d9dde4;--accent:#1f6feb;--ok:#1a7f37;--ko:#c4161c;--okbg:#e9f6ec;--kobg:#fdecec;--bg:#f6f7f9}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+header{background:#0f2a4a;color:#fff;padding:22px 20px}header h1{margin:0 0 4px;font-size:1.45rem}header p{margin:0;opacity:.85}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding:10px 16px}
+.prog{flex:1;height:8px;background:#e8ebf0;border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.score{font-weight:600;white-space:nowrap}
+.q{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.tag{display:inline-block;font-size:.75rem;color:var(--accent);background:#eaf1fd;border-radius:10px;padding:2px 8px;margin-bottom:6px}
+.q h2{font-size:1.02rem;margin:0 0 10px}.q h2 b{color:var(--muted);font-weight:600;margin-right:4px}
+.fig{margin:4px 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+.opts button:hover{border-color:var(--accent)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok)}.opts button.ko{background:var(--kobg);border-color:var(--ko)}
+.opts button[disabled]{cursor:default}
+.exp{display:none;margin-top:10px;padding:10px 12px;border-left:4px solid var(--ok);background:#fafbfc;border-radius:4px}
+.exp.ko{border-left-color:var(--ko)}.exp strong{display:block;margin-bottom:2px}
+#fin{display:none;text-align:center;background:#fff;border:2px solid var(--accent);border-radius:12px;padding:20px;margin:24px 0}
+#fin h2{margin:0 0 6px}.btn{all:unset;cursor:pointer;background:var(--accent);color:#fff;border-radius:8px;padding:10px 18px;font-weight:600;margin-top:10px;display:inline-block}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 0 40px}
+@media print{.bar,.btn{display:none}.exp{display:block!important}}
+</style></head><body>
+<header><div class="wrap"><h1>Quiz de révision 3 — Séances 10 à 12</h1><p>Document de présentation, oral, Git et GitHub</p></div></header>
+<div class="bar"><div class="wrap"><div class="prog"><i id="pg"></i></div><div class="score" id="sc">0 / 15</div></div></div>
+<main class="wrap">
+<p style="margin-top:16px">Clique sur la réponse qui te paraît juste. La correction et l'explication s'affichent tout de suite. Le score final apparaît en bas quand tu as répondu à toutes les questions.</p>
+<div id="quiz"></div>
+<div id="fin"><h2 id="fint"></h2><p id="finp"></p><span class="btn" onclick="start()">Recommencer (réponses mélangées)</span></div>
+</main>
+<footer>BTS CIEL 1re année · Mission Nerrivik · Quiz de révision</footer>
+<script>
+const Q=[{"t": "Séance 10", "q": "Quelle est la différence entre le document d'analyse et le document de présentation ?", "o": ["Le document d'analyse est lu ; la présentation est regardée pendant l'oral", "Ce sont deux noms pour le même document", "La présentation contient plus de texte que le document d'analyse", "Le document d'analyse ne contient aucun diagramme"], "e": "Le document d'analyse est complet et se lit seul. La présentation accompagne la parole : peu de texte, une idée par diapositive.", "s": ""}, {"t": "Séance 10", "q": "Quel est le meilleur titre de diapositive ?", "o": ["« Une unité centrale relie 10 sous-ensembles »", "« Diagramme 4 »", "« BDD »", "« Partie 3 »"], "e": "Un titre-message dit ce qu'il faut retenir de la diapositive. « Diagramme 4 » ne dit rien au public.", "s": ""}, {"t": "Séance 10", "q": "Combien d'idées principales par diapositive ?", "o": ["Une seule", "Trois au minimum", "Autant que possible pour gagner du temps", "Peu importe"], "e": "Une diapositive = un message. Si on a deux messages, on fait deux diapositives.", "s": ""}, {"t": "Séance 10", "q": "Une diapositive contient 12 lignes de texte en police 14. Que faire ?", "o": ["Garder quelques mots-clés en gros caractères et dire le reste à l'oral", "Réduire encore la police pour tout faire tenir", "Lire les 12 lignes au public", "Ajouter une treizième ligne de résumé"], "e": "Le public ne peut pas lire et écouter en même temps. Les détails vont dans la parole ou dans le document d'analyse.", "s": ""}, {"t": "Séance 10", "q": "À quoi sert le storyboard ?", "o": ["À dessiner rapidement le plan des diapositives avant de les réaliser", "À rédiger le document d'analyse", "À noter l'oral", "À choisir les couleurs du thème"], "e": "Sur une feuille pliée en 8, on dessine chaque diapositive : titre-message, diagramme montré, qui parle. On voit tout de suite si l'histoire tient debout.", "s": ""}, {"t": "Séance 11", "q": "Pour un oral de 3 minutes, quelle structure suivre ?", "o": ["Le besoin, ce qu'on a analysé (diagrammes choisis), puis une conclusion", "Montrer tous les diagrammes un par un, sans conclusion", "Lire le document d'analyse", "Commencer par les questions du jury"], "e": "En 3 minutes, on raconte une histoire : quel problème, ce qu'on a trouvé, ce qu'on retient. On choisit les diagrammes qui portent le message.", "s": ""}, {"t": "Séance 11", "q": "Le jury pose une question dont vous ne connaissez pas la réponse. Que faire ?", "o": ["Le dire honnêtement, donner ce que l'on sait et proposer de vérifier", "Inventer une réponse avec assurance", "Ne rien répondre et passer à la diapositive suivante", "Demander au binôme voisin"], "e": "Reconnaître une limite est une compétence professionnelle. On peut reformuler la question, répondre sur ce que l'on sait, puis dire comment on trouverait le reste.", "s": ""}, {"t": "Séance 11", "q": "À quoi sert la grille d'observation pendant les oraux ?", "o": ["À donner un retour précis selon des critères connus à l'avance", "À classer les binômes du meilleur au pire", "À recopier le texte des diapositives", "À chronométrer seulement"], "e": "La grille rend le retour objectif : tenue du temps, titres-messages, diagrammes justes, réponse aux questions. Chacun en tire une action d'amélioration.", "s": ""}, {"t": "Séance 12", "q": "Quelle phrase est juste ?", "o": ["Git est un logiciel de gestion de versions ; GitHub est un site qui héberge des dépôts Git", "Git et GitHub sont le même logiciel", "GitHub fonctionne sans Git", "Git ne fonctionne qu'avec Internet"], "e": "Git tourne sur ton ordinateur, même sans Internet. GitHub sert à partager et relire le code en ligne.", "s": ""}, {"t": "Séance 12", "q": "Que fait la commande git add capteur.cpp ?", "o": ["Elle place le fichier dans l'index : il entrera dans le prochain commit", "Elle envoie le fichier sur GitHub", "Elle crée une nouvelle branche", "Elle enregistre une version dans l'historique"], "e": "add prépare (index), commit enregistre (dépôt local), push partage (GitHub).", "s": ""}, {"t": "Séance 12", "q": "Tom a fait git commit mais pas git push. Léa fait git pull. Récupère-t-elle le travail de Tom ?", "o": ["Non : le commit n'existe que sur l'ordinateur de Tom", "Oui, le commit est automatiquement sur GitHub", "Oui, mais seulement le lendemain", "Non, car Léa doit d'abord faire git add"], "e": "Un commit reste dans le dépôt local tant qu'il n'a pas été poussé. pull lit GitHub, où le commit n'est pas encore arrivé.", "s": ""}, {"t": "Séance 12", "q": "Pourquoi travaille-t-on sur une branche plutôt que directement sur main ?", "o": ["Pour que main reste toujours une version qui fonctionne pendant qu'on développe", "Parce que main est en lecture seule sur GitHub", "Pour aller plus vite à la compilation", "Pour éviter de faire des commits"], "e": "La branche isole le travail en cours. Elle revient dans main par une fusion, souvent après relecture dans une pull request.", "s": ""}, {"t": "Séance 12", "q": "Quand Git signale-t-il un conflit pendant une fusion ?", "o": ["Quand les deux branches ont modifié les mêmes lignes d'un fichier", "À chaque fusion, toujours", "Quand un fichier a été ajouté", "Quand le message de commit est trop long"], "e": "Git fusionne seul les modifications à des endroits différents. Sur les mêmes lignes, il ne peut pas choisir : on garde la bonne version et on supprime les marqueurs &lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt;.", "s": ""}, {"t": "Séance 12", "q": "Une version v1.0.0 est livrée. On corrige un bug sans rien ajouter. Quel est le nouveau numéro ?", "o": ["v1.0.1", "v1.1.0", "v2.0.0", "v1.0.0-bis"], "e": "MAJEUR.MINEUR.CORRECTIF : une correction augmente le dernier chiffre ; une nouvelle fonction compatible, le deuxième ; un changement incompatible, le premier.", "s": ""}, {"t": "Séance 12", "q": "Dans un projet Scrum avec GitHub, à quoi correspond souvent la Definition of Done d'une user story ?", "o": ["Une pull request relue par un camarade, qui compile, testée et fusionnée dans main", "Un commit sur sa branche, même non poussé", "Une carte déplacée dans « En cours »", "Un message dans le daily"], "e": "La story est terminée quand son code est relu, testé et intégré dans main : elle peut alors entrer dans l'incrément du sprint.", "s": ""}];
+let done=0,good=0;
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function upd(){document.getElementById('sc').textContent=good+' / '+Q.length;document.getElementById('pg').style.width=(100*done/Q.length)+'%';
+ if(done===Q.length){const f=document.getElementById('fin');f.style.display='block';const p=Math.round(100*good/Q.length);
+ document.getElementById('fint').textContent='Score : '+good+' / '+Q.length+' ('+p+' %)';
+ document.getElementById('finp').textContent=p>=80?'Très bien, tu es prêt(e). Relis les explications des erreurs.':p>=50?'Bonne base. Reprends dans les fiches de séance les thèmes des questions ratées.':'Reprends les cours et les corrigés des séances, puis refais le quiz.';
+ f.scrollIntoView({behavior:'smooth'})}}
+function start(){done=0;good=0;document.getElementById('fin').style.display='none';const z=document.getElementById('quiz');z.innerHTML='';
+ Q.forEach((q,k)=>{const d=document.createElement('section');d.className='q';
+  d.innerHTML='<span class="tag">'+q.t+'</span><h2><b>'+(k+1)+'.</b>'+q.q+'</h2>'+(q.s?'<div class="fig">'+q.s+'</div>':'')+'<div class="opts"></div><div class="exp"></div>';
+  const o=d.querySelector('.opts'),e=d.querySelector('.exp');
+  shuf(q.o.map((txt,i)=>({txt,i}))).forEach(x=>{const b=document.createElement('button');b.textContent=x.txt;b.dataset.i=x.i;
+   b.onclick=()=>{o.querySelectorAll('button').forEach(y=>{y.disabled=true;if(y.dataset.i==='0')y.classList.add('ok')});
+    const r=x.i===0;if(!r)b.classList.add('ko');done++;if(r)good++;
+    e.className='exp'+(r?'':' ko');e.innerHTML='<strong>'+(r?'Juste !':'Pas tout à fait.')+'</strong>'+q.e;e.style.display='block';upd()};
+   o.appendChild(b)});z.appendChild(d)});upd();window.scrollTo(0,0)}
+start();
+</script></body></html>
