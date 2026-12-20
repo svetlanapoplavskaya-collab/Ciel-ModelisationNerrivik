@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 8 — Diagramme de déploiement</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-8--diagramme-de-déploiement">Séance 8 — Diagramme de
+déploiement</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait dessiner un diagramme de
+déploiement : matériels, systèmes d'exploitation, fichiers déployés et
+liens nommés par leur protocole.</p>
+<p><strong>Prérequis</strong> : BDD (séance 7), notions de réseau
+(Wi-Fi, HTTP, liaison série). <strong>Matériel</strong> : tableau, fiche
+d’exercices élève imprimée.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–15 min</td>
+<td>Cours</td>
+<td>Rôle, éléments (nœud, environnement, artefact, chemin de
+communication), exemple de la station météo</td>
+</tr>
+<tr class="even">
+<td>15–20 min</td>
+<td>Cours</td>
+<td>Démarche et erreurs fréquentes</td>
+</tr>
+<tr class="odd">
+<td>20–25 min</td>
+<td>Exercice 8.1</td>
+<td>Classer : matériel, logiciel ou liaison ?</td>
+</tr>
+<tr class="even">
+<td>25–30 min</td>
+<td>Exercice 8.2</td>
+<td>Associer chaque élément à sa notation</td>
+</tr>
+<tr class="odd">
+<td>30–45 min</td>
+<td>Exercice 8.3</td>
+<td>Déploiement du tableau de bord sur la fiche élève</td>
+</tr>
+<tr class="even">
+<td>45–60 min</td>
+<td>Correction</td>
+<td>Au tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-à-quoi-sert-le-diagramme-de-déploiement-">1. À quoi sert le
+diagramme de déploiement ?</h3>
+<p>C'est un diagramme <strong>UML</strong>. Il montre <strong>sur quel
+matériel s'exécute chaque logiciel</strong> et <strong>comment les
+matériels communiquent</strong>. Il répond aux questions de
+l'administrateur réseau : quoi installer, où, et par quel réseau.</p>
+<h3 id="2-les-éléments">2. Les éléments</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Notation</th>
+<th>Exemple (station météo)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nœud matériel</td>
+<td>Cube 3D «device»</td>
+<td>Passerelle (Raspberry Pi)</td>
+</tr>
+<tr class="even">
+<td>Environnement d'exécution</td>
+<td>Nœud «executionEnvironment» dessiné dans le device</td>
+<td>Linux</td>
+</tr>
+<tr class="odd">
+<td>Artefact</td>
+<td>Rectangle «artifact» dans son nœud</td>
+<td>firmware.bin, base_mesures</td>
+</tr>
+<tr class="even">
+<td>Lien de communication</td>
+<td>Trait plein <strong>sans flèche</strong>, nommé par le support ou le
+protocole</td>
+<td>LoRa, 4G / HTTPS</td>
+</tr>
+</tbody>
+</table>
+<p>Variante : un artefact dessiné hors de son nœud lui est relié par une
+flèche pointillée «deploy».</p>
+<h3 id="3-exemple--une-station-météo-connectée">3. Exemple : une station
+météo connectée</h3>
+<p><img src="img/s08_1.png"
+alt="Les logiciels de la station météo sont répartis sur 4 matériels (déploiement d&#39;une station météo connectée)" /></p>
+<p>Lire le diagramme : le firmware tourne sur la station ; les mesures
+partent en LoRa vers la passerelle, qui les relaie en 4G vers le serveur
+; le serveur les stocke et les sert en HTTPS à l'application du
+smartphone.</p>
+<h3 id="4-la-démarche">4. La démarche</h3>
+<ol type="1">
+<li>Lister les matériels qui exécutent du logiciel (ils viennent du BDD
+et du contexte).</li>
+<li>Pour chacun, son système d'exploitation s'il en a un.</li>
+<li>Placer chaque programme, base de données ou page web dans le nœud où
+il s'exécute.</li>
+<li>Relier les nœuds qui communiquent directement et écrire le
+protocole.</li>
+</ol>
+<h3 id="5-erreurs-fréquentes">5. Erreurs fréquentes</h3>
+<ul>
+<li>Relier deux nœuds qui ne communiquent pas directement (passer par
+l'intermédiaire).</li>
+<li>Mettre un artefact sur le mauvais nœud (la base de données sur le
+smartphone).</li>
+<li>Oublier le protocole sur un lien.</li>
+<li>Dessiner des composants sans logiciel (un capteur simple n'est pas
+un nœud).</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Cube = matériel ; dedans, le système d'exploitation et les fichiers
+déployés ; traits sans flèche nommés par le protocole.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d’exercices élève imprimée, en binôme.</p>
+<p><strong>Exercice 8.1 — Nœud, environnement ou artefact ? (5
+min)</strong> Classer : Raspberry Pi 5 · Raspberry Pi OS · journal.db ·
+tablette · Android · serveur_web · modem Iridium · PostgreSQL · site_web
+· api_reception.</p>
+<p><strong>Exercice 8.2 — Quel protocole sur quel lien ? (5
+min)</strong> Associer chaque lien à son support ou protocole : Wi-Fi /
+HTTP · série USB · Iridium SBD · HTTPS (Internet).</p>
+<ol type="1">
+<li>Raspberry Pi du tableau de bord ↔︎ tablette de l'équipage.</li>
+<li>Raspberry Pi ↔︎ modem satellite.</li>
+<li>Modem satellite ↔︎ serveur de l'association à terre.</li>
+<li>Serveur à terre ↔︎ PC d'une classe partenaire.</li>
+</ol>
+<p><strong>Exercice 8.3 — Déploiement du tableau de bord (15
+min)</strong> Sur la fiche élève, compléter le diagramme préparé (nœuds
+déjà placés) : le Raspberry Pi du tableau de bord (Linux ; service
+d'acquisition, base SQLite journal.db, serveur web, service de
+transmission), la tablette de l'équipage (navigateur), le modem Iridium,
+le serveur de l'association à terre (Linux ; API de réception, base
+PostgreSQL, site web) et le PC d'une classe partenaire (navigateur).
+Nommer chaque lien.</p>
+</main></body></html>

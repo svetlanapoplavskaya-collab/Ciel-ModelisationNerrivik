@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 7 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-7--diagrammes-de-blocs-bdd-et-ibd--corrigé">Séance 7 —
+Diagrammes de blocs BDD et IBD : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 7</a>.</p>
+<h3 id="exercice-71">Exercice 7.1</h3>
+<p><img src="img/s07_3.png"
+alt="Le tableau de bord est composé de 11 blocs (multiplicité 1) (corrigé : BDD du tableau de bord)" /></p>
+<p><code>«block» TableauDeBord</code> composé (losange plein côté
+TableauDeBord, multiplicité 1) de :</p>
+<table>
+<thead>
+<tr class="header">
+<th>Bloc</th>
+<th>Valeur exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UniteCentrale (Raspberry Pi 5)</td>
+<td>conso : W = 5</td>
+</tr>
+<tr class="even">
+<td>PasserelleNMEA2000</td>
+<td>debit : kbit/s = 250</td>
+</tr>
+<tr class="odd">
+<td>AdaptateurRS485</td>
+<td>protocole = Modbus RTU</td>
+</tr>
+<tr class="even">
+<td>CableVEDirect</td>
+<td>debit : bit/s = 19200</td>
+</tr>
+<tr class="odd">
+<td>EcranTactile</td>
+<td>taille : pouce = 10</td>
+</tr>
+<tr class="even">
+<td>PointAccesWiFi</td>
+<td>norme = 802.11n</td>
+</tr>
+<tr class="odd">
+<td>ModemIridium</td>
+<td>message_max : octet = 340</td>
+</tr>
+<tr class="even">
+<td>AntenneIridium</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Convertisseur12V5V</td>
+<td>rendement : % = 92</td>
+</tr>
+<tr class="even">
+<td>Buzzer</td>
+<td>niveau : dB = 85</td>
+</tr>
+<tr class="odd">
+<td>StockageSSD</td>
+<td>capacite : Go = 256</td>
+</tr>
+</tbody>
+</table>
+<p>Variante acceptée : AntenneIridium composée dans ModemIridium. Les
+instruments NMEA, la sonde, le moniteur de batteries et les tablettes ne
+sont <strong>pas</strong> dans le BDD : ils sont extérieurs (voir le
+contexte).</p>
+<h3 id="exercice-72">Exercice 7.2</h3>
+<p><img src="img/s07_4.png"
+alt="Toutes les données convergent vers l&#39;unité centrale (corrigé : IBD du tableau de bord)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>De</th>
+<th>Vers</th>
+<th>Nature</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Port bus NMEA 2000</td>
+<td>PasserelleNMEA2000</td>
+<td>D (navigation)</td>
+<td>Bus CAN NMEA 2000</td>
+</tr>
+<tr class="even">
+<td>PasserelleNMEA2000</td>
+<td>UniteCentrale</td>
+<td>D</td>
+<td>USB</td>
+</tr>
+<tr class="odd">
+<td>Port sonde</td>
+<td>AdaptateurRS485 → UniteCentrale</td>
+<td>D (température, salinité)</td>
+<td>RS-485 puis USB</td>
+</tr>
+<tr class="even">
+<td>Port moniteur</td>
+<td>CableVEDirect → UniteCentrale</td>
+<td>D (tension, courant)</td>
+<td>Série</td>
+</tr>
+<tr class="odd">
+<td>Port 12 V</td>
+<td>Convertisseur12V5V</td>
+<td>E</td>
+<td>12 V continu</td>
+</tr>
+<tr class="even">
+<td>Convertisseur12V5V</td>
+<td>UniteCentrale, EcranTactile</td>
+<td>E</td>
+<td>5 V</td>
+</tr>
+<tr class="odd">
+<td>Port 12 V</td>
+<td>ModemIridium, PointAccesWiFi</td>
+<td>E</td>
+<td>12 V</td>
+</tr>
+<tr class="even">
+<td>UniteCentrale</td>
+<td>EcranTactile</td>
+<td>D (image)</td>
+<td>HDMI</td>
+</tr>
+<tr class="odd">
+<td>EcranTactile</td>
+<td>UniteCentrale</td>
+<td>D (appuis)</td>
+<td>USB</td>
+</tr>
+<tr class="even">
+<td>UniteCentrale</td>
+<td>PointAccesWiFi → port antenne Wi-Fi</td>
+<td>D</td>
+<td>Ethernet puis Wi-Fi</td>
+</tr>
+<tr class="odd">
+<td>UniteCentrale</td>
+<td>ModemIridium → port antenne satellite</td>
+<td>D (rapport)</td>
+<td>Série puis satellite</td>
+</tr>
+<tr class="even">
+<td>UniteCentrale</td>
+<td>Buzzer</td>
+<td>D (commande)</td>
+<td>GPIO</td>
+</tr>
+<tr class="odd">
+<td>UniteCentrale</td>
+<td>StockageSSD</td>
+<td>D</td>
+<td>USB 3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercice-73">Exercice 7.3</h3>
+<ol type="1">
+<li>Vrai (multiplicité 2). 2. Faux : composition, la partie n'existe pas
+sans le tout. 3. Vrai (héritage). 4. Faux : la batterie envoie de
+l'énergie (E). 5. Faux : l'air arrive par un port du cadre, c'est un
+flux de matière venu de l'extérieur. 6. Vrai (D : série puis LoRa).</li>
+</ol>
+</main></body></html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 3 — Diagramme de contexte</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-3--diagramme-de-contexte">Séance 3 — Diagramme de
+contexte</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait dessiner un diagramme de
+contexte correct : le système en boîte noire, les seuls éléments en
+contact direct, des associations nommées sans flèche.</p>
+<p><strong>Prérequis</strong> : séance 2. <strong>Matériel</strong> :
+tableau, fiche d’exercices élève imprimée, fiche de présentation du
+tableau de bord du Bernick (sujet des exercices).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–12 min</td>
+<td>Cours</td>
+<td>Rôle, contenu, notation, règles, démarche</td>
+</tr>
+<tr class="even">
+<td>12–17 min</td>
+<td>Exemple guidé</td>
+<td>Contexte du distributeur de billets, construit avec la classe au
+tableau</td>
+</tr>
+<tr class="odd">
+<td>17–22 min</td>
+<td>Exercice 3.1</td>
+<td>Qui touche le tableau de bord ?</td>
+</tr>
+<tr class="even">
+<td>22–37 min</td>
+<td>Exercice 3.2</td>
+<td>Compléter le contexte du tableau de bord sur la fiche élève</td>
+</tr>
+<tr class="odd">
+<td>37–47 min</td>
+<td>Correction</td>
+<td>Un binôme dessine au tableau, la classe corrige avec les règles</td>
+</tr>
+<tr class="even">
+<td>47–55 min</td>
+<td>Exercice 3.3</td>
+<td>Trouver les erreurs d'un contexte mal fait</td>
+</tr>
+<tr class="odd">
+<td>55–60 min</td>
+<td>Correction</td>
+<td>Au tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-à-quoi-sert-le-diagramme-de-contexte-">1. À quoi sert le
+diagramme de contexte ?</h3>
+<p>C'est le <strong>premier diagramme</strong> de l'analyse. Il délimite
+le système : il montre <strong>ce qui est dedans</strong> (le système,
+vu comme une boîte noire) et <strong>tout ce qui interagit avec
+lui</strong> depuis l'extérieur. Il répond à la question : « Avec qui et
+avec quoi le système est-il en contact ? »</p>
+<p>Il n'est pas un diagramme officiel de SysML : on le dessine avec un
+diagramme de blocs (bdd).</p>
+<h3 id="2-ce-quon-y-met">2. Ce qu'on y met</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Ce que c'est</th>
+<th>Notation</th>
+<th>Exemple (distributeur de billets)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Système</td>
+<td>Ce qu'on étudie, vu de l'extérieur</td>
+<td>Rectangle «system» au centre</td>
+<td>Distributeur de billets</td>
+</tr>
+<tr class="even">
+<td>Acteur humain</td>
+<td>Un rôle joué par une personne</td>
+<td>Bonhomme, nommé par le rôle</td>
+<td>Client, technicien</td>
+</tr>
+<tr class="odd">
+<td>Système externe</td>
+<td>Un autre système en contact</td>
+<td>Rectangle «external»</td>
+<td>Serveur de la banque</td>
+</tr>
+<tr class="even">
+<td>Environnement</td>
+<td>Le milieu physique qui agit sur le système</td>
+<td>Rectangle «external»</td>
+<td>Pluie et froid pour un distributeur en façade</td>
+</tr>
+<tr class="odd">
+<td>Association</td>
+<td>Le contact entre le système et un élément</td>
+<td><strong>Trait plein, sans flèche</strong>, avec un nom</td>
+<td>« autorise le retrait »</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-les-règles">3. Les règles</h3>
+<ol type="1">
+<li><strong>Contact direct seulement</strong> : si un élément passe par
+un intermédiaire, il n'apparaît pas.</li>
+<li><strong>Boîte noire</strong> : on ne dessine rien à l'intérieur du
+système (pas de carte, pas de logiciel).</li>
+<li><strong>Pas de flèche</strong> sur les associations ; on écrit ce
+qui est échangé.</li>
+<li>Un acteur est un <strong>rôle</strong>, jamais une personne («
+Client », pas « Pierre »).</li>
+<li>Un seul système au centre.</li>
+</ol>
+<h3 id="4-la-démarche-en-4-étapes">4. La démarche en 4 étapes</h3>
+<ol type="1">
+<li>Lire le cahier des charges et souligner tout ce qui touche le
+système.</li>
+<li>Pour chaque élément : est-il en contact direct ? Si non, le
+barrer.</li>
+<li>Classer : acteur humain, système externe, environnement.</li>
+<li>Dessiner, puis nommer chaque association par ce qui est
+échangé.</li>
+</ol>
+<h3 id="5-exemple-guidé--le-distributeur-de-billets">5. Exemple guidé :
+le distributeur de billets</h3>
+<p>Construit au tableau avec la classe.</p>
+<ul>
+<li>Système : <code>«system» Distributeur de billets</code>.</li>
+<li>Acteurs : <strong>Client</strong> (« insère sa carte, retire des
+billets »), <strong>Technicien</strong> (« entretient, répare »),
+<strong>Convoyeur de fonds</strong> (« recharge les billets »).</li>
+<li>Systèmes externes : <strong>Serveur de la banque</strong> («
+autorise le retrait »), <strong>Réseau électrique</strong> (« alimente
+»).</li>
+<li>Pas dans le contexte : la banque du client (elle passe par le
+serveur), le commerçant d'à côté.</li>
+</ul>
+<p><img src="img/s03_1.png"
+alt="Le distributeur touche 3 acteurs et 2 systèmes externes (diagramme de contexte du distributeur de billets)" /></p>
+<h3 id="6-erreurs-fréquentes">6. Erreurs fréquentes</h3>
+<ul>
+<li>Dessiner des flèches au lieu de traits.</li>
+<li>Mettre des composants internes autour du système.</li>
+<li>Ajouter des éléments qui ne touchent pas le système.</li>
+<li>Oublier l'environnement physique.</li>
+<li>Laisser des associations sans nom.</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Boîte noire au centre, contact direct seulement, traits sans flèche
+nommés par l'échange, acteurs = rôles.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p><strong>Rappel du système.</strong> Le tableau de bord du Bernick, à
+la table à cartes, reçoit position, cap, vitesse, vent et profondeur des
+instruments par le bus NMEA 2000, la température et la salinité de la
+sonde océanographique, la tension et le courant du moniteur de
+batteries. L'équipier de quart consulte la navigation et acquitte les
+alarmes ; le chef de bord règle les seuils et valide le rapport
+quotidien, envoyé à terre par le réseau satellite Iridium ; le
+coordinateur scientifique saisit ses prélèvements de microplastiques
+faits avec un filet manta. À terre, le serveur de l'association publie
+un site consulté par les classes partenaires et les sponsors. Le tableau
+de bord vit dans un air humide et salé, avec du roulis et du froid au
+Groenland.</p>
+<p><strong>Exercice 3.1 — Qui touche le tableau de bord ? (5
+min)</strong> Pour chaque élément, dire s'il est en contact direct avec
+le tableau de bord, et si oui sa nature (acteur humain, système externe,
+environnement).</p>
+<p>Chef de bord · équipier de quart · coordinateur scientifique ·
+classes partenaires · instruments NMEA 2000 · sonde océanographique ·
+moniteur de batteries · réseau satellite Iridium · serveur de
+l'association · filet manta · air humide et salé · sponsors.</p>
+<p><strong>Exercice 3.2 — Contexte du tableau de bord (15 min)</strong>
+Sur la fiche élève, compléter le diagramme de contexte préparé : nom des
+acteurs, mot-clé et nom des éléments externes, traits vers le système.
+Nommer chaque association.</p>
+<p><strong>Exercice 3.3 — Trouver les erreurs (7 min)</strong> Un binôme
+a rendu ce contexte. Trouver les 5 erreurs et les corriger.</p>
+<ol type="1">
+<li>Les associations sont des flèches qui partent du tableau de bord
+vers chaque acteur.</li>
+<li>Un rectangle « Raspberry Pi » est relié au tableau de bord.</li>
+<li>Les classes partenaires sont reliées au tableau de bord.</li>
+<li>L'acteur s'appelle « Pierre ».</li>
+<li>Le réseau Iridium est relié par un trait sans nom.</li>
+</ol>
+</main></body></html>

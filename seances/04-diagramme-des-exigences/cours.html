@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 4 — Diagramme des exigences</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-4--diagramme-des-exigences">Séance 4 — Diagramme des
+exigences</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait rédiger une exigence vérifiable,
+distinguer fonctionnelle et non fonctionnelle, et dessiner un diagramme
+des exigences avec contenance, deriveReqt et satisfy, flèches dans le
+bon sens.</p>
+<p><strong>Prérequis</strong> : séance 3 (contexte).
+<strong>Matériel</strong> : tableau, fiche d’exercices élève
+imprimée.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–15 min</td>
+<td>Cours</td>
+<td>Exigence, F / NF, notation, relations, exemple du distributeur</td>
+</tr>
+<tr class="even">
+<td>15–20 min</td>
+<td>Exercice 4.1</td>
+<td>Corriger des exigences mal écrites</td>
+</tr>
+<tr class="odd">
+<td>20–24 min</td>
+<td>Exercice 4.2</td>
+<td>F ou NF ?</td>
+</tr>
+<tr class="even">
+<td>24–40 min</td>
+<td>Exercice 4.3</td>
+<td>Exigences du tableau de bord sur la fiche élève</td>
+</tr>
+<tr class="odd">
+<td>40–45 min</td>
+<td>Exercice 4.4</td>
+<td>Le sens des flèches</td>
+</tr>
+<tr class="even">
+<td>45–60 min</td>
+<td>Correction</td>
+<td>Au tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-quest-ce-quune-exigence-">1. Qu'est-ce qu'une exigence ?</h3>
+<p>Une <strong>exigence</strong> est une phrase qui dit ce que le
+système <strong>doit</strong> faire ou respecter. Elle a un
+<strong>identifiant</strong> (REQ-01) et un <strong>texte</strong> qui
+commence par « Le système doit… ». Elle dit <strong>quoi</strong>,
+jamais <strong>comment</strong> : elle ne choisit pas de solution
+technique.</p>
+<p>Une bonne exigence est :</p>
+<ul>
+<li><strong>vérifiable</strong> : on peut la tester et répondre oui ou
+non ;</li>
+<li><strong>précise</strong> : pas de mots flous (rapide, simple, joli,
+robuste) ;</li>
+<li><strong>unique</strong> : une seule idée par exigence ;</li>
+<li><strong>sans solution</strong> : pas de marque, pas de composant
+imposé (sauf contrainte du client).</li>
+</ul>
+<h3 id="2-fonctionnelle-ou-non-fonctionnelle">2. Fonctionnelle ou non
+fonctionnelle</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Ce qu'elle dit</th>
+<th>Exemple (distributeur de billets)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fonctionnelle (F)</td>
+<td>Un service rendu</td>
+<td>Le distributeur doit vérifier le code de la carte.</td>
+</tr>
+<tr class="even">
+<td>Non fonctionnelle (NF) : performance</td>
+<td>Une vitesse, une durée, une précision</td>
+<td>… servir les billets en moins de 30 s.</td>
+</tr>
+<tr class="odd">
+<td>NF : environnement</td>
+<td>Température, humidité, chocs</td>
+<td>… fonctionner de −20 °C à +50 °C.</td>
+</tr>
+<tr class="even">
+<td>NF : énergie</td>
+<td>Consommation, autonomie</td>
+<td>… consommer moins de 200 W en veille.</td>
+</tr>
+<tr class="odd">
+<td>NF : sécurité</td>
+<td>Protection des personnes, des données</td>
+<td>… ne jamais afficher le code saisi.</td>
+</tr>
+</tbody>
+</table>
+<p>Une exigence non fonctionnelle porte <strong>toujours une valeur et
+une unité</strong>.</p>
+<h3 id="3-la-notation">3. La notation</h3>
+<p>Chaque exigence est un rectangle avec le mot-clé
+<strong>«requirement»</strong>, son identifiant et son texte. Les
+relations :</p>
+<table>
+<thead>
+<tr class="header">
+<th>Relation</th>
+<th>Trait</th>
+<th>Sens de la flèche</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Contenance</td>
+<td>Plein, <strong>⊕ du côté de la mère</strong></td>
+<td>Pas de flèche</td>
+<td>L'exigence mère se décompose en filles</td>
+</tr>
+<tr class="even">
+<td>«deriveReqt»</td>
+<td>Pointillé, flèche ouverte</td>
+<td>De l'exigence <strong>dérivée</strong> vers la
+<strong>source</strong></td>
+<td>Une exigence plus précise est déduite d'une autre</td>
+</tr>
+<tr class="odd">
+<td>«refine»</td>
+<td>Pointillé, flèche ouverte</td>
+<td>Du <strong>cas d'utilisation</strong> vers l'exigence</td>
+<td>Le cas d'utilisation détaille l'exigence</td>
+</tr>
+<tr class="even">
+<td>«satisfy»</td>
+<td>Pointillé, flèche ouverte</td>
+<td>Du <strong>bloc</strong> vers l'exigence</td>
+<td>Le bloc réalise l'exigence</td>
+</tr>
+<tr class="odd">
+<td>«verify»</td>
+<td>Pointillé, flèche ouverte</td>
+<td>Du <strong>test</strong> vers l'exigence</td>
+<td>Le test vérifie l'exigence</td>
+</tr>
+</tbody>
+</table>
+<p>Règle pour le sens : la flèche part toujours de l'élément qui
+<strong>dépend</strong> de l'exigence (qui la dérive, la précise, la
+réalise ou la teste) et pointe vers elle.</p>
+<h3 id="4-exemple--le-distributeur-de-billets">4. Exemple : le
+distributeur de billets</h3>
+<p><img src="img/s04_1.png"
+alt="Une exigence mère se décompose en exigences vérifiables (diagramme des exigences d&#39;un distributeur de billets)" /></p>
+<p>REQ-00 se décompose en 4 exigences (⊕ côté REQ-00). REQ-04 précise
+REQ-01 : la flèche va de REQ-04 vers REQ-01. Le bloc Lecteur de carte
+réalise REQ-01 : la flèche va du bloc vers l'exigence.</p>
+<h3 id="5-la-démarche">5. La démarche</h3>
+<ol type="1">
+<li>Écrire l'exigence globale (REQ-00) : la finalité du système.</li>
+<li>Lister les services rendus : une exigence fonctionnelle par
+service.</li>
+<li>Lister les contraintes : performance, environnement, énergie,
+sécurité, avec un chiffre.</li>
+<li>Numéroter, relier par contenance, ajouter les deriveReqt.</li>
+</ol>
+<h3 id="6-erreurs-fréquentes">6. Erreurs fréquentes</h3>
+<ul>
+<li>Exigence non vérifiable (« rapide »).</li>
+<li>Solution technique à la place du besoin (« utiliser un Raspberry Pi
+»).</li>
+<li>⊕ dessiné du côté de la fille.</li>
+<li>Flèche deriveReqt dans le mauvais sens.</li>
+<li>Exigence non fonctionnelle sans unité.</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Identifiant + « doit » + vérifiable ; NF = un chiffre et une unité ;
+⊕ côté mère ; les flèches pointillées pointent vers l'exigence.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d’exercices élève imprimée, en binôme, à partir de la
+présentation du tableau de bord du Bernick.</p>
+<p><strong>Exercice 4.1 — Exigences mal écrites (5 min)</strong>
+Réécrire chaque phrase pour en faire une exigence vérifiable, ou
+expliquer pourquoi ce n'en est pas une.</p>
+<ul>
+<li>(a) « L'affichage doit être rapide. »</li>
+<li>(b) « Le tableau de bord doit consommer peu. »</li>
+<li>(c) « Le tableau de bord doit utiliser un Raspberry Pi. »</li>
+<li>(d) « Le tableau de bord doit être facile à utiliser et afficher la
+profondeur. »</li>
+</ul>
+<p><strong>Exercice 4.2 — F ou NF ? (4 min)</strong> Classer chaque
+exigence en fonctionnelle (F) ou non fonctionnelle (NF), et donner la
+catégorie des NF.</p>
+<ol type="1">
+<li>Le tableau de bord doit déclencher une alarme en cas de
+haut-fond.</li>
+<li>Le tableau de bord doit consommer moins de 10 W.</li>
+<li>Le tableau de bord doit envoyer chaque jour un rapport à terre.</li>
+<li>Le tableau de bord doit fonctionner avec 95 % d'humidité.</li>
+<li>Les réglages doivent être protégés par un mot de passe.</li>
+<li>Le tableau de bord doit enregistrer les fiches de prélèvement.</li>
+</ol>
+<p><strong>Exercice 4.3 — Exigences du tableau de bord (15 min)</strong>
+Sur la fiche élève, compléter le diagramme des exigences préparé : une
+exigence globale REQ-00 et au moins 9 exigences filles, dont 3 non
+fonctionnelles chiffrées. Ajouter la contenance et 3 relations
+deriveReqt.</p>
+<p><strong>Exercice 4.4 — Le sens des flèches (4 min)</strong> Pour
+chaque paire, dessiner la flèche pointillée dans le bon sens et écrire
+son mot-clé.</p>
+<ul>
+<li>(a) REQ-07 « rafraîchir la navigation 1 fois par seconde » et REQ-01
+« afficher la navigation ».</li>
+<li>(b) Le bloc Modem Iridium et REQ-06 « envoyer un rapport à terre
+».</li>
+<li>(c) Le cas d'utilisation « Saisir un prélèvement » et REQ-04 «
+enregistrer les fiches de prélèvement ».</li>
+<li>(d) Le test « mesurer la consommation pendant 1 h » et REQ-08 «
+consommer moins de 10 W ».</li>
+</ul>
+</main></body></html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 6 — Description textuelle des cas d&#x27;utilisation</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-6--description-textuelle-des-cas-dutilisation">Séance 6 —
+Description textuelle des cas d'utilisation</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait rédiger la fiche complète d'un
+cas d'utilisation : acteurs, précondition, scénario nominal numéroté,
+scénarios alternatifs, exceptions, postcondition.</p>
+<p><strong>Prérequis</strong> : séance 5. <strong>Matériel</strong> :
+tableau, fiches vierges imprimées (modèle du cours).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–12 min</td>
+<td>Cours</td>
+<td>Fiche type, règles d'écriture, exemple « Retirer de l'argent »</td>
+</tr>
+<tr class="even">
+<td>12–27 min</td>
+<td>Exercice 6.1</td>
+<td>Fiche « Saisir un prélèvement »</td>
+</tr>
+<tr class="odd">
+<td>27–37 min</td>
+<td>Exercice 6.2</td>
+<td>Fiche « Acquitter une alarme »</td>
+</tr>
+<tr class="even">
+<td>37–42 min</td>
+<td>Exercice 6.3</td>
+<td>Trouver les défauts d'une fiche</td>
+</tr>
+<tr class="odd">
+<td>42–60 min</td>
+<td>Correction</td>
+<td>Au tableau, étape par étape</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-pourquoi-décrire-un-cas-dutilisation-">1. Pourquoi décrire un
+cas d'utilisation ?</h3>
+<p>Le diagramme dit <strong>quels</strong> services le système rend. La
+description dit <strong>comment se déroule</strong> un service, étape
+par étape, dialogue entre l'acteur et le système. Elle sert ensuite à
+dessiner les diagrammes de séquence, à programmer et à écrire les
+tests.</p>
+<h3 id="2-la-fiche-type">2. La fiche type</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Rubrique</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nom et identifiant</td>
+<td>UC-xx, verbe à l'infinitif</td>
+</tr>
+<tr class="even">
+<td>Acteurs</td>
+<td>Principal (déclenche) et secondaires (sollicités)</td>
+</tr>
+<tr class="odd">
+<td>Exigences liées</td>
+<td>Les REQ-xx que le cas précise</td>
+</tr>
+<tr class="even">
+<td>Précondition</td>
+<td>Ce qui doit être vrai avant de commencer</td>
+</tr>
+<tr class="odd">
+<td>Déclencheur</td>
+<td>L'événement qui lance le cas</td>
+</tr>
+<tr class="even">
+<td>Scénario nominal</td>
+<td>Les étapes numérotées quand tout se passe bien</td>
+</tr>
+<tr class="odd">
+<td>Scénarios alternatifs</td>
+<td>Variantes notées 3a, 5a… qui <strong>reviennent</strong> dans le
+nominal</td>
+</tr>
+<tr class="even">
+<td>Exceptions</td>
+<td>Problèmes qui <strong>terminent</strong> le cas de façon
+anormale</td>
+</tr>
+<tr class="odd">
+<td>Postcondition</td>
+<td>Ce qui est vrai à la fin</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-les-règles-décriture">3. Les règles d'écriture</h3>
+<ol type="1">
+<li>Une ligne = une action, avec un sujet : « Le client… » ou « Le
+système… ».</li>
+<li>Le système reste une <strong>boîte noire</strong> : pas de nom de
+composant ni de technologie (pas « la base SQL », pas « l'ESP32 »).</li>
+<li>Un alternatif ou une exception porte le numéro de l'étape où il se
+produit, suivi d'une lettre (3a, 3b).</li>
+<li>Un alternatif dit où il revient (« retour en 2 ») ; une exception
+dit comment le cas se termine.</li>
+<li>Entre 5 et 10 étapes : au-delà, découper le cas.</li>
+</ol>
+<h3 id="4-exemple---retirer-de-largent-">4. Exemple : « Retirer de
+l'argent »</h3>
+<ul>
+<li><strong>Acteurs</strong> : client (principal), serveur de la banque
+(secondaire). <strong>Exigences</strong> : REQ-01, REQ-02.</li>
+<li><strong>Précondition</strong> : le distributeur est en service et
+contient des billets. <strong>Déclencheur</strong> : le client insère sa
+carte.</li>
+<li><strong>Postcondition</strong> : les billets sont délivrés, le
+compte est débité, la carte est rendue.</li>
+</ul>
+<p><img src="img/s06_1.png"
+alt="Le scénario nominal déroule le cas sans problème ; les écarts s&#39;y greffent (scénario de « Retirer de l&#39;argent » avec un alternatif et deux exceptions)" /></p>
+<h3 id="5-erreurs-fréquentes">5. Erreurs fréquentes</h3>
+<ul>
+<li>Des étapes sans sujet (« Vérification du code »).</li>
+<li>Des détails techniques internes (« le microcontrôleur lit le port
+série »).</li>
+<li>Un alternatif qui ne dit pas où il revient.</li>
+<li>Confondre alternatif (on continue) et exception (on s'arrête).</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Une fiche = acteurs, précondition, nominal numéroté, alternatifs qui
+reviennent, exceptions qui terminent, postcondition ; le système reste
+une boîte noire.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d’exercices élève (fiches vierges imprimées), en binôme
+: un membre rédige, l'autre relit, puis on inverse pour l'exercice
+suivant.</p>
+<p><strong>Exercice 6.1 — Fiche « Saisir un prélèvement » (15
+min)</strong> Le coordinateur scientifique enregistre un prélèvement de
+microplastiques : il s'authentifie, le tableau de bord crée une fiche
+avec un numéro, l'heure et la position de début, le coordinateur met le
+filet à l'eau, le tableau de bord affiche la durée et la vitesse du
+bateau ; au bout de 30 min le coordinateur confirme la fin, le tableau
+de bord enregistre l'heure et la position de fin ; le coordinateur
+saisit le numéro de flacon. Le filet se déchire si la vitesse dépasse 3
+nœuds. Le GPS peut être indisponible.</p>
+<p>Rédiger la fiche complète : acteurs, exigence liée, précondition,
+déclencheur, nominal, un alternatif, une exception, postcondition.</p>
+<p><strong>Exercice 6.2 — Fiche « Acquitter une alarme » (10
+min)</strong> Quand une alarme se déclenche (son et bandeau rouge),
+l'équipier de quart l'acquitte : le son s'arrête, le bandeau reste
+orange tant que la cause dure, l'alarme est notée dans le journal. Si
+personne n'acquitte en 2 minutes, une sirène sonne dans le cockpit.
+Rédiger le nominal et une exception.</p>
+<p><strong>Exercice 6.3 — Trouver les défauts (5 min)</strong> Voici un
+extrait de fiche rendu par un binôme. Trouver 5 défauts.</p>
+<ol type="1">
+<li>Affichage du menu.</li>
+<li>Le Raspberry Pi lit la trame NMEA sur le port USB.</li>
+<li>L'équipier choisit « Mouillage » et le système mémorise la position
+et démarre la surveillance et allume le voyant.</li>
+<li>Le système affiche « Surveillance active ».</li>
+</ol>
+<p>Alternatif : GPS absent, le système affiche une erreur.</p>
+</main></body></html>

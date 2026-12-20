@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 12 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1
+id="séance-12--git-et-github--versionner-et-travailler-à-plusieurs--corrigé">Séance
+12 — Git et GitHub : versionner et travailler à plusieurs : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 12</a>.</p>
+<h3 id="exercice-121">Exercice 12.1</h3>
+<ol type="1">
+<li><code>git clone https://github.com/equipe/bernick.git</code> · 2.
+Modifier <code>capteur.cpp</code> · 3. <code>git status</code> · 4.
+<code>git add capteur.cpp</code> · 5.
+<code>git commit -m "Corriger le calcul de la vitesse"</code> · 6.
+<code>git push</code>.</li>
+</ol>
+<p><code>git status</code> peut aussi se placer entre add et commit
+(pour vérifier l'index) : accepter. Erreurs fréquentes : commit avant
+add (rien n'est enregistré), push avant commit (rien n'est envoyé).</p>
+<h3 id="exercice-122">Exercice 12.2</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Étape</th>
+<th>Zone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Modifier et enregistrer</td>
+<td>Répertoire de travail</td>
+</tr>
+<tr class="even">
+<td>2. <code>git add</code></td>
+<td>Index</td>
+</tr>
+<tr class="odd">
+<td>3. <code>git commit</code></td>
+<td>Dépôt local (sur l'ordinateur de Tom)</td>
+</tr>
+<tr class="even">
+<td>4. <code>git push</code></td>
+<td>GitHub (dépôt distant)</td>
+</tr>
+</tbody>
+</table>
+<ol start="5" type="1">
+<li>Non. Après l'étape 3, le commit n'existe que dans le dépôt local de
+Tom. <code>git pull</code> lit GitHub, où la correction n'est pas encore
+arrivée. Il faut que Tom fasse <code>git push</code>.</li>
+</ol>
+<h3 id="exercice-123">Exercice 12.3</h3>
+<p>(a) Les deux branches ont modifié la <strong>même ligne</strong> :
+Git ne peut pas savoir quelle valeur garder.</p>
+<p>(b) Une seule ligne reste, sans aucun marqueur :</p>
+<pre><code>const int DUREE_TRAIT = 30; // minutes</code></pre>
+<p>(c) <code>git add manta.cpp</code> puis
+<code>git commit -m "Résoudre le conflit sur DUREE_TRAIT"</code>.</p>
+<p>Erreur fréquente : laisser une ligne <code>=======</code> ou
+<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> dans le fichier, ce qui
+empêche le programme de compiler. On relit toujours le fichier avant
+<code>git add</code>.</p>
+<h3 id="bilan-2-min">Bilan (2 min)</h3>
+<p>Chaque binôme écrit, sans regarder le cours, les trois commandes pour
+partager une modification (add, commit, push) et la commande pour
+récupérer celle des autres (pull).</p>
+</main></body></html>

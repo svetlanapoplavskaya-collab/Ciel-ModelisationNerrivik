@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 7 — Diagrammes de blocs BDD et IBD</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-7--diagrammes-de-blocs-bdd-et-ibd">Séance 7 — Diagrammes
+de blocs BDD et IBD</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait décomposer un système en blocs
+(BDD) avec compositions, multiplicités et valeurs, puis dessiner les
+connexions internes (IBD) avec ports et flux typés.</p>
+<p><strong>Prérequis</strong> : contexte et exigences.
+<strong>Matériel</strong> : tableau, fiche d’exercices élève imprimée,
+crayons de 3 couleurs (énergie, donnée, matière).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–10 min</td>
+<td>Cours 1</td>
+<td>Le BDD : bloc, composition, multiplicités, valeurs ; exemple de la
+station météo</td>
+</tr>
+<tr class="even">
+<td>10–18 min</td>
+<td>Cours 2</td>
+<td>L'IBD : parts, ports, flux ; cohérence BDD / IBD ; erreurs
+fréquentes</td>
+</tr>
+<tr class="odd">
+<td>18–30 min</td>
+<td>Exercice 7.1</td>
+<td>BDD du tableau de bord sur la fiche élève</td>
+</tr>
+<tr class="even">
+<td>30–42 min</td>
+<td>Exercice 7.2</td>
+<td>IBD du tableau de bord (3 couleurs de flux)</td>
+</tr>
+<tr class="odd">
+<td>42–47 min</td>
+<td>Exercice 7.3</td>
+<td>Questions de lecture</td>
+</tr>
+<tr class="even">
+<td>47–60 min</td>
+<td>Correction</td>
+<td>Au tableau, BDD puis IBD</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-le-bdd--de-quoi-le-système-est-il-fait-">1. Le BDD : de quoi
+le système est-il fait ?</h3>
+<p>Le <strong>diagramme de définition de blocs</strong> (bdd) décompose
+le système en <strong>blocs</strong>. Un bloc est un élément de
+structure : une carte, un capteur, un logiciel, une batterie.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Notation</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bloc</td>
+<td>Rectangle «block», nom en gras</td>
+<td>Un composant du système</td>
+</tr>
+<tr class="even">
+<td>Compartiment values</td>
+<td>Sous le nom : <code>nom : unité = valeur</code></td>
+<td>Une propriété chiffrée</td>
+</tr>
+<tr class="odd">
+<td>Composition</td>
+<td>Trait plein, <strong>losange plein côté tout</strong></td>
+<td>La partie appartient au tout et n'existe pas sans lui</td>
+</tr>
+<tr class="even">
+<td>Multiplicité</td>
+<td>Nombre côté partie : 1, 2, 0..1, *</td>
+<td>Combien de parties</td>
+</tr>
+<tr class="odd">
+<td>Généralisation</td>
+<td>Trait plein, <strong>triangle creux vers le parent</strong></td>
+<td>Le bloc enfant est une sorte de bloc parent</td>
+</tr>
+<tr class="even">
+<td>Agrégation (rare)</td>
+<td>Losange vide côté ensemble</td>
+<td>La partie peut exister seule</td>
+</tr>
+</tbody>
+</table>
+<p><img src="img/s07_1.png"
+alt="La station météo est composée de 5 blocs (BDD d&#39;une station météo connectée)" /></p>
+<p>Lire le BDD : la station contient 1 microcontrôleur, 2 capteurs, 1
+module radio, 1 batterie de 2 Ah et 1 panneau solaire. Un capteur est
+soit un thermomètre, soit un anémomètre.</p>
+<h3 id="2-libd--comment-les-parties-sont-elles-reliées-">2. L'IBD :
+comment les parties sont-elles reliées ?</h3>
+<p>Le <strong>diagramme de blocs internes</strong> (ibd) montre
+l'intérieur d'un bloc du BDD.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Notation</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cadre</td>
+<td>« ibd [block] Nom »</td>
+<td>Le bloc dont on montre l'intérieur</td>
+</tr>
+<tr class="even">
+<td>Part</td>
+<td>Rectangle « :NomDuBloc »</td>
+<td>Un bloc du BDD utilisé ici</td>
+</tr>
+<tr class="odd">
+<td>Port</td>
+<td>Petit carré sur le bord</td>
+<td>Point d'entrée ou de sortie</td>
+</tr>
+<tr class="even">
+<td>Connecteur</td>
+<td>Trait entre deux ports</td>
+<td>Une liaison (câble, bus, liaison radio)</td>
+</tr>
+<tr class="odd">
+<td>Flux</td>
+<td>Flèche pleine dans le sens de l'échange, avec sa nature</td>
+<td><strong>E</strong> énergie, <strong>D</strong> donnée,
+<strong>M</strong> matière</td>
+</tr>
+</tbody>
+</table>
+<p><img src="img/s07_2.png"
+alt="Chaque flux va d&#39;un port à un autre, dans le sens de l&#39;échange (IBD de la même station météo)" /></p>
+<p>Lire l'IBD : la lumière entre par le panneau, qui charge la batterie
+; la batterie alimente le microcontrôleur ; les capteurs mesurent l'air
+et envoient leurs mesures ; le microcontrôleur les transmet au module
+radio, qui les envoie par LoRa.</p>
+<h3 id="3-cohérence-bdd--ibd">3. Cohérence BDD ↔︎ IBD</h3>
+<ul>
+<li>Chaque part de l'IBD correspond à un bloc composé dans le BDD, avec
+la même multiplicité (:Capteur [2]).</li>
+<li>Les éléments extérieurs (soleil, air) n'apparaissent pas comme parts
+: ils arrivent par les ports du cadre.</li>
+</ul>
+<h3 id="4-erreurs-fréquentes">4. Erreurs fréquentes</h3>
+<ul>
+<li>Losange du côté de la partie, ou losange vide à la place du
+plein.</li>
+<li>Mettre dans le BDD un élément extérieur au système.</li>
+<li>Un flux sans flèche ou sans nature.</li>
+<li>Relier deux parts sans passer par des ports.</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>BDD = de quoi c'est fait (losange plein côté tout, multiplicités,
+valeurs avec unité) ; IBD = comment c'est relié (ports, connecteurs,
+flux E / D / M fléchés).</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d’exercices élève imprimée, en binôme, avec trois
+couleurs pour les flux.</p>
+<p><strong>Exercice 7.1 — BDD du tableau de bord (15 min)</strong> Le
+tableau de bord du Bernick comprend : une unité centrale (Raspberry Pi
+5), une passerelle NMEA 2000-USB, un adaptateur RS-485 pour la sonde, un
+câble VE.Direct pour le moniteur de batteries, un écran tactile 10
+pouces, un point d'accès Wi-Fi, un modem satellite Iridium et son
+antenne, un convertisseur 12 V → 5 V, un buzzer et un disque SSD.
+Compléter le BDD préparé avec les compositions, les multiplicités et une
+valeur par bloc.</p>
+<p><strong>Exercice 7.2 — IBD du tableau de bord (14 min)</strong>
+Compléter l'IBD préparé de TableauDeBord (ports et parties déjà placés)
+en traçant les flux. Les ports du cadre sont : bus NMEA 2000, sonde,
+moniteur de batteries, 12 V du bord, antenne Wi-Fi, antenne satellite.
+Pour chaque flux, indiquer la nature (E, D ou M) et le support (USB,
+HDMI, série, GPIO, Ethernet, 5 V, 12 V).</p>
+<p><strong>Exercice 7.3 — Lire un BDD et un IBD (5 min)</strong> À
+partir des deux diagrammes de la station météo du cours, dire si chaque
+phrase est vraie ou fausse.</p>
+<ol type="1">
+<li>La station contient deux capteurs.</li>
+<li>Le panneau solaire peut exister sans la station.</li>
+<li>Un anémomètre est une sorte de capteur.</li>
+<li>La batterie envoie des données au microcontrôleur.</li>
+<li>L'air extérieur est une partie de la station.</li>
+<li>Les mesures partent par le module radio.</li>
+</ol>
+</main></body></html>

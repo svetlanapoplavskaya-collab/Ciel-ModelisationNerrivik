@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 6 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1
+id="séance-6--description-textuelle-des-cas-dutilisation--corrigé">Séance
+6 — Description textuelle des cas d'utilisation : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 6</a>.</p>
+<h3 id="exercice-61--uc5-saisir-un-prélèvement">Exercice 6.1 — UC5
+Saisir un prélèvement</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Rubrique</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Acteurs</td>
+<td>Coordinateur scientifique (principal) ; instruments NMEA 2000
+(secondaire, fournissent position et vitesse)</td>
+</tr>
+<tr class="even">
+<td>Exigences liées</td>
+<td>REQ-03, REQ-04</td>
+</tr>
+<tr class="odd">
+<td>Précondition</td>
+<td>Le tableau de bord est en marche</td>
+</tr>
+<tr class="even">
+<td>Déclencheur</td>
+<td>Le coordinateur choisit « Nouveau prélèvement »</td>
+</tr>
+<tr class="odd">
+<td>Postcondition</td>
+<td>La fiche est enregistrée, datée et localisée</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scénario nominal</strong></p>
+<ol type="1">
+<li>Le coordinateur choisit « Nouveau prélèvement ».</li>
+<li>Le système exécute « S'authentifier ».</li>
+<li>Le système crée une fiche avec un numéro, l'heure et la position de
+début.</li>
+<li>Le coordinateur met le filet à l'eau et confirme le début du
+trait.</li>
+<li>Le système affiche la durée écoulée et la vitesse du bateau.</li>
+<li>Le coordinateur confirme la fin du trait au bout de 30 min.</li>
+<li>Le système enregistre l'heure et la position de fin.</li>
+<li>Le coordinateur saisit le numéro de flacon et valide.</li>
+<li>Le système enregistre la fiche.</li>
+</ol>
+<p><strong>Alternatif 5a</strong> : la vitesse dépasse 3 nœuds → le
+système affiche « Vitesse trop élevée pour le filet » ; retour en 5.</p>
+<p><strong>Exception 3a</strong> : position GPS indisponible → le
+système refuse de créer la fiche et affiche « Position indisponible,
+réessayer » ; fin du cas.</p>
+<p>Variante acceptée : en 3a, enregistrer la dernière position connue
+avec la mention « position estimée » ; c'est alors un alternatif (on
+revient en 4).</p>
+<h3 id="exercice-62--uc3-acquitter-une-alarme">Exercice 6.2 — UC3
+Acquitter une alarme</h3>
+<ul>
+<li><strong>Acteur</strong> : équipier de quart.
+<strong>Exigence</strong> : REQ-05. <strong>Précondition</strong> : une
+alarme est active.</li>
+<li><strong>Nominal</strong> :
+<ol type="1">
+<li>Le système affiche le type d'alarme, la valeur mesurée et le
+seuil.</li>
+<li>L'équipier appuie sur « Acquitter ».</li>
+<li>Le système coupe le son et passe le bandeau en orange.</li>
+<li>Le système note l'alarme et l'heure d'acquittement dans le
+journal.</li>
+<li>Quand la cause disparaît, le système retire le bandeau.</li>
+</ol></li>
+<li><strong>Exception 2a</strong> : personne n'acquitte en 2 min → le
+système déclenche la sirène du cockpit.</li>
+<li><strong>Postcondition</strong> : l'alarme est tracée dans le
+journal.</li>
+</ul>
+<h3 id="exercice-63">Exercice 6.3</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Défaut</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Étape 1 sans sujet</td>
+<td>« Le système affiche le menu. »</td>
+</tr>
+<tr class="even">
+<td>Étape 2 technique (Raspberry Pi, USB, trame)</td>
+<td>À supprimer : c'est interne ; le système est une boîte noire</td>
+</tr>
+<tr class="odd">
+<td>Étape 3 : plusieurs actions dans une ligne</td>
+<td>Une ligne par action : choisir « Mouillage » ; mémoriser la position
+; démarrer la surveillance</td>
+</tr>
+<tr class="even">
+<td>Alternatif sans numéro d'étape</td>
+<td>Le numéroter (3a)</td>
+</tr>
+<tr class="odd">
+<td>« Alternatif » qui ne revient pas dans le nominal</td>
+<td>C'est une exception : dire comment le cas se termine, ou indiquer «
+retour en 3 »</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 5 — Diagramme des cas d&#x27;utilisation</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-5--diagramme-des-cas-dutilisation">Séance 5 — Diagramme
+des cas d'utilisation</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait identifier les acteurs et les
+services rendus, dessiner un diagramme des cas d'utilisation et utiliser
+correctement «include», «extend» et la généralisation d'acteurs.</p>
+<p><strong>Prérequis</strong> : séances 3 et 4 (contexte, exigences).
+<strong>Matériel</strong> : tableau, fiche d’exercices élève
+imprimée.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–15 min</td>
+<td>Cours</td>
+<td>Acteur, cas d'utilisation, frontière, relations, exemple du
+distributeur</td>
+</tr>
+<tr class="even">
+<td>15–19 min</td>
+<td>Exercice 5.1</td>
+<td>Vrai cas d'utilisation ou fonction technique ?</td>
+</tr>
+<tr class="odd">
+<td>19–23 min</td>
+<td>Exercice 5.2</td>
+<td>Include ou extend ?</td>
+</tr>
+<tr class="even">
+<td>23–42 min</td>
+<td>Exercice 5.3</td>
+<td>Cas d'utilisation du tableau de bord sur la fiche élève</td>
+</tr>
+<tr class="odd">
+<td>42–60 min</td>
+<td>Correction</td>
+<td>Un binôme dessine au tableau, la classe vérifie chaque flèche</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-à-quoi-sert-ce-diagramme-">1. À quoi sert ce diagramme ?</h3>
+<p>Le diagramme des cas d'utilisation montre <strong>les services que le
+système rend à ses utilisateurs</strong>, vus de l'extérieur. Il répond
+à la question : « Qui fait quoi avec le système ? » Il ne dit pas
+comment le service est réalisé.</p>
+<h3 id="2-les-éléments">2. Les éléments</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Définition</th>
+<th>Notation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Acteur</td>
+<td>Rôle joué par une personne ou un système extérieur qui interagit
+avec le système</td>
+<td>Bonhomme (ou rectangle «actor» pour un système),
+<strong>hors</strong> du cadre</td>
+</tr>
+<tr class="even">
+<td>Acteur principal</td>
+<td>Il déclenche le cas d'utilisation</td>
+<td>Placé à gauche</td>
+</tr>
+<tr class="odd">
+<td>Acteur secondaire</td>
+<td>Il est sollicité par le système pendant le cas</td>
+<td>Placé à droite</td>
+</tr>
+<tr class="even">
+<td>Cas d'utilisation</td>
+<td>Service rendu à un acteur, avec un résultat observable</td>
+<td>Ellipse, <strong>verbe à l'infinitif</strong></td>
+</tr>
+<tr class="odd">
+<td>Frontière</td>
+<td>Limite du système</td>
+<td>Grand rectangle nommé, les cas dedans</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-les-relations">3. Les relations</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Relation</th>
+<th>Trait</th>
+<th>Sens</th>
+<th>Quand l'utiliser</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Association</td>
+<td>Plein, sans flèche</td>
+<td>—</td>
+<td>L'acteur participe au cas</td>
+</tr>
+<tr class="even">
+<td>«include»</td>
+<td>Pointillé, flèche ouverte</td>
+<td>Du cas <strong>de base</strong> vers le cas
+<strong>inclus</strong></td>
+<td>Le cas inclus est <strong>toujours</strong> exécuté</td>
+</tr>
+<tr class="odd">
+<td>«extend»</td>
+<td>Pointillé, flèche ouverte</td>
+<td>Du cas <strong>optionnel</strong> vers le cas <strong>de
+base</strong></td>
+<td>Le cas optionnel s'ajoute <strong>sous condition</strong> (point
+d'extension)</td>
+</tr>
+<tr class="even">
+<td>Généralisation d'acteurs</td>
+<td>Plein, triangle creux</td>
+<td>De l'acteur <strong>spécialisé</strong> vers l'acteur
+<strong>général</strong></td>
+<td>Le spécialisé peut faire tout ce que fait le général, et plus</td>
+</tr>
+</tbody>
+</table>
+<p>Mémoire : « include = obligatoire, la flèche va vers ce qu'on inclut
+» ; « extend = optionnel, la flèche revient vers la base ».</p>
+<h3 id="4-exemple--le-distributeur-de-billets">4. Exemple : le
+distributeur de billets</h3>
+<p><img src="img/s05_1.png"
+alt="Chaque cas d&#39;utilisation est un service rendu à un acteur (cas d&#39;utilisation d&#39;un distributeur de billets)" /></p>
+<p>Retirer de l'argent inclut toujours S'authentifier. Imprimer un
+ticket ne se fait que si le client le demande : c'est une extension. Le
+client de la banque peut tout ce que fait un client, et en plus
+consulter son solde. Le serveur de la banque est un acteur
+secondaire.</p>
+<h3 id="5-la-démarche">5. La démarche</h3>
+<ol type="1">
+<li>Reprendre les acteurs du diagramme de contexte.</li>
+<li>Pour chaque acteur, se demander : « Qu'attend-il du système ? » → un
+cas d'utilisation par service.</li>
+<li>Repérer les morceaux communs à plusieurs cas → «include» ; les
+options sous condition → «extend».</li>
+<li>Dessiner la frontière, les cas dedans, les acteurs dehors, puis les
+relations.</li>
+</ol>
+<h3 id="6-erreurs-fréquentes">6. Erreurs fréquentes</h3>
+<ul>
+<li>Un cas d'utilisation qui est une fonction technique (« Lire la carte
+», « Écrire dans la base »).</li>
+<li>Des flèches sur les associations.</li>
+<li>«include» et «extend» dans le mauvais sens.</li>
+<li>Trop de cas d'utilisation : on vise 5 à 10 services, pas 30
+actions.</li>
+<li>Un acteur oublié alors qu'il est dans le contexte.</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Un cas = un service, verbe à l'infinitif ; acteurs dehors ; include =
+toujours, vers l'inclus ; extend = parfois, vers la base ;
+généralisation = triangle creux vers le général.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d’exercices élève imprimée, en binôme, à partir de la
+présentation du tableau de bord du Bernick et du diagramme de contexte
+de la séance 3.</p>
+<p><strong>Exercice 5.1 — Vrai cas d'utilisation ou fonction technique ?
+(4 min)</strong> Classer chaque proposition et justifier en quelques
+mots.</p>
+<p>(a) Consulter les données de navigation · (b) Convertir les trames
+NMEA · (c) Acquitter une alarme · (d) Écrire dans la base de données ·
+(e) Saisir un prélèvement · (f) Allumer l'écran · (g) Envoyer le rapport
+quotidien</p>
+<p><strong>Exercice 5.2 — Include ou extend ? (4 min)</strong> Pour
+chaque phrase, choisir la relation, et dessiner la flèche entre les deux
+ellipses dans le bon sens.</p>
+<ol type="1">
+<li>Pour saisir un prélèvement, le coordinateur doit toujours
+s'authentifier.</li>
+<li>En consultant l'historique, le coordinateur peut, s'il le demande,
+exporter les données en CSV.</li>
+<li>Pour configurer les seuils d'alarme, le chef de bord doit toujours
+s'authentifier.</li>
+<li>En envoyant le rapport, le chef de bord peut, si besoin, ajouter un
+commentaire libre.</li>
+</ol>
+<p><strong>Exercice 5.3 — Cas d'utilisation du tableau de bord (17
+min)</strong> Sur la fiche élève, compléter le diagramme préparé : les
+acteurs du contexte, au moins 7 cas d'utilisation, au moins un
+«include», un «extend» et une généralisation d'acteurs (le chef de bord
+peut faire tout ce que fait un équipier de quart).</p>
+</main></body></html>

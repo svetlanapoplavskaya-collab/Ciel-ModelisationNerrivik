@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 8 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-8--diagramme-de-déploiement--corrigé">Séance 8 —
+Diagramme de déploiement : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 8</a>.</p>
+<h3 id="exercice-81">Exercice 8.1</h3>
+<ul>
+<li><strong>«device»</strong> : Raspberry Pi 5, tablette, modem
+Iridium.</li>
+<li><strong>«executionEnvironment»</strong> : Raspberry Pi OS, Android,
+PostgreSQL (serveur de base de données).</li>
+<li><strong>«artifact»</strong> : journal.db, serveur_web, site_web,
+api_reception.</li>
+</ul>
+<h3 id="exercice-82">Exercice 8.2</h3>
+<ol type="1">
+<li>Wi-Fi / HTTP. 2. Série USB. 3. Iridium SBD (puis HTTPS jusqu'au
+serveur). 4. HTTPS (Internet).</li>
+</ol>
+<h3 id="exercice-83">Exercice 8.3</h3>
+<p><img src="img/s08_2.png"
+alt="Le rapport passe du Raspberry Pi au serveur à terre par le satellite (corrigé : diagramme de déploiement du tableau de bord)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>Nœud</th>
+<th>Environnement</th>
+<th>Artefacts</th>
+<th>Liens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>«device» Raspberry Pi 5</td>
+<td>Raspberry Pi OS (Linux)</td>
+<td>acquisition, journal.db, serveur_web, transmission</td>
+<td>Tablette : Wi-Fi / HTTP ; modem : série USB</td>
+</tr>
+<tr class="even">
+<td>«device» Tablette</td>
+<td>Android</td>
+<td>navigateur</td>
+<td>Raspberry Pi : Wi-Fi / HTTP</td>
+</tr>
+<tr class="odd">
+<td>«device» Modem Iridium</td>
+<td>—</td>
+<td>firmware</td>
+<td>Raspberry Pi : série ; serveur : Iridium SBD</td>
+</tr>
+<tr class="even">
+<td>«device» Serveur à terre</td>
+<td>Linux</td>
+<td>api_reception, PostgreSQL, site_web</td>
+<td>Modem : Iridium SBD ; PC : HTTPS</td>
+</tr>
+<tr class="odd">
+<td>«device» PC de la classe</td>
+<td>—</td>
+<td>navigateur</td>
+<td>Serveur : HTTPS</td>
+</tr>
+</tbody>
+</table>
+<p>Points de vigilance : la tablette et le PC de la classe ne sont
+<strong>jamais</strong> reliés directement au modem ; le serveur web
+tourne sur le Raspberry Pi, pas sur la tablette ; chaque lien porte un
+protocole.</p>
+</main></body></html>

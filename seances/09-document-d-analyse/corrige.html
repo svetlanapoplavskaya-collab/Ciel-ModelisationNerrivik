@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 9 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-9--document-danalyse-et-traçabilité--corrigé">Séance 9 —
+Document d'analyse et traçabilité : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 9</a>.</p>
+<h3 id="exercice-91">Exercice 9.1</h3>
+<p>1 Besoin · 2 Exigences · 3 Contexte · 4 Cas d'utilisation · 5
+Architecture (BDD, IBD) · 6 Déploiement · 7 Traçabilité · 8
+Conclusion.</p>
+<p>Variante acceptée : le contexte avant les exigences (on délimite le
+système, puis on dit ce qu'il doit faire).</p>
+<h3 id="exercice-92">Exercice 9.2</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Exigence</th>
+<th>Cas d'utilisation (refine)</th>
+<th>Bloc (satisfy)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>REQ-01 Navigation</td>
+<td>Consulter les données de navigation</td>
+<td>PasserelleNMEA2000, EcranTactile</td>
+</tr>
+<tr class="even">
+<td>REQ-02 Énergie</td>
+<td>Surveiller l'énergie</td>
+<td>CableVEDirect, EcranTactile</td>
+</tr>
+<tr class="odd">
+<td>REQ-03 Enregistrement</td>
+<td>Consulter l'historique</td>
+<td>UniteCentrale, StockageSSD</td>
+</tr>
+<tr class="even">
+<td>REQ-04 Prélèvements</td>
+<td>Saisir un prélèvement</td>
+<td>UniteCentrale</td>
+</tr>
+<tr class="odd">
+<td>REQ-05 Alarmes</td>
+<td>Acquitter une alarme</td>
+<td>Buzzer, EcranTactile</td>
+</tr>
+<tr class="even">
+<td>REQ-06 Rapport</td>
+<td>Envoyer le rapport quotidien</td>
+<td>ModemIridium, AntenneIridium</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercice-93">Exercice 9.3</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Erreur</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Pas de contact direct : le serveur passe par le réseau Iridium. Le
+retirer du contexte.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Solution technique : exprimer le besoin (« conserver 12 mois de
+données »).</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Fonction technique, pas un service rendu à un acteur : la
+retirer.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Sens inversé : «include» va du cas de base (Saisir un prélèvement)
+vers le cas inclus.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>La tablette est extérieure au système : elle n'est pas une partie du
+BDD.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Le serveur web s'exécute sur le Raspberry Pi ; la tablette n'héberge
+que le navigateur.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercice-94">Exercice 9.4</h3>
+<p>Exemple attendu :</p>
+<blockquote>
+<p><strong>Figure 6 – Le tableau de bord est construit autour d'une
+unité centrale et de 10 sous-ensembles.</strong> Trois blocs recueillent
+les données des instruments, de la sonde et des batteries ; trois autres
+les affichent et les transmettent (écran, Wi-Fi, modem satellite). Les
+instruments et les tablettes, extérieurs au système, n'y figurent
+pas.</p>
+</blockquote>
+<p>Critères : un numéro, un titre qui donne le message, 2 à 3 lignes qui
+expliquent sans décrire chaque trait.</p>
+</main></body></html>

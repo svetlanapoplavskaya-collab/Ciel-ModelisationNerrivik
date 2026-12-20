@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 4 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-4--diagramme-des-exigences--corrigé">Séance 4 — Diagramme
+des exigences : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 4</a>.</p>
+<h3 id="exercice-41">Exercice 4.1</h3>
+<ul>
+<li>(a) « Le tableau de bord doit rafraîchir les données de navigation
+au moins une fois par seconde. »</li>
+<li>(b) « Le tableau de bord doit consommer moins de 10 W en
+fonctionnement normal. »</li>
+<li>(c) Ce n'est pas une exigence : c'est une solution technique. Le
+besoin réel peut être : « Le tableau de bord doit pouvoir être réparé à
+bord avec des pièces disponibles dans les escales. »</li>
+<li>(d) Deux idées dans une phrase, dont une floue. Séparer : « Le
+tableau de bord doit afficher la profondeur. » et « Un équipier doit
+pouvoir acquitter une alarme en un seul appui. »</li>
+</ul>
+<h3 id="exercice-42">Exercice 4.2</h3>
+<table>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>Type</th>
+<th>Catégorie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>F</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>NF</td>
+<td>Énergie</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>F</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>NF</td>
+<td>Environnement</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>NF</td>
+<td>Sécurité</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>F</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercice-43">Exercice 4.3</h3>
+<p><img src="img/s04_2.png"
+alt="REQ-00 se décompose en 6 exigences F et 6 exigences NF (corrigé : diagramme des exigences du tableau de bord)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>Id</th>
+<th>Texte (« Le tableau de bord doit… »)</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>REQ-00</td>
+<td>centraliser, afficher, enregistrer et transmettre les données du
+bord et de la mission</td>
+<td>Globale</td>
+</tr>
+<tr class="even">
+<td>REQ-01</td>
+<td>afficher la position, le cap, la vitesse, le vent et la
+profondeur</td>
+<td>F</td>
+</tr>
+<tr class="odd">
+<td>REQ-02</td>
+<td>afficher la tension, le courant et la charge des batteries</td>
+<td>F</td>
+</tr>
+<tr class="even">
+<td>REQ-03</td>
+<td>enregistrer toutes les mesures avec leur date et leur heure</td>
+<td>F</td>
+</tr>
+<tr class="odd">
+<td>REQ-04</td>
+<td>enregistrer les fiches de prélèvement de microplastiques</td>
+<td>F</td>
+</tr>
+<tr class="even">
+<td>REQ-05</td>
+<td>déclencher une alarme sonore et visuelle en cas de haut-fond, de
+batterie faible ou de dérive au mouillage</td>
+<td>F</td>
+</tr>
+<tr class="odd">
+<td>REQ-06</td>
+<td>envoyer chaque jour un rapport à terre par satellite</td>
+<td>F</td>
+</tr>
+<tr class="even">
+<td>REQ-07</td>
+<td>rafraîchir les données de navigation au moins 1 fois par
+seconde</td>
+<td>NF performance</td>
+</tr>
+<tr class="odd">
+<td>REQ-08</td>
+<td>consommer moins de 10 W</td>
+<td>NF énergie</td>
+</tr>
+<tr class="even">
+<td>REQ-09</td>
+<td>fonctionner de −10 °C à +50 °C avec 95 % d'humidité</td>
+<td>NF environnement</td>
+</tr>
+<tr class="odd">
+<td>REQ-10</td>
+<td>produire un rapport quotidien de moins de 2 ko</td>
+<td>NF coût de transmission</td>
+</tr>
+<tr class="even">
+<td>REQ-11</td>
+<td>protéger les réglages par un mot de passe</td>
+<td>NF sécurité</td>
+</tr>
+<tr class="odd">
+<td>REQ-12</td>
+<td>conserver 12 mois de données</td>
+<td>NF capacité</td>
+</tr>
+</tbody>
+</table>
+<p>Relations attendues :</p>
+<ul>
+<li>contenance : REQ-01 à REQ-12 reliées à REQ-00, ⊕ côté REQ-00 ;</li>
+<li>REQ-07 «deriveReqt» vers REQ-01 ; REQ-10 «deriveReqt» vers REQ-06 ;
+REQ-12 «deriveReqt» vers REQ-03.</li>
+</ul>
+<p>Astuce de mise en page : REQ-00 en haut, les F sur une ligne, les NF
+sur la ligne du dessous, chaque exigence dérivée sous sa source.</p>
+<h3 id="exercice-44">Exercice 4.4</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Paire</th>
+<th>Flèche</th>
+<th>Mot-clé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(a)</td>
+<td>REQ-07 → REQ-01</td>
+<td>«deriveReqt»</td>
+</tr>
+<tr class="even">
+<td>(b)</td>
+<td>Modem Iridium → REQ-06</td>
+<td>«satisfy»</td>
+</tr>
+<tr class="odd">
+<td>(c)</td>
+<td>Saisir un prélèvement → REQ-04</td>
+<td>«refine»</td>
+</tr>
+<tr class="even">
+<td>(d)</td>
+<td>Test de consommation → REQ-08</td>
+<td>«verify»</td>
+</tr>
+</tbody>
+</table>
+<p>Toutes les flèches sont en pointillés, tête ouverte, et pointent vers
+l'exigence de référence.</p>
+</main></body></html>

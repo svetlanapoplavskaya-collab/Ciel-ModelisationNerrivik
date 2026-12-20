@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 5 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-5--diagramme-des-cas-dutilisation--corrigé">Séance 5 —
+Diagramme des cas d'utilisation : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 5</a>.</p>
+<h3 id="exercice-51">Exercice 5.1</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Proposition</th>
+<th>Classement</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(a) Consulter les données de navigation</td>
+<td>Cas d'utilisation</td>
+<td>L'équipier obtient un résultat (il voit sa position)</td>
+</tr>
+<tr class="even">
+<td>(b) Convertir les trames NMEA</td>
+<td>Fonction technique</td>
+<td>Traitement interne, aucun acteur ne le demande</td>
+</tr>
+<tr class="odd">
+<td>(c) Acquitter une alarme</td>
+<td>Cas d'utilisation</td>
+<td>Action de l'équipier, résultat visible</td>
+</tr>
+<tr class="even">
+<td>(d) Écrire dans la base de données</td>
+<td>Fonction technique</td>
+<td>Moyen interne de réaliser un service</td>
+</tr>
+<tr class="odd">
+<td>(e) Saisir un prélèvement</td>
+<td>Cas d'utilisation</td>
+<td>Service rendu au coordinateur</td>
+</tr>
+<tr class="even">
+<td>(f) Allumer l'écran</td>
+<td>Fonction technique</td>
+<td>Action matérielle, pas un service</td>
+</tr>
+<tr class="odd">
+<td>(g) Envoyer le rapport quotidien</td>
+<td>Cas d'utilisation</td>
+<td>Service rendu au chef de bord, acteur secondaire Iridium</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercice-52">Exercice 5.2</h3>
+<table>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>Relation</th>
+<th>Flèche</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>«include»</td>
+<td>Saisir un prélèvement → S'authentifier</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>«extend»</td>
+<td>Exporter en CSV → Consulter l'historique (condition : demande
+d'export)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>«include»</td>
+<td>Configurer les seuils → S'authentifier</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>«extend»</td>
+<td>Ajouter un commentaire → Envoyer le rapport (condition : besoin d'un
+commentaire)</td>
+</tr>
+</tbody>
+</table>
+<p>Indice pour les étudiants : « toujours » → include ; « peut, si… » →
+extend.</p>
+<h3 id="exercice-53">Exercice 5.3</h3>
+<p><img src="img/s05_2.png"
+alt="Trois membres d&#39;équipage utilisent 10 services du tableau de bord (corrigé : diagramme des cas d&#39;utilisation du tableau de bord)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>Cas d'utilisation</th>
+<th>Acteur principal</th>
+<th>Acteur secondaire</th>
+<th>Relation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UC1 Consulter les données de navigation</td>
+<td>Équipier de quart</td>
+<td>Instruments NMEA 2000</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>UC2 Surveiller l'énergie</td>
+<td>Équipier de quart</td>
+<td>Moniteur de batteries</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>UC3 Acquitter une alarme</td>
+<td>Équipier de quart</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>UC4 Activer la surveillance de mouillage</td>
+<td>Équipier de quart</td>
+<td>Instruments NMEA 2000</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>UC5 Saisir un prélèvement</td>
+<td>Coordinateur scientifique</td>
+<td>Instruments NMEA 2000</td>
+<td>«include» UC9</td>
+</tr>
+<tr class="even">
+<td>UC6 Consulter l'historique</td>
+<td>Coordinateur scientifique</td>
+<td>—</td>
+<td>étendu par UC7</td>
+</tr>
+<tr class="odd">
+<td>UC7 Exporter les données en CSV</td>
+<td>—</td>
+<td>—</td>
+<td>«extend» vers UC6</td>
+</tr>
+<tr class="even">
+<td>UC8 Configurer les seuils d'alarme</td>
+<td>Chef de bord</td>
+<td>—</td>
+<td>«include» UC9</td>
+</tr>
+<tr class="odd">
+<td>UC9 S'authentifier</td>
+<td>—</td>
+<td>—</td>
+<td>inclus par UC5 et UC8</td>
+</tr>
+<tr class="even">
+<td>UC10 Envoyer le rapport quotidien</td>
+<td>Chef de bord</td>
+<td>Réseau Iridium</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Généralisation : Chef de bord → Équipier de quart (triangle creux
+vers l'équipier). Le chef de bord n'a donc pas besoin d'être relié à UC1
+à UC4.</li>
+<li>Mise en page conseillée : acteurs humains à gauche, capteurs et
+Iridium à droite, UC9 au centre pour limiter les croisements.</li>
+<li>Points de vigilance à la correction : aucune flèche sur les
+associations ; tous les acteurs du contexte sont présents (sauf le
+milieu marin, qui n'est pas un acteur).</li>
+</ul>
+</main></body></html>

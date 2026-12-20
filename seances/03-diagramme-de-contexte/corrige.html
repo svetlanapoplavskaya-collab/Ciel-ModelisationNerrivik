@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 3 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-3--diagramme-de-contexte--corrigé">Séance 3 — Diagramme
+de contexte : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 3</a>.</p>
+<h3 id="exercice-31">Exercice 3.1</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Contact direct ?</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chef de bord, équipier de quart, coordinateur scientifique</td>
+<td>Oui</td>
+<td>Acteurs humains</td>
+</tr>
+<tr class="even">
+<td>Instruments NMEA 2000, sonde océanographique, moniteur de
+batteries</td>
+<td>Oui</td>
+<td>Systèmes externes (capteurs)</td>
+</tr>
+<tr class="odd">
+<td>Réseau satellite Iridium</td>
+<td>Oui</td>
+<td>Système externe</td>
+</tr>
+<tr class="even">
+<td>Air humide et salé (milieu marin)</td>
+<td>Oui</td>
+<td>Environnement</td>
+</tr>
+<tr class="odd">
+<td>Serveur de l'association</td>
+<td>Non : il passe par le réseau Iridium</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Classes partenaires, sponsors</td>
+<td>Non : ils consultent le site web du serveur</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Filet manta</td>
+<td>Non : ses données sont saisies par le coordinateur</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercice-32">Exercice 3.2</h3>
+<p><img src="img/s03_2.png"
+alt="Le tableau de bord touche 3 acteurs, 4 systèmes externes et le milieu (corrigé : diagramme de contexte du tableau de bord du Bernick)" /></p>
+<p>Au centre : <code>«system» Tableau de bord du Bernick</code>. Autour,
+8 éléments reliés par un trait plein sans flèche :</p>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Notation</th>
+<th>Nom de l'association</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Équipier de quart</td>
+<td>Bonhomme</td>
+<td>consulte navigation et énergie, acquitte les alarmes</td>
+</tr>
+<tr class="even">
+<td>Chef de bord</td>
+<td>Bonhomme</td>
+<td>règle les seuils, valide le rapport</td>
+</tr>
+<tr class="odd">
+<td>Coordinateur scientifique</td>
+<td>Bonhomme</td>
+<td>saisit les prélèvements, exporte les mesures</td>
+</tr>
+<tr class="even">
+<td>Instruments NMEA 2000</td>
+<td>«external»</td>
+<td>fournissent position, cap, vitesse, vent, profondeur</td>
+</tr>
+<tr class="odd">
+<td>Sonde océanographique</td>
+<td>«external»</td>
+<td>fournit température et salinité</td>
+</tr>
+<tr class="even">
+<td>Moniteur de batteries</td>
+<td>«external»</td>
+<td>fournit tension, courant, charge</td>
+</tr>
+<tr class="odd">
+<td>Réseau Iridium</td>
+<td>«external»</td>
+<td>achemine le rapport quotidien</td>
+</tr>
+<tr class="even">
+<td>Milieu marin</td>
+<td>«external»</td>
+<td>humidité, sel, roulis, froid</td>
+</tr>
+</tbody>
+</table>
+<p>Conseil de mise en page : acteurs humains à gauche, capteurs à
+droite, réseau en haut, environnement en bas.</p>
+<p>Barème indicatif (si l'on note) : 8 éléments justes 4 pts, notation 2
+pts, associations nommées 2 pts, aucun intrus 2 pts.</p>
+<h3 id="exercice-33">Exercice 3.3</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Erreur</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Flèches</td>
+<td>Traits pleins sans flèche : une association n'a pas de sens.</td>
+</tr>
+<tr class="even">
+<td>2. Raspberry Pi</td>
+<td>C'est un composant interne : il n'a rien à faire dans le contexte
+(boîte noire). Il apparaîtra dans le BDD.</td>
+</tr>
+<tr class="odd">
+<td>3. Classes partenaires</td>
+<td>Pas de contact direct : elles passent par le site web. Les
+retirer.</td>
+</tr>
+<tr class="even">
+<td>4. « Pierre »</td>
+<td>Un acteur est un rôle : « Chef de bord » ou « Équipier de quart
+».</td>
+</tr>
+<tr class="odd">
+<td>5. Trait sans nom</td>
+<td>Nommer l'échange : « achemine le rapport quotidien ».</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

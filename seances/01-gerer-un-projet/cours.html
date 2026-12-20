@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 1 — Gérer un projet : cycle en V et Scrum</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-1--gérer-un-projet--cycle-en-v-et-scrum">Séance 1 — Gérer
+un projet : cycle en V et Scrum</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait expliquer la différence entre
+cycle en V et méthode agile, et nommer les rôles, artefacts et
+événements de Scrum.</p>
+<p><strong>Prérequis</strong> : aucun. <strong>Matériel</strong> :
+tableau, feutres. <strong>Format</strong> : cours au tableau, exercices
+sur papier en binôme, correction au tableau.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–5 min</td>
+<td>Accroche</td>
+<td>Raconter un projet qui échoue (cours §1) ; la classe liste ce qui a
+manqué</td>
+</tr>
+<tr class="even">
+<td>5–25 min</td>
+<td>Cours</td>
+<td>Projet, cascade et cycle en V, agilité et Scrum</td>
+</tr>
+<tr class="odd">
+<td>25–40 min</td>
+<td>Exercices</td>
+<td>Ex. 1.1 à 1.3 sur papier, en binôme</td>
+</tr>
+<tr class="even">
+<td>40–55 min</td>
+<td>Correction</td>
+<td>Un binôme par exercice corrige au tableau</td>
+</tr>
+<tr class="odd">
+<td>55–60 min</td>
+<td>Bilan</td>
+<td>Chacun écrit les 3 mots les plus importants de la séance</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-quest-ce-quun-projet-">1. Qu'est-ce qu'un projet ?</h3>
+<p><strong>Accroche.</strong> Une équipe doit livrer le logiciel d'une
+borne de recharge avant l'ouverture d'un parking. Personne n'a écrit ce
+que le client voulait, le client découvre le produit la veille de
+l'ouverture, il manque le paiement par carte. Le projet est en retard et
+le produit ne convient pas.</p>
+<p>Un <strong>projet</strong> est un ensemble d'activités qui a :</p>
+<ul>
+<li>un <strong>objectif unique</strong> (un produit ou un service à
+livrer : le <strong>livrable</strong>) ;</li>
+<li>un <strong>début et une fin</strong> ;</li>
+<li>des <strong>ressources limitées</strong> (personnes, argent,
+temps).</li>
+</ul>
+<p>On le pilote avec trois contraintes qui se tiennent entre elles, le
+<strong>triangle Qualité – Coût – Délai</strong> : si on raccourcit le
+délai, il faut plus de moyens ou accepter moins de qualité.</p>
+<p>Deux rôles : le <strong>client</strong> (maîtrise d'ouvrage, MOA)
+exprime le besoin et reçoit le produit ; le <strong>réalisateur</strong>
+(maîtrise d'œuvre, MOE) conçoit et fabrique.</p>
+<h3 id="2-le-modèle-en-cascade-et-le-cycle-en-v">2. Le modèle en cascade
+et le cycle en V</h3>
+<p><img src="img/s01_1.png"
+alt="Modèle en cascade : spécifications, analyse, design, développement, validation, déploiement" /></p>
+<p><strong>Lire l'image :</strong> les étapes s'enchaînent une seule
+fois, dans l'ordre, chacune attend la fin de la précédente ; le produit
+n'est livré qu'à la dernière. Le cycle en V reprend cette cascade et
+place un test en face de chaque étape.</p>
+<p>On descend le V pour <strong>définir et concevoir</strong>, on le
+remonte pour <strong>tester</strong>. Chaque étape de descente a son
+test en face.</p>
+<p><img src="img/s01_2.png"
+alt="Chaque étape de conception a son test en face (cycle en V · 3 étapes de conception, 3 niveaux de test)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>Descente (définir)</th>
+<th>Bas du V</th>
+<th>Remontée (vérifier)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Spécification : quel est le besoin ? (exigences)</td>
+<td></td>
+<td>Recette : le client vérifie que le produit répond au besoin</td>
+</tr>
+<tr class="even">
+<td>Conception générale : quelle architecture ?</td>
+<td></td>
+<td>Tests d'intégration : les parties fonctionnent-elles ensemble ?</td>
+</tr>
+<tr class="odd">
+<td>Conception détaillée : comment chaque partie ?</td>
+<td></td>
+<td>Tests unitaires : chaque partie fonctionne-t-elle seule ?</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Réalisation (codage, câblage)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Avantages</strong> : étapes claires, documents complets,
+adapté quand le besoin est <strong>stable</strong> et quand une norme
+impose des tests formels.</li>
+<li><strong>Limites</strong> : le client ne voit le produit qu'à la fin
+; une erreur de spécification coûte très cher à corriger.</li>
+</ul>
+<h3 id="3-lagilité-et-scrum">3. L'agilité et Scrum</h3>
+<p>Les méthodes <strong>agiles</strong> livrent le produit par petits
+morceaux, souvent, et s'adaptent aux retours du client. Elles
+privilégient les échanges entre personnes, un produit qui fonctionne, la
+collaboration avec le client et l'acceptation du changement.</p>
+<p><img src="img/s01_3.png"
+alt="Méthodologie agile : trois sprints successifs, chacun avec planification, design, développement, test, révision et déploiement" /></p>
+<p><strong>Lire l'image :</strong> chaque sprint refait un petit cycle
+complet (de la planification au test) et se termine par un déploiement ;
+le sprint suivant repart de ce qui a été livré et des retours du
+client.</p>
+<p><img src="img/s01_4.png"
+alt="Cascade et itératif : construire une voiture pièce par pièce ou livrer à chaque étape un moyen de transport utilisable" /></p>
+<p><strong>Lire l'image :</strong></p>
+<ul>
+<li><strong>Cascade (cycle en V)</strong> : on construit pièce par pièce
+; le client n'a rien d'utilisable avant la fin.</li>
+<li><strong>Itératif (Scrum)</strong> : chaque livraison est déjà
+utilisable et s'améliore grâce aux retours du client.</li>
+</ul>
+<p><strong>Scrum</strong> est le cadre agile le plus utilisé. On
+travaille en <strong>sprints</strong> : des périodes de durée fixe
+(souvent 2 à 4 semaines) qui produisent chacune un
+<strong>incrément</strong> utilisable.</p>
+<p><img src="img/s01_5.png"
+alt="Un sprint transforme des items du backlog en incrément validé (cycle d&#39;un sprint Scrum)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>Catégorie</th>
+<th>Élément</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rôles</td>
+<td>Product Owner (PO)</td>
+<td>Porte le besoin du client, classe les priorités, accepte ou refuse
+le travail</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Scrum Master</td>
+<td>Fait respecter le cadre, anime les rituels, aide à lever les
+blocages</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Équipe de développement</td>
+<td>Réalise le travail ; s'organise elle-même</td>
+</tr>
+<tr class="even">
+<td>Artefacts</td>
+<td>Backlog produit</td>
+<td>Liste classée de tout ce qu'il faut produire</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Backlog de sprint</td>
+<td>Ce que l'équipe s'engage à faire pendant ce sprint</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Incrément</td>
+<td>Résultat terminé à la fin du sprint</td>
+</tr>
+<tr class="odd">
+<td>Événements</td>
+<td>Sprint</td>
+<td>Période fixe qui contient tous les autres événements</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Sprint planning</td>
+<td>Choisir les items du backlog et les découper en tâches</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Daily</td>
+<td>Point de quelques minutes : fait, à faire, blocages</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Revue de sprint</td>
+<td>Montrer l'incrément au PO, qui l'accepte ou non</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Rétrospective</td>
+<td>Améliorer la façon de travailler pour le sprint suivant</td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>Definition of Done</strong> est la liste des critères
+qu'un item doit remplir pour être « Terminé ». Le
+<strong>Kanban</strong> est le tableau qui montre où en est chaque item
+(À faire → En cours → À valider → Terminé).</p>
+<h3 id="à-retenir">À retenir</h3>
+<ol type="1">
+<li>Un projet = un objectif, un début, une fin, des ressources
+limitées.</li>
+<li>Cycle en V : on définit en descendant, on teste en remontant ;
+chaque étape a son test.</li>
+<li>Scrum : 3 rôles, 3 artefacts, 5 événements.</li>
+<li>Le PO dit <strong>quoi</strong> et dans quel ordre ; l'équipe dit
+<strong>comment</strong>.</li>
+<li>Un item n'est terminé que s'il respecte la Definition of Done.</li>
+</ol>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d’exercices élève imprimée, en binôme. Les réponses sont
+corrigées au tableau.</p>
+<p><strong>Exercice 1.1 — V ou Scrum ? (5 min)</strong> Pour chaque
+situation, choisir la démarche la plus adaptée et justifier en une
+phrase.</p>
+<ol type="1">
+<li>Le client de la mission ne sait pas encore quelles données il veut
+voir sur le tableau de bord.</li>
+<li>Le câblage électrique du bateau doit être certifié avant le départ,
+selon une norme figée.</li>
+<li>L'équipage veut tester l'affichage pendant les navigations d'essai
+et donner son avis tous les quinze jours.</li>
+<li>Le fabricant du modem satellite impose un protocole d'essais en 6
+étapes, décrit à l'avance.</li>
+</ol>
+<p><strong>Exercice 1.2 — Le cycle en V (4 min)</strong> Sur la fiche
+élève, écrire dans les cases du V : spécification, conception générale,
+conception détaillée, réalisation, tests unitaires, tests d'intégration,
+recette. Relier chaque étape de descente à son test.</p>
+<p><strong>Exercice 1.3 — Scrum dans une équipe (6 min)</strong> Classer
+chaque élément dans la bonne colonne : <em>Rôle</em>, <em>Artefact</em>,
+<em>Événement</em>, <em>Outil</em>.</p>
+<p>Situation : trois développeurs réalisent l'application d'un club de
+voile en Scrum, avec un représentant du club.</p>
+<p>Le représentant du club · le développeur qui anime les réunions et
+lève les blocages · les trois développeurs · la liste classée de toutes
+les fonctionnalités voulues · la réunion de 10 minutes chaque matin · le
+tableau À faire / En cours / Terminé · la version de l'application
+livrée au bout de 2 semaines · la démonstration au club en fin de sprint
+· la réunion « comment mieux travailler ? » · les fonctionnalités
+choisies pour ces 2 semaines.</p>
+</main></body></html>

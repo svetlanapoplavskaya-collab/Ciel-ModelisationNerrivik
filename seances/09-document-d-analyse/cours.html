@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 9 — Document d&#x27;analyse et traçabilité</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-9--document-danalyse-et-traçabilité">Séance 9 — Document
+d'analyse et traçabilité</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait organiser un document d'analyse,
+présenter une figure avec son commentaire, construire une matrice de
+traçabilité et repérer les incohérences entre diagrammes.</p>
+<p><strong>Prérequis</strong> : tous les diagrammes prioritaires
+(séances 3 à 8). <strong>Matériel</strong> : tableau, corrigés des
+séances 3 à 8 imprimés.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–18 min</td>
+<td>Cours</td>
+<td>Rôle du document, plan type, présentation des figures, matrice de
+traçabilité, liste de vérification</td>
+</tr>
+<tr class="even">
+<td>18–21 min</td>
+<td>Exercice 9.1</td>
+<td>Remettre le plan dans l'ordre</td>
+</tr>
+<tr class="odd">
+<td>21–31 min</td>
+<td>Exercice 9.2</td>
+<td>Matrice de traçabilité</td>
+</tr>
+<tr class="even">
+<td>31–39 min</td>
+<td>Exercice 9.3</td>
+<td>Relire un extrait et trouver les défauts</td>
+</tr>
+<tr class="odd">
+<td>39–47 min</td>
+<td>Exercice 9.4</td>
+<td>Rédiger le paragraphe d'introduction</td>
+</tr>
+<tr class="even">
+<td>47–60 min</td>
+<td>Correction</td>
+<td>Au tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-à-quoi-sert-le-document-danalyse-">1. À quoi sert le document
+d'analyse ?</h3>
+<p>Il rassemble tout le modèle dans un ordre lisible par quelqu'un qui
+n'a pas suivi le projet : le client, un collègue, l'équipe qui codera
+ensuite. Chaque diagramme y est expliqué et relié aux autres.</p>
+<h3 id="2-le-plan-type">2. Le plan type</h3>
+<p><img src="img/s09_1.png"
+alt="Le document d&#39;analyse suit le chemin du besoin à la solution (plan type d&#39;un document d&#39;analyse en 8 parties)" /></p>
+<p>On ajoute une page de garde (titre, auteurs, date, version) au début,
+et les limites de l'analyse à la fin.</p>
+<h3 id="3-présenter-une-figure">3. Présenter une figure</h3>
+<ul>
+<li>Chaque diagramme est une <strong>figure numérotée et titrée</strong>
+: « Figure 3 – Diagramme de contexte du distributeur ».</li>
+<li>Sous la figure, <strong>2 à 3 lignes</strong> qui disent ce qu'il
+faut y voir : le message, pas la description de chaque trait.</li>
+<li>Le texte renvoie à la figure par son numéro.</li>
+</ul>
+<p>Exemple : <em>« Figure 3 – Le distributeur échange avec trois acteurs
+humains et deux systèmes externes. Le serveur de la banque est le seul à
+autoriser un retrait. »</em></p>
+<h3 id="4-la-matrice-de-traçabilité">4. La matrice de traçabilité</h3>
+<p>C'est un tableau <strong>exigences × éléments du modèle</strong>.
+Pour chaque exigence, on indique le cas d'utilisation qui la précise
+(«refine») et le bloc qui la réalise («satisfy»). Une ligne vide signale
+un oubli.</p>
+<p>Exemple (distributeur de billets) :</p>
+<table>
+<thead>
+<tr class="header">
+<th>Exigence</th>
+<th>Cas d'utilisation (refine)</th>
+<th>Bloc (satisfy)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>REQ-01 Vérifier le code</td>
+<td>S'authentifier</td>
+<td>Lecteur de carte, clavier</td>
+</tr>
+<tr class="even">
+<td>REQ-02 Délivrer le montant</td>
+<td>Retirer de l'argent</td>
+<td>Module de distribution</td>
+</tr>
+<tr class="odd">
+<td>REQ-03 Servir en moins de 30 s</td>
+<td>Retirer de l'argent</td>
+<td>Module de distribution</td>
+</tr>
+<tr class="even">
+<td>REQ-04 Bloquer après 3 codes faux</td>
+<td>S'authentifier</td>
+<td>Lecteur de carte</td>
+</tr>
+<tr class="odd">
+<td>REQ-05 Fonctionner de −20 °C à +50 °C</td>
+<td>— (contrainte)</td>
+<td>Boîtier chauffé</td>
+</tr>
+</tbody>
+</table>
+<p>Une exigence d'environnement n'a souvent pas de cas d'utilisation :
+on le signale par un tiret, pas par une case vide.</p>
+<h3 id="5-la-liste-de-relecture">5. La liste de relecture</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Les mêmes noms partout (acteurs,
+blocs, exigences).</label></li>
+<li><label><input type="checkbox" />Aucune solution technique dans les
+exigences.</label></li>
+<li><label><input type="checkbox" />Chaque acteur du contexte apparaît
+dans les cas d'utilisation.</label></li>
+<li><label><input type="checkbox" />Chaque part de l'IBD est un bloc du
+BDD.</label></li>
+<li><label><input type="checkbox" />Chaque exigence a une ligne remplie
+dans la matrice.</label></li>
+<li><label><input type="checkbox" />Chaque figure est numérotée, titrée
+et commentée.</label></li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Un plan qui va du besoin à la solution ; une figure = un numéro, un
+titre, 2 à 3 lignes ; la matrice prouve que rien n'est oublié.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d’exercices élève imprimée, en binôme, avec les corrigés
+des séances 3 à 8 (tableau de bord).</p>
+<p><strong>Exercice 9.1 — Remettre le plan dans l'ordre (3 min)</strong>
+Numéroter ces parties dans l'ordre du document d'analyse : Déploiement ·
+Exigences · Conclusion · Contexte · Architecture (BDD, IBD) · Besoin ·
+Traçabilité · Cas d'utilisation.</p>
+<p><strong>Exercice 9.2 — Matrice de traçabilité (12 min)</strong> Pour
+REQ-01 à REQ-06 du tableau de bord, indiquer le cas d'utilisation qui la
+précise et le bloc qui la satisfait.</p>
+<p><strong>Exercice 9.3 — Trouver les incohérences (10 min)</strong> Un
+binôme a rendu ce dossier. Trouver les 6 erreurs et les corriger.</p>
+<ol type="1">
+<li>Le contexte relie le serveur de l'association directement au tableau
+de bord.</li>
+<li>Exigence REQ-13 : « Le tableau de bord doit utiliser SQLite. »</li>
+<li>Le diagramme des cas d'utilisation contient « Lire le bus NMEA
+».</li>
+<li>La flèche «include» part de « S'authentifier » vers « Saisir un
+prélèvement ».</li>
+<li>Le BDD compose la tablette de l'équipage dans TableauDeBord.</li>
+<li>Le déploiement place l'artefact serveur_web sur la tablette.</li>
+</ol>
+<p><strong>Exercice 9.4 — Commenter une figure (8 min)</strong> Rédiger
+le titre et le commentaire (2 à 3 lignes) de la figure « BDD du tableau
+de bord » pour le document d'analyse.</p>
+</main></body></html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 12 — Git et GitHub : versionner et travailler à plusieurs</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1
+id="séance-12--git-et-github--versionner-et-travailler-à-plusieurs">Séance
+12 — Git et GitHub : versionner et travailler à plusieurs</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-de-la-séance">Objectifs de la séance</h2>
+<p>À la fin de l'heure, l'étudiant sait décrire la vie d'un logiciel
+(livraison, maintenance, évolution), expliquer pourquoi on versionne,
+faire la différence entre Git et GitHub, écrire les commandes de base
+(clone, status, add, commit, log, push, pull), créer une branche, la
+fusionner et résoudre un conflit simple.</p>
+<p><strong>Prérequis</strong> : aucun. <strong>Matériel</strong> :
+tableau, feutres de 2 couleurs. <strong>Format</strong> : cours au
+tableau, exercices sur papier en binôme, correction au tableau. Les
+commandes se testent sur poste lors d'une séance de TP ultérieure.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–5 min</td>
+<td>Accroche</td>
+<td>Le dossier « rapport_final_v3_VRAI_bis » : la classe liste ce qui ne
+va pas</td>
+</tr>
+<tr class="even">
+<td>5–20 min</td>
+<td>Cours A</td>
+<td>Vie d'un logiciel et maintenance, pourquoi versionner, Git et
+GitHub, les 4 zones, les commandes de base, le message de commit</td>
+</tr>
+<tr class="odd">
+<td>20–30 min</td>
+<td>Exercices</td>
+<td>Ex. 12.1 Remettre les commandes dans l'ordre · Ex. 12.2 Où est le
+fichier ?</td>
+</tr>
+<tr class="even">
+<td>30–42 min</td>
+<td>Cours B</td>
+<td>Branches, fusion, pull request sur GitHub, conflit, .gitignore</td>
+</tr>
+<tr class="odd">
+<td>42–52 min</td>
+<td>Exercices</td>
+<td>Ex. 12.3 Résoudre un conflit</td>
+</tr>
+<tr class="even">
+<td>52–60 min</td>
+<td>Correction</td>
+<td>Au tableau, un binôme par exercice</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-la-vie-dun-logiciel">1. La vie d'un logiciel</h3>
+<p>Un logiciel n'est pas terminé le jour où on le livre. Il est utilisé
+pendant des années, et pendant tout ce temps on le corrige et on le fait
+évoluer. Dans la plupart des entreprises, on passe plus de temps à
+<strong>maintenir</strong> des logiciels existants qu'à en écrire de
+nouveaux.</p>
+<p><img src="img/s12_1.png"
+alt="Un logiciel vit des années après sa première livraison (la vie d&#39;un logiciel : développement, livraison, utilisation, maintenance et évolution)" /></p>
+<p><strong>Lire le schéma.</strong> L'équipe développe puis livre une
+première version (v1.0). Les utilisateurs signalent des bugs et
+demandent de nouvelles fonctions : l'équipe repart en développement et
+livre une nouvelle version. Le cycle tourne jusqu'à la fin de vie du
+logiciel.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Type de maintenance</th>
+<th>Quand ?</th>
+<th>Exemple (borne de recharge)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Corrective</td>
+<td>Un bug est découvert</td>
+<td>La borne affiche un mauvais montant : on corrige le calcul</td>
+</tr>
+<tr class="even">
+<td>Évolutive</td>
+<td>Le client demande une nouvelle fonction</td>
+<td>Ajouter le paiement sans contact</td>
+</tr>
+<tr class="odd">
+<td>Adaptative</td>
+<td>L'environnement change</td>
+<td>Nouveau modèle de lecteur de carte, nouvelle version du système
+d'exploitation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Numéroter les versions.</strong> On utilise souvent la forme
+<strong>MAJEUR.MINEUR.CORRECTIF</strong> :</p>
+<ul>
+<li><strong>v1.0.1</strong> : correction d'un bug, rien d'autre ne
+change (maintenance corrective).</li>
+<li><strong>v1.1.0</strong> : nouvelle fonction, compatible avec
+l'existant (évolution).</li>
+<li><strong>v2.0.0</strong> : changement important qui n'est plus
+compatible avec l'ancienne version.</li>
+</ul>
+<p>Avec Git, on marque le commit livré par une étiquette :
+<code>git tag v1.0</code>. On saura toujours retrouver le code exact de
+chaque version livrée.</p>
+<h3 id="2-pourquoi-versionner-">2. Pourquoi versionner ?</h3>
+<p><strong>Accroche.</strong> Dans le dossier partagé d'une équipe, on
+trouve : <em>rapport.docx</em>, <em>rapport_v2.docx</em>,
+<em>rapport_final.docx</em>, <em>rapport_final_v3_VRAI.docx</em>.
+Personne ne sait quelle version est la bonne, qui a modifié quoi, ni
+comment revenir à la version d'hier. Quand deux personnes modifient le
+même fichier en même temps, l'une écrase le travail de l'autre.</p>
+<p>Un <strong>gestionnaire de versions</strong> enregistre l'historique
+de tous les fichiers d'un projet : chaque version enregistrée (un
+<strong>commit</strong>) garde la date, l'auteur, un message et l'état
+exact des fichiers. On peut comparer deux versions, revenir en arrière
+et travailler à plusieurs sans s'écraser.</p>
+<p>Pendant la vie d'un logiciel, le versionnage permet de :</p>
+<ul>
+<li><strong>retrouver le code exact</strong> de la version installée
+chez un client, pour reproduire et corriger son bug ;</li>
+<li><strong>corriger la v1.0</strong> (v1.0.1) pendant que la v2.0 est
+en cours de développement, grâce aux branches ;</li>
+<li><strong>savoir qui a modifié quoi, quand et pourquoi</strong>, grâce
+aux messages de commit (traçabilité) ;</li>
+<li><strong>revenir en arrière</strong> à une version qui fonctionnait
+quand une modification casse tout ;</li>
+<li><strong>trouver le commit</strong> qui a fait apparaître un bug
+;</li>
+<li><strong>travailler à plusieurs</strong> sans écraser le travail des
+autres ;</li>
+<li><strong>sauvegarder</strong> le projet sur un serveur distant
+(GitHub) : un ordinateur en panne ne fait pas perdre le code.</li>
+</ul>
+<p><img src="img/s12_2.png"
+alt="Gestion de versions locale (Pro Git)" /></p>
+<p><strong>Gestion de versions locale (Pro Git).</strong> Toutes les
+versions (<em>Version 1, 2, 3</em>) sont rangées dans une base sur un
+seul ordinateur (<em>Local Computer</em>). Si le disque tombe en panne,
+tout l'historique est perdu, et on ne peut pas travailler à
+plusieurs.</p>
+<p><img src="img/s12_3.png"
+alt="Gestion de versions distribuée (Pro Git)" /></p>
+<p><strong>Gestion de versions distribuée (Pro Git).</strong> Avec Git,
+chaque ordinateur (<em>Computer A</em>, <em>Computer B</em>) possède une
+copie complète de l'historique, et un serveur (<em>Server Computer</em>,
+par exemple GitHub) sert de point de rendez-vous. Si une machine casse,
+l'historique existe encore sur les autres.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Git</th>
+<th>GitHub</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C'est</td>
+<td>un logiciel installé sur ton ordinateur</td>
+<td>un site web qui héberge des dépôts Git</td>
+</tr>
+<tr class="even">
+<td>Il sert à</td>
+<td>enregistrer l'historique, créer des branches, fusionner</td>
+<td>partager le dépôt, relire le code (pull requests), suivre les
+tâches</td>
+</tr>
+<tr class="odd">
+<td>Fonctionne sans Internet ?</td>
+<td>oui</td>
+<td>non</td>
+</tr>
+</tbody>
+</table>
+<p>Git fonctionne sans GitHub ; GitHub ne fonctionne pas sans Git. Il
+existe d'autres hébergeurs (GitLab, Bitbucket).</p>
+<h3 id="3-les-4-zones">3. Les 4 zones</h3>
+<p><img src="img/s12_4.png"
+alt="Un fichier passe par 4 zones avant d&#39;être partagé (les 4 zones de Git et les commandes qui font passer de l&#39;une à l&#39;autre)" /></p>
+<p><strong>Lire le schéma.</strong> Un fichier modifié reste dans le
+répertoire de travail (1). <code>git add</code> le place dans l'index
+(2) : on choisit ce qui entrera dans la prochaine version.
+<code>git commit</code> enregistre une version dans le dépôt local (3),
+sur ton ordinateur. <code>git push</code> envoie tes commits sur GitHub
+(4) ; <code>git pull</code> récupère ceux des autres. Un commit non
+poussé n'existe que sur ton ordinateur.</p>
+<p><img src="img/s12_5.png"
+alt="Les trois zones locales de Git (Pro Git)" /></p>
+<p><strong>Les trois zones locales vues par Pro Git.</strong>
+<em>Working Directory</em> = répertoire de travail ; <em>Staging
+Area</em> = index ; <em>.git directory</em> = dépôt local. <em>Stage
+Fixes</em> correspond à <code>git add</code>, <em>Commit</em> à
+<code>git commit</code>, <em>Checkout the project</em> à la récupération
+d'une version dans le répertoire de travail.</p>
+<h3 id="4-les-commandes-de-base">4. Les commandes de base</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Commande</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>git config --global user.name "Nom"</code></td>
+<td>Se présenter une fois pour toutes (avec
+<code>user.email</code>)</td>
+</tr>
+<tr class="even">
+<td><code>git clone URL</code></td>
+<td>Copier un dépôt GitHub sur son ordinateur (la première fois)</td>
+</tr>
+<tr class="odd">
+<td><code>git init</code></td>
+<td>Créer un dépôt dans un dossier existant</td>
+</tr>
+<tr class="even">
+<td><code>git status</code></td>
+<td>Voir l'état des fichiers : modifiés, indexés, non suivis</td>
+</tr>
+<tr class="odd">
+<td><code>git add fichier</code></td>
+<td>Mettre un fichier dans l'index (<code>git add .</code> : tous les
+fichiers)</td>
+</tr>
+<tr class="even">
+<td><code>git commit -m "message"</code></td>
+<td>Enregistrer une version avec un message</td>
+</tr>
+<tr class="odd">
+<td><code>git log --oneline</code></td>
+<td>Afficher l'historique, un commit par ligne</td>
+</tr>
+<tr class="even">
+<td><code>git diff</code></td>
+<td>Voir les lignes modifiées depuis le dernier commit</td>
+</tr>
+<tr class="odd">
+<td><code>git push</code></td>
+<td>Envoyer ses commits sur GitHub</td>
+</tr>
+<tr class="even">
+<td><code>git pull</code></td>
+<td>Récupérer les commits des autres depuis GitHub</td>
+</tr>
+</tbody>
+</table>
+<p><img src="img/s12_6.png"
+alt="Cycle de vie de l&#39;état d&#39;un fichier (Pro Git)" /></p>
+<p><strong>Ce que dit <code>git status</code> (Pro Git).</strong> Un
+fichier peut être <em>Untracked</em> (non suivi : Git ne le connaît
+pas), <em>Unmodified</em> (identique au dernier commit),
+<em>Modified</em> (modifié, pas encore indexé) ou <em>Staged</em>
+(indexé, prêt pour le commit). <em>Add the file</em> =
+<code>git add</code> d'un nouveau fichier, <em>Edit the file</em> =
+modifier, <em>Stage the file</em> = <code>git add</code>,
+<em>Commit</em> = <code>git commit</code> : le fichier redevient
+<em>Unmodified</em>.</p>
+<p><strong>Un bon message de commit</strong> dit ce que fait la version,
+à l'infinitif, en une ligne : <em>Ajouter la lecture du capteur de
+vent</em>. À éviter : <em>modif</em>, <em>ça marche</em>, <em>aaa</em>.
+Règle : un commit = une modification qui a un sens, et le code
+compile.</p>
+<h3 id="5-les-branches">5. Les branches</h3>
+<p>Une <strong>branche</strong> est une ligne de travail séparée. La
+branche principale s'appelle <code>main</code> : elle contient toujours
+une version qui fonctionne. Pour une nouvelle fonctionnalité, on crée
+une branche, on y fait ses commits sans gêner les autres, puis on la
+<strong>fusionne</strong> (merge) dans <code>main</code> quand elle est
+terminée.</p>
+<p><img src="img/s12_7.png"
+alt="Une branche isole un travail, la fusion le ramène dans main (une branche créée depuis main, deux commits, puis une fusion)" /></p>
+<p><strong>Lire le schéma.</strong> Le temps va de gauche à droite.
+Après C2, on crée la branche <code>affichage</code> ; C3 et C4 sont
+faits sur cette branche, <code>main</code> ne les voit pas. La fusion
+crée C5, qui réunit les deux lignes : <code>main</code> contient
+maintenant tout le travail.</p>
+<p><img src="img/s12_8.png" alt="Commit de fusion (Pro Git)" /></p>
+<p><strong>La même idée dans Pro Git.</strong> La branche
+<code>iss53</code> (correction d'un ticket) part de C2 et contient C3 et
+C5. Pendant ce temps, <code>master</code> (ancien nom de
+<code>main</code>) avance avec C4. La fusion crée C6, un commit qui a
+deux parents (C4 et C5). Dans Pro Git, les flèches pointent vers le
+commit parent, c'est-à-dire vers le passé.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Commande</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>git branch</code></td>
+<td>Lister les branches (la branche courante est marquée *)</td>
+</tr>
+<tr class="even">
+<td><code>git switch -c nom</code></td>
+<td>Créer une branche et se placer dessus</td>
+</tr>
+<tr class="odd">
+<td><code>git switch nom</code></td>
+<td>Changer de branche</td>
+</tr>
+<tr class="even">
+<td><code>git merge nom</code></td>
+<td>Fusionner la branche <code>nom</code> dans la branche courante</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-travailler-à-plusieurs-avec-github">6. Travailler à plusieurs
+avec GitHub</h3>
+<ol type="1">
+<li>Chacun clone le dépôt (<code>git clone</code>).</li>
+<li>Chacun crée sa branche pour sa tâche
+(<code>git switch -c affichage</code>).</li>
+<li>Il fait ses commits, puis pousse sa branche
+(<code>git push -u origin affichage</code>).</li>
+<li>Sur GitHub, il ouvre une <strong>pull request</strong> : une demande
+de fusion de sa branche dans <code>main</code>.</li>
+<li>Un camarade relit le code, commente, puis accepte la fusion.</li>
+<li>Tout le monde fait <code>git pull</code> sur <code>main</code> pour
+récupérer la nouvelle version.</li>
+</ol>
+<p><img src="img/s12_9.png"
+alt="Ouverture d&#39;une pull request sur GitHub (Pro Git)" /></p>
+<p><strong>Une pull request sur GitHub (Pro Git).</strong> En haut, la
+branche à fusionner et la branche cible ; le titre et la description
+expliquent la modification ; <em>Able to merge</em> indique qu'il n'y a
+pas de conflit ; en bas, les lignes supprimées (en rouge) et ajoutées
+(en vert) que le relecteur va vérifier avant de cliquer sur <em>Create
+pull request</em>, puis sur <em>Merge</em>.</p>
+<p><strong>Le conflit.</strong> Si deux personnes ont modifié les
+<strong>mêmes lignes</strong> d'un fichier, Git ne peut pas choisir : il
+signale un conflit et marque la zone dans le fichier.</p>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+const int VITESSE_MAX = 3;
+=======
+const int VITESSE_MAX = 4;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; affichage</code></pre>
+<p>Entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> et
+<code>=======</code> : la version de la branche courante. Entre
+<code>=======</code> et <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> : la
+version de l'autre branche. Pour résoudre : on garde la bonne version
+(après en avoir parlé avec le camarade), on <strong>supprime les trois
+lignes de marqueurs</strong>, puis <code>git add</code> et
+<code>git commit</code>.</p>
+<p><strong>Le fichier .gitignore</strong> liste ce que Git ne doit pas
+suivre : fichiers compilés (<code>*.o</code>, <code>*.exe</code>),
+dossiers de build, mots de passe et clés. On ne pousse jamais un secret
+sur GitHub.</p>
+<h3 id="7-git-et-github-dans-un-projet-agile-scrum">7. Git et GitHub
+dans un projet agile Scrum</h3>
+<p>Dans un projet Scrum, le produit avance par
+<strong>incréments</strong> : à la fin de chaque sprint, l'équipe livre
+une version qui fonctionne. Git garde la trace de chaque incrément, et
+GitHub sert d'outil de suivi à toute l'équipe : backlog, tableau Kanban,
+relecture du code.</p>
+<p><img src="img/s12_10.png"
+alt="Chaque sprint livre un incrément, marqué par un tag sur main (trois sprints, une branche par user story, un tag par incrément)" /></p>
+<p><strong>Lire le schéma.</strong> Pendant un sprint, chaque user story
+est développée sur sa propre branche. Quand elle respecte la Definition
+of Done, elle est fusionnée dans <code>main</code> par une pull request.
+À la fin du sprint, <code>main</code> contient l'incrément : on le
+marque d'un tag (v0.1, v0.2…) et c'est cette version qu'on montre en
+revue de sprint. La v1.0 est la première version livrée au client ;
+ensuite commence la maintenance (partie 1).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Dans Scrum</th>
+<th>Avec Git et GitHub</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Backlog produit (user stories)</td>
+<td>Les <strong>issues</strong> GitHub, une par user story, classées par
+priorité</td>
+</tr>
+<tr class="even">
+<td>Sprint backlog et Kanban</td>
+<td><strong>GitHub Projects</strong> : colonnes À faire, En cours, À
+valider, Terminé</td>
+</tr>
+<tr class="odd">
+<td>Une user story en cours</td>
+<td>Une <strong>branche</strong> à son nom :
+<code>us-12-affichage-vitesse</code></td>
+</tr>
+<tr class="even">
+<td>Daily</td>
+<td>Chacun dit sur quelle branche il avance ; on regarde les pull
+requests qui attendent une relecture</td>
+</tr>
+<tr class="odd">
+<td>Definition of Done</td>
+<td>Pull request relue par un camarade, code qui compile et testé,
+fusionnée dans <code>main</code></td>
+</tr>
+<tr class="even">
+<td>Incrément</td>
+<td>L'état de <code>main</code> à la fin du sprint, marqué par un
+<strong>tag</strong></td>
+</tr>
+<tr class="odd">
+<td>Revue de sprint</td>
+<td>Démonstration à partir de <code>main</code>, jamais depuis une
+branche en cours</td>
+</tr>
+<tr class="even">
+<td>Rétrospective</td>
+<td>L'historique (commits, pull requests restées longtemps ouvertes)
+montre ce qui a bloqué</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le parcours d'une user story</strong></p>
+<ol type="1">
+<li>Le Product Owner écrit la story dans une issue : <em>#12 En tant que
+skipper, je veux voir la vitesse en nœuds afin d'adapter les
+voiles.</em></li>
+<li>Au sprint planning, l'équipe la place dans la colonne À faire du
+sprint.</li>
+<li>Un développeur la prend :
+<code>git switch -c us-12-affichage-vitesse</code>. La carte passe dans
+En cours.</li>
+<li>Il fait ses commits, puis
+<code>git push -u origin us-12-affichage-vitesse</code> et ouvre une
+pull request « Closes #12 ». La carte passe dans À valider.</li>
+<li>Un camarade relit, demande une correction si besoin, puis fusionne.
+L'issue #12 se ferme toute seule et la carte passe dans Terminé.</li>
+<li>En fin de sprint : <code>git tag v0.2</code> puis
+<code>git push --tags</code>. L'incrément est prêt pour la revue.</li>
+</ol>
+<p>Une story qui n'est pas terminée à la fin du sprint reste sur sa
+branche : elle n'entre pas dans l'incrément, et <code>main</code> reste
+une version qui fonctionne.</p>
+<h3 id="à-retenir">À retenir</h3>
+<p>add → commit → push : on prépare, on enregistre, on partage. Une
+branche par tâche, une pull request pour fusionner dans
+<code>main</code>, et <code>git status</code> dès qu'on doute.</p>
+<h3 id="pour-aller-plus-loin">Pour aller plus loin</h3>
+<ul>
+<li><strong>Pro Git</strong>, le livre de référence sur Git, gratuit et
+en français : <a
+href="https://git-scm.com/book/fr/v2">git-scm.com/book/fr/v2</a>.
+Chapitres conseillés : 1 (Démarrage rapide), 2 (Les bases de Git), 3
+(Les branches avec Git).</li>
+<li><strong>GitHub</strong>, pour créer son compte et ses dépôts : <a
+href="https://github.com">github.com</a></li>
+<li><strong>Documentation GitHub en français</strong> (dépôts, pull
+requests, issues, Projects) : <a
+href="https://docs.github.com/fr">docs.github.com/fr</a></li>
+<li><strong>GitHub Skills</strong>, des exercices guidés directement sur
+GitHub : <a href="https://skills.github.com">skills.github.com</a></li>
+</ul>
+<p><em>Les illustrations marquées « Pro Git » sont extraites du livre
+Pro Git de Scott Chacon et Ben Straub, sous licence Creative Commons
+BY-NC-SA 3.0.</em></p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d’exercices élève imprimée, en binôme. Les réponses sont
+corrigées au tableau.</p>
+<p><strong>Exercice 12.1 — Remettre les commandes dans l'ordre (4
+min)</strong> Tom doit récupérer le dépôt de son équipe, corriger le
+fichier <code>capteur.cpp</code>, puis partager sa correction. Numéroter
+les actions dans le bon ordre.</p>
+<ul>
+<li><code>git push</code></li>
+<li><code>git commit -m "Corriger le calcul de la vitesse"</code></li>
+<li><code>git clone https://github.com/equipe/bernick.git</code></li>
+<li>Modifier <code>capteur.cpp</code> dans l'éditeur</li>
+<li><code>git add capteur.cpp</code></li>
+<li><code>git status</code> (pour vérifier ce qui a changé)</li>
+</ul>
+<p><strong>Exercice 12.2 — Où est la modification ? (5 min)</strong>
+Pour chaque étape, indiquer dans quelle zone se trouve la dernière
+version de <code>capteur.cpp</code> : répertoire de travail, index,
+dépôt local ou GitHub.</p>
+<ol type="1">
+<li>Tom modifie <code>capteur.cpp</code> et enregistre le fichier.</li>
+<li>Tom tape <code>git add capteur.cpp</code>.</li>
+<li>Tom tape
+<code>git commit -m "Corriger le calcul de la vitesse"</code>.</li>
+<li>Tom tape <code>git push</code>.</li>
+<li>Question : Tom éteint son ordinateur juste après l'étape 3. Sa
+camarade Léa tape <code>git pull</code>. Récupère-t-elle la correction ?
+Pourquoi ?</li>
+</ol>
+<p><strong>Exercice 12.3 — Résoudre un conflit (5 min)</strong> Après
+<code>git merge reglages</code>, Git affiche un conflit dans
+<code>manta.cpp</code> :</p>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+const int DUREE_TRAIT = 30; // minutes
+=======
+const int DUREE_TRAIT = 20; // minutes
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; reglages</code></pre>
+<p>Le protocole de la mission impose des traits de filet de 30 minutes.
+(a) Pourquoi Git n'a-t-il pas pu fusionner seul ? (b) Écrire le contenu
+de ces lignes une fois le conflit résolu. (c) Écrire les deux commandes
+qui terminent la fusion.</p>
+</main></body></html>
