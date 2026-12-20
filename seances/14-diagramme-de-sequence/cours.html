@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 14 — Diagramme de séquence</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-14--diagramme-de-séquence">Séance 14 — Diagramme de
+séquence</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait dessiner le diagramme de
+séquence système d'un cas d'utilisation : lignes de vie, messages,
+retours, messages internes et fragments.</p>
+<p><strong>Prérequis</strong> : description textuelle des cas
+d'utilisation (séance 6). <strong>Matériel</strong> : tableau, fiche
+d'exercices élève imprimée.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–15 min</td>
+<td>Cours</td>
+<td>Rôle, éléments, fragments, exemple du distributeur de billets</td>
+</tr>
+<tr class="even">
+<td>15–20 min</td>
+<td>Cours</td>
+<td>Démarche et erreurs fréquentes</td>
+</tr>
+<tr class="odd">
+<td>20–25 min</td>
+<td>Exercice 14.1</td>
+<td>Quel type de message ?</td>
+</tr>
+<tr class="even">
+<td>25–30 min</td>
+<td>Exercice 14.2</td>
+<td>Quel fragment ?</td>
+</tr>
+<tr class="odd">
+<td>30–45 min</td>
+<td>Exercice 14.3</td>
+<td>Séquence « Acquitter une alarme » sur la fiche élève</td>
+</tr>
+<tr class="even">
+<td>45–60 min</td>
+<td>Correction</td>
+<td>Au tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-à-quoi-sert-le-diagramme-de-séquence-">1. À quoi sert le
+diagramme de séquence ?</h3>
+<p>C'est un diagramme <strong>SysML et UML</strong> d'interaction. Il
+montre <strong>les messages échangés entre participants, dans l'ordre du
+temps</strong>. Le temps descend : on lit de haut en bas. En analyse, le
+système est une seule ligne de vie (séquence système, boîte noire) ; en
+conception, on montre les objets internes.</p>
+<h3 id="2-les-éléments">2. Les éléments</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Notation</th>
+<th>Exemple (distributeur)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Acteur</td>
+<td>Bonhomme et pointillé vertical</td>
+<td>Client</td>
+</tr>
+<tr class="even">
+<td>Ligne de vie</td>
+<td>Rectangle « :Nom » et pointillé vertical</td>
+<td>:Distributeur, :Banque</td>
+</tr>
+<tr class="odd">
+<td>Message synchrone</td>
+<td>Flèche pleine, tête pleine</td>
+<td>saisirCode(code)</td>
+</tr>
+<tr class="even">
+<td>Retour</td>
+<td>Flèche pointillée, tête ouverte</td>
+<td>accord</td>
+</tr>
+<tr class="odd">
+<td>Message à soi-même</td>
+<td>Flèche qui revient sur la même ligne de vie</td>
+<td>vérifier le solde</td>
+</tr>
+<tr class="even">
+<td>Activation</td>
+<td>Rectangle étroit sur la ligne de vie</td>
+<td>Le distributeur travaille</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-les-fragments-combinés">3. Les fragments combinés</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Fragment</th>
+<th>Sens</th>
+<th>Garde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>alt</td>
+<td>Plusieurs cas exclusifs, séparés par un pointillé</td>
+<td>[accord = oui] / [accord = non]</td>
+</tr>
+<tr class="even">
+<td>opt</td>
+<td>Une partie optionnelle</td>
+<td>[ticket demandé]</td>
+</tr>
+<tr class="odd">
+<td>loop</td>
+<td>Une partie répétée</td>
+<td>[3 essais au plus]</td>
+</tr>
+<tr class="even">
+<td>ref</td>
+<td>Renvoi vers une autre séquence</td>
+<td>ref S'authentifier</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-exemple--retirer-de-largent">4. Exemple : retirer de
+l'argent</h3>
+<p><img src="img/cours.png"
+alt="Le client, le distributeur et la banque échangent 7 messages ; un cadre alt sépare l&#39;accord et le refus (diagramme de séquence d&#39;un retrait)" /></p>
+<p>Lire le diagramme : le client insère sa carte, le distributeur
+demande le code, le client le saisit. Le distributeur demande une
+autorisation à la banque. Selon la réponse (fragment alt), il rend la
+carte et les billets, ou affiche un refus.</p>
+<h3 id="5-la-démarche">5. La démarche</h3>
+<ol type="1">
+<li>Partir de la fiche du cas d'utilisation.</li>
+<li>Placer de gauche à droite : l'acteur principal, le système, les
+acteurs secondaires.</li>
+<li>Chaque étape de la fiche devient un message (entre deux
+participants) ou un message à soi-même (traitement interne).</li>
+<li>Les scénarios alternatifs et les exceptions deviennent des fragments
+alt ou opt ; les répétitions, des fragments loop.</li>
+</ol>
+<h3 id="6-erreurs-fréquentes">6. Erreurs fréquentes</h3>
+<ul>
+<li>Ouvrir le système en analyse (dessiner « :UniteCentrale » au lieu de
+« :TableauDeBord »).</li>
+<li>Des messages qui remontent le temps (une flèche oblique vers le
+haut).</li>
+<li>Un fragment alt sans garde.</li>
+<li>Un message entre deux acteurs : ils ne passent pas par le système,
+il n'a rien à faire dans le diagramme.</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Lignes de vie en pointillés, messages pleins, retours pointillés,
+temps qui descend, fragments alt / opt / loop avec leurs gardes.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d'exercices élève imprimée, en binôme.</p>
+<p><strong>Exercice 14.1 — Quel type de message ? (5 min)</strong> Pour
+chaque message du cas UC3 « Acquitter une alarme », cocher : synchrone,
+retour ou message à soi-même. profondeur(4,2 m) · comparer au seuil (5
+m) · acquitter() · couper le son, bandeau orange · noter l'alarme au
+journal · retirer le bandeau (cause disparue).</p>
+<p><strong>Exercice 14.2 — Quel fragment ? (5 min)</strong> Associer
+chaque situation à alt, opt, loop ou ref.</p>
+<ol type="1">
+<li>Toutes les secondes, le tableau de bord lit les instruments.</li>
+<li>Le coordinateur peut exporter les mesures en CSV s'il le
+souhaite.</li>
+<li>L'équipier acquitte en moins de 2 min, sinon la sirène sonne.</li>
+<li>Le scénario « S'authentifier » est décrit dans un autre
+diagramme.</li>
+</ol>
+<p><strong>Exercice 14.3 — Séquence « Acquitter une alarme » (15
+min)</strong> Les trois lignes de vie sont placées sur la fiche élève
+(Équipier de quart, :TableauDeBord, :Instruments NMEA 2000). À partir de
+la fiche UC3, écrire et tracer les messages, puis le fragment alt avec
+ses deux gardes.</p>
+</main></body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 15 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-15--diagramme-détats-transitions--corrigé">Séance 15 —
+Diagramme d'états-transitions : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 15</a>.</p>
+<h3 id="exercice-151">Exercice 15.1</h3>
+<ul>
+<li><strong>États</strong> : Surveillance, Active, Sirène,
+Acquittée.</li>
+<li><strong>Événements</strong> : mesure hors seuil, acquitter, after (2
+min), cause disparue.</li>
+</ul>
+<h3 id="exercice-152">Exercice 15.2</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Étiquette</th>
+<th>Événement</th>
+<th>Garde</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>obstacle [cellule coupée] / arrêter le moteur</td>
+<td>obstacle</td>
+<td>cellule coupée</td>
+<td>arrêter le moteur</td>
+</tr>
+<tr class="even">
+<td>acquitter / couper la sirène</td>
+<td>acquitter</td>
+<td>—</td>
+<td>couper la sirène</td>
+</tr>
+<tr class="odd">
+<td>after (2 min)</td>
+<td>after (2 min)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>cause disparue / retirer le bandeau</td>
+<td>cause disparue</td>
+<td>—</td>
+<td>retirer le bandeau</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercice-153">Exercice 15.3</h3>
+<p><img src="img/corrige.png"
+alt="L&#39;alarme passe de Surveillance à Active, puis à Sirène ou Acquittée, et revient en Surveillance (corrigé : diagramme d&#39;états de l&#39;alarme)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>De</th>
+<th>Vers</th>
+<th>Étiquette</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(initial)</td>
+<td>Surveillance</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Surveillance</td>
+<td>Active</td>
+<td>mesure hors seuil</td>
+</tr>
+<tr class="odd">
+<td>Active</td>
+<td>Sirène</td>
+<td>after (2 min)</td>
+</tr>
+<tr class="even">
+<td>Active</td>
+<td>Acquittée</td>
+<td>acquitter</td>
+</tr>
+<tr class="odd">
+<td>Sirène</td>
+<td>Acquittée</td>
+<td>acquitter / couper la sirène</td>
+</tr>
+<tr class="even">
+<td>Acquittée</td>
+<td>Surveillance</td>
+<td>cause disparue / retirer le bandeau</td>
+</tr>
+</tbody>
+</table>
+<p>Activités : Surveillance « do / comparer chaque mesure aux seuils » ;
+Active « entry / son + bandeau rouge » ; Sirène « entry / sirène du
+cockpit » ; Acquittée « entry / couper le son, noter au journal » et «
+do / bandeau orange ». Pas d'état final : la surveillance ne s'arrête
+pas.</p>
+</main></body></html>

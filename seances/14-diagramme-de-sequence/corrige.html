@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 14 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-14--diagramme-de-séquence--corrigé">Séance 14 — Diagramme
+de séquence : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 14</a>.</p>
+<h3 id="exercice-141">Exercice 14.1</h3>
+<ul>
+<li><strong>Synchrone</strong> : profondeur(4,2 m) (instruments vers
+tableau de bord), acquitter() (équipier vers tableau de bord).</li>
+<li><strong>À soi-même</strong> : comparer au seuil (5 m), couper le son
+et bandeau orange, noter l'alarme au journal.</li>
+<li><strong>Retour</strong> : retirer le bandeau (cause disparue).</li>
+</ul>
+<h3 id="exercice-142">Exercice 14.2</h3>
+<ol type="1">
+<li>loop. 2. opt. 3. alt. 4. ref.</li>
+</ol>
+<h3 id="exercice-143">Exercice 14.3</h3>
+<p><img src="img/corrige.png"
+alt="L&#39;alarme de profondeur se déclenche, puis l&#39;équipier l&#39;acquitte, ou la sirène sonne après 2 min (corrigé : diagramme de séquence du tableau de bord)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>De → vers</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Instruments → Tableau de bord</td>
+<td>profondeur(4,2 m)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Tableau de bord → lui-même</td>
+<td>comparer au seuil (5 m) : hors seuil</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Tableau de bord → Équipier</td>
+<td>afficher le bandeau rouge + son</td>
+</tr>
+<tr class="even">
+<td>alt [acquittement en moins de 2 min]</td>
+<td>Équipier → Tableau de bord</td>
+<td>acquitter() ; puis couper le son, bandeau orange ; noter l'alarme et
+l'heure au journal</td>
+</tr>
+<tr class="odd">
+<td>alt [aucun acquittement en 2 min]</td>
+<td>Tableau de bord → lui-même</td>
+<td>déclencher la sirène du cockpit ; puis acquitter() par
+l'équipier</td>
+</tr>
+<tr class="even">
+<td>fin</td>
+<td>Instruments → Tableau de bord, puis retour vers l'équipier</td>
+<td>profondeur(7,5 m) ; retirer le bandeau (cause disparue)</td>
+</tr>
+</tbody>
+</table>
+<p>Points de vigilance : le tableau de bord reste une boîte noire ; les
+deux branches du alt sont séparées par un pointillé ; chaque message
+correspond à une étape de la fiche UC3.</p>
+</main></body></html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 15 — Diagramme d&#x27;états-transitions</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-15--diagramme-détats-transitions">Séance 15 — Diagramme
+d'états-transitions</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait dessiner le diagramme
+d'états-transitions d'un élément : états, transitions avec événement,
+garde et effet, activités entry / do / exit.</p>
+<p><strong>Prérequis</strong> : description des cas d'utilisation
+(séance 6), séquence (séance 14). <strong>Matériel</strong> : tableau,
+fiche d'exercices élève imprimée.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–15 min</td>
+<td>Cours</td>
+<td>Rôle, éléments, exemple de la porte de garage</td>
+</tr>
+<tr class="even">
+<td>15–20 min</td>
+<td>Cours</td>
+<td>Démarche et erreurs fréquentes</td>
+</tr>
+<tr class="odd">
+<td>20–25 min</td>
+<td>Exercice 15.1</td>
+<td>État ou événement ?</td>
+</tr>
+<tr class="even">
+<td>25–30 min</td>
+<td>Exercice 15.2</td>
+<td>Décoder une transition</td>
+</tr>
+<tr class="odd">
+<td>30–45 min</td>
+<td>Exercice 15.3</td>
+<td>États de l'alarme sur la fiche élève</td>
+</tr>
+<tr class="even">
+<td>45–60 min</td>
+<td>Correction</td>
+<td>Au tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-à-quoi-sert-le-diagramme-détats-transitions-">1. À quoi sert
+le diagramme d'états-transitions ?</h3>
+<p>C'est un diagramme <strong>SysML et UML</strong> de comportement. Il
+montre <strong>la vie d'un élément</strong> (un bloc, un objet) : les
+situations stables par lesquelles il passe et les événements qui le font
+changer. On l'utilise pour tout ce qui a des <strong>modes</strong> :
+une porte, une alarme, un feu, une machine.</p>
+<h3 id="2-les-éléments">2. Les éléments</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Notation</th>
+<th>Exemple (porte de garage)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>État</td>
+<td>Rectangle aux coins arrondis, nommé</td>
+<td>Fermée, Ouverte</td>
+</tr>
+<tr class="even">
+<td>État initial</td>
+<td>Disque plein</td>
+<td>Au démarrage : Fermée</td>
+</tr>
+<tr class="odd">
+<td>État final</td>
+<td>Disque plein dans un cercle</td>
+<td>Souvent absent : le système tourne en permanence</td>
+</tr>
+<tr class="even">
+<td>Transition</td>
+<td>Flèche d'un état vers un autre</td>
+<td>Fermée → Ouverture</td>
+</tr>
+<tr class="odd">
+<td>Étiquette</td>
+<td><strong>événement [garde] / effet</strong></td>
+<td>obstacle [cellule coupée] / arrêter le moteur</td>
+</tr>
+<tr class="even">
+<td>Événement de temps</td>
+<td>after (durée)</td>
+<td>after (30 s)</td>
+</tr>
+<tr class="odd">
+<td>Activités internes</td>
+<td>entry / … · do / … · exit / …</td>
+<td>entry / allumer la lampe</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque partie de l'étiquette est facultative : un événement seul («
+télécommande ») suffit souvent.</p>
+<h3 id="3-exemple--une-porte-de-garage">3. Exemple : une porte de
+garage</h3>
+<p><img src="img/cours.png"
+alt="La porte de garage passe par 4 états ; un obstacle fait remonter la porte (diagramme d&#39;états-transitions)" /></p>
+<p>Lire le diagramme : fermée, la porte s'ouvre sur un appui de
+télécommande. En fin de course haut, elle est ouverte et allume sa
+lampe. 30 s après, elle se referme. Si la cellule est coupée pendant la
+fermeture, le moteur s'arrête et la porte remonte.</p>
+<h3 id="4-la-démarche">4. La démarche</h3>
+<ol type="1">
+<li>Choisir l'élément dont on suit la vie (une alarme, pas tout le
+système).</li>
+<li>Lister ses situations stables : ce sont les états.</li>
+<li>Pour chaque état, se demander : « qu'est-ce qui le fait changer ? »
+; ce sont les événements.</li>
+<li>Ajouter les gardes et les effets, puis les activités entry / do dans
+les états.</li>
+<li>Vérifier que chaque état a une sortie (sauf l'état final) et qu'on
+peut l'atteindre.</li>
+</ol>
+<h3 id="5-erreurs-fréquentes">5. Erreurs fréquentes</h3>
+<ul>
+<li>Nommer un état par une action (« Ouvrir » au lieu de « Ouverture »
+ou « Ouverte »).</li>
+<li>Une transition sans événement alors que l'état attend quelque
+chose.</li>
+<li>Un état dont on ne peut pas sortir.</li>
+<li>Confondre ce diagramme avec un diagramme d'activité : ici, les cases
+sont des <strong>situations</strong>, pas des actions.</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>États arrondis, transitions étiquetées événement [garde] / effet,
+after (durée) pour le temps, entry / do dans les états.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d'exercices élève imprimée, en binôme.</p>
+<p><strong>Exercice 15.1 — État ou événement ? (5 min)</strong> Classer
+: Surveillance · mesure hors seuil · Active · acquitter · after (2 min)
+· Sirène · cause disparue · Acquittée.</p>
+<p><strong>Exercice 15.2 — Décoder une transition (5 min)</strong> Pour
+chaque étiquette, écrire l'événement, la garde et l'effet (tiret si
+absent).</p>
+<ol type="1">
+<li>obstacle [cellule coupée] / arrêter le moteur</li>
+<li>acquitter / couper la sirène</li>
+<li>after (2 min)</li>
+<li>cause disparue / retirer le bandeau</li>
+</ol>
+<p><strong>Exercice 15.3 — Les états de l'alarme (15 min)</strong> Les
+quatre états sont placés sur la fiche élève. À partir de la fiche UC3,
+écrire les activités dans les états, tracer les transitions et écrire
+leurs étiquettes.</p>
+</main></body></html>

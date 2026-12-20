@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 18 — Diagramme de paquetages</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-18--diagramme-de-paquetages">Séance 18 — Diagramme de
+paquetages</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait organiser un modèle en
+paquetages, tracer les dépendances entre eux et relier tous les
+diagrammes du projet.</p>
+<p><strong>Prérequis</strong> : tous les diagrammes vus aux séances 3 à
+17. <strong>Matériel</strong> : tableau, fiche d'exercices élève
+imprimée.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–12 min</td>
+<td>Cours</td>
+<td>Rôle, éléments, exemple de la station météo</td>
+</tr>
+<tr class="even">
+<td>12–20 min</td>
+<td>Cours</td>
+<td>Ranger un modèle, erreurs fréquentes</td>
+</tr>
+<tr class="odd">
+<td>20–25 min</td>
+<td>Exercice 18.1</td>
+<td>Dans quel paquetage ?</td>
+</tr>
+<tr class="even">
+<td>25–30 min</td>
+<td>Exercice 18.2</td>
+<td>Quelle dépendance ?</td>
+</tr>
+<tr class="odd">
+<td>30–45 min</td>
+<td>Exercice 18.3</td>
+<td>Paquetages du tableau de bord sur la fiche élève</td>
+</tr>
+<tr class="even">
+<td>45–60 min</td>
+<td>Correction et bilan du modèle</td>
+<td>Au tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-à-quoi-sert-le-diagramme-de-paquetages-">1. À quoi sert le
+diagramme de paquetages ?</h3>
+<p>C'est un diagramme <strong>SysML et UML</strong> d'organisation. Il
+montre <strong>comment le modèle est rangé</strong> : chaque paquetage
+est un dossier qui regroupe des diagrammes et des éléments. Quand le
+modèle grossit, il permet à l'équipe de savoir où chercher et qui
+travaille sur quoi.</p>
+<h3 id="2-les-éléments">2. Les éléments</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Notation</th>
+<th>Exemple (station météo)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Paquetage</td>
+<td>Dossier à onglet, nom dedans ou sur l'onglet</td>
+<td>Exigences</td>
+</tr>
+<tr class="even">
+<td>Contenance</td>
+<td>Éléments dessinés dans le dossier, ou ⊕ côté conteneur</td>
+<td>Matériel contient bdd, ibd, par</td>
+</tr>
+<tr class="odd">
+<td>Dépendance</td>
+<td>Flèche pointillée, tête ouverte, du dépendant vers ce dont il
+dépend</td>
+<td>Besoin → Exigences</td>
+</tr>
+<tr class="even">
+<td>«import»</td>
+<td>Le paquetage utilise les éléments de l'autre sans les recopier</td>
+<td>Logiciel «import» Comportement</td>
+</tr>
+<tr class="odd">
+<td>«refine», «satisfy», «allocate»</td>
+<td>Les liens de traçabilité, posés entre paquetages</td>
+<td>Matériel «satisfy» Exigences</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-exemple--la-station-météo-connectée">3. Exemple : la station
+météo connectée</h3>
+<p><img src="img/cours.png"
+alt="Le modèle de la station météo est rangé en 5 paquetages reliés par des dépendances (diagramme de paquetages)" /></p>
+<p>Lire le diagramme : le besoin précise les exigences («refine») ; le
+matériel les satisfait («satisfy») ; le logiciel est alloué sur le
+matériel («allocate») et reprend le comportement («import»).</p>
+<h3 id="4-ranger-un-modèle">4. Ranger un modèle</h3>
+<ol type="1">
+<li>Un paquetage par grande question : exigences, besoin, comportement,
+structure matérielle, logiciel.</li>
+<li>Chaque diagramme du projet va dans un seul paquetage.</li>
+<li>Les dépendances vont du besoin vers la solution : ce qui précise ou
+réalise pointe vers ce qui est précisé ou réalisé.</li>
+<li>Le diagramme de paquetages se fait au début (pour s'organiser) et se
+met à jour à la fin (pour vérifier).</li>
+</ol>
+<h3 id="5-erreurs-fréquentes">5. Erreurs fréquentes</h3>
+<ul>
+<li>Un diagramme rangé dans deux paquetages.</li>
+<li>Une flèche de dépendance dans le mauvais sens.</li>
+<li>Des dépendances qui tournent en rond (A dépend de B qui dépend de
+A).</li>
+<li>Un paquetage par diagramme : on range, on ne recopie pas la
+liste.</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Dossiers à onglet, flèches pointillées du dépendant vers
+l'indépendant, mots-clés «import», «refine», «satisfy», «allocate».</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d'exercices élève imprimée, en binôme.</p>
+<p><strong>Exercice 18.1 — Dans quel paquetage ? (5 min)</strong> Ranger
+chaque diagramme du projet : contexte · exigences · cas d'utilisation ·
+fiches des cas · activité · séquence · états-transitions · BDD · IBD ·
+paramétrique · classes · déploiement. Paquetages : Exigences, Contexte
+et besoin, Comportement, Structure, Logiciel et déploiement.</p>
+<p><strong>Exercice 18.2 — Quelle dépendance ? (5 min)</strong> Associer
+chaque phrase à «refine», «satisfy» ou «allocate».</p>
+<ol type="1">
+<li>Les cas d'utilisation précisent les exigences.</li>
+<li>Les blocs du BDD réalisent les exigences.</li>
+<li>Les logiciels s'exécutent sur les blocs matériels.</li>
+</ol>
+<p><strong>Exercice 18.3 — Les paquetages du tableau de bord (15
+min)</strong> Sur la fiche élève, les cinq dossiers sont placés. Écrire
+leur nom et les diagrammes qu'ils contiennent, puis tracer les
+dépendances avec leur mot-clé.</p>
+</main></body></html>

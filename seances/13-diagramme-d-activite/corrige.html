@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 13 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-13--diagramme-dactivité--corrigé">Séance 13 — Diagramme
+d'activité : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 13</a>.</p>
+<h3 id="exercice-131">Exercice 13.1</h3>
+<p>Disque plein : nœud initial · rectangle arrondi : action · losange :
+décision · barre noire : fork · disque cerclé : nœud final · colonne
+titrée : couloir.</p>
+<h3 id="exercice-132">Exercice 13.2</h3>
+<ul>
+<li><strong>Actions</strong> : Créer la fiche, Enregistrer la fiche,
+Confirmer la fin du trait, Saisir le n° de flacon.</li>
+<li><strong>Gardes</strong> : [vitesse &gt; 3 nœuds], [30 min écoulées],
+[GPS disponible].</li>
+</ul>
+<h3 id="exercice-133">Exercice 13.3</h3>
+<p><img src="img/corrige.png"
+alt="Le prélèvement au filet manta, du choix « Nouveau prélèvement » à l&#39;enregistrement de la fiche (corrigé : diagramme d&#39;activité du tableau de bord)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>Couloir</th>
+<th>Actions, dans l'ordre</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coordinateur scientifique</td>
+<td>Choisir « Nouveau prélèvement » · Mettre le filet à l'eau, confirmer
+le début · Confirmer la fin du trait · Saisir le n° de flacon et
+valider</td>
+</tr>
+<tr class="even">
+<td>Tableau de bord</td>
+<td>S'authentifier (include) · Créer la fiche : n°, heure, position ·
+Afficher la durée et la vitesse · Enregistrer l'heure et la position de
+fin · Enregistrer la fiche</td>
+</tr>
+</tbody>
+</table>
+<p>Points de vigilance : la décision suit « Afficher la durée et la
+vitesse » ; [vitesse &gt; 3 nœuds] affiche « Vitesse trop élevée » et
+revient à l'affichage (scénario alternatif 5a) ; [30 min écoulées]
+continue. Pour aller plus loin : l'exception 3a ajoute une décision
+après « Créer la fiche », avec [GPS indisponible] vers un nœud
+final.</p>
+</main></body></html>

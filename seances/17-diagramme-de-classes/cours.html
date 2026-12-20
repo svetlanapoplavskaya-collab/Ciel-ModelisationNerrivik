@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 17 — Diagramme de classes</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-17--diagramme-de-classes">Séance 17 — Diagramme de
+classes</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait lire et compléter un diagramme
+de classes : classes, attributs, opérations, visibilité, associations,
+multiplicités, composition et héritage.</p>
+<p><strong>Prérequis</strong> : description des cas d'utilisation
+(séance 6), BDD (séance 7), notions de programmation objet.
+<strong>Matériel</strong> : tableau, fiche d'exercices élève
+imprimée.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–15 min</td>
+<td>Cours</td>
+<td>Rôle, éléments, relations, exemple du distributeur de billets</td>
+</tr>
+<tr class="even">
+<td>15–20 min</td>
+<td>Cours</td>
+<td>Démarche et erreurs fréquentes</td>
+</tr>
+<tr class="odd">
+<td>20–25 min</td>
+<td>Exercice 17.1</td>
+<td>Classe, attribut ou opération ?</td>
+</tr>
+<tr class="even">
+<td>25–30 min</td>
+<td>Exercice 17.2</td>
+<td>Quelle relation ?</td>
+</tr>
+<tr class="odd">
+<td>30–45 min</td>
+<td>Exercice 17.3</td>
+<td>Classes du tableau de bord sur la fiche élève</td>
+</tr>
+<tr class="even">
+<td>45–60 min</td>
+<td>Correction</td>
+<td>Au tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-à-quoi-sert-le-diagramme-de-classes-">1. À quoi sert le
+diagramme de classes ?</h3>
+<p>C'est un diagramme <strong>UML</strong> de structure. Il montre
+<strong>comment le logiciel est organisé</strong> : les classes, ce
+qu'elles contiennent et comment elles sont reliées. C'est le plan du
+code : chaque classe deviendra une classe Java, C#, Python ou PHP.</p>
+<h3 id="2-une-classe">2. Une classe</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Compartiment</th>
+<th>Contenu</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nom</td>
+<td>Nom au singulier, majuscule ; en italique si la classe est
+abstraite</td>
+<td>Compte, <em>Operation</em></td>
+</tr>
+<tr class="even">
+<td>Attributs</td>
+<td>visibilité nom : type</td>
+<td>- solde : float</td>
+</tr>
+<tr class="odd">
+<td>Opérations</td>
+<td>visibilité nom(paramètres) : type de retour</td>
+<td>+ debiter(m : float)</td>
+</tr>
+</tbody>
+</table>
+<p>Visibilité : <strong>-</strong> privé, <strong>+</strong> public,
+<strong>#</strong> protégé.</p>
+<h3 id="3-les-relations">3. Les relations</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Relation</th>
+<th>Notation</th>
+<th>Sens</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Association</td>
+<td>Trait plein, nommé</td>
+<td>« est lié à »</td>
+<td>Client — Compte</td>
+</tr>
+<tr class="even">
+<td>Multiplicité</td>
+<td>Nombre à chaque bout : 1, 0..1, <em>, 1..</em></td>
+<td>Combien d'objets</td>
+<td>1 client possède 1..* comptes</td>
+</tr>
+<tr class="odd">
+<td>Composition</td>
+<td>Losange plein côté tout</td>
+<td>« contient », la partie disparaît avec le tout</td>
+<td>Compte ◆— Operation</td>
+</tr>
+<tr class="even">
+<td>Agrégation</td>
+<td>Losange creux côté tout</td>
+<td>« regroupe », la partie survit</td>
+<td>Agence ◇— Distributeur</td>
+</tr>
+<tr class="odd">
+<td>Héritage</td>
+<td>Triangle creux vers la classe mère</td>
+<td>« est un »</td>
+<td>Retrait → Operation</td>
+</tr>
+<tr class="even">
+<td>Dépendance</td>
+<td>Pointillé, flèche ouverte, «use»</td>
+<td>« utilise »</td>
+<td>Rapport «use» Journal</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-exemple--un-distributeur-de-billets">4. Exemple : un
+distributeur de billets</h3>
+<p><img src="img/cours.png"
+alt="Un client possède des comptes ; chaque compte contient des opérations, retraits ou dépôts (diagramme de classes d&#39;un distributeur)" /></p>
+<p>Lire le diagramme : un client possède un ou plusieurs comptes ;
+chaque compte est lié à une carte. Un compte contient des opérations ;
+une opération est abstraite : c'est un retrait ou un dépôt, qui
+redéfinit executer().</p>
+<h3 id="5-la-démarche">5. La démarche</h3>
+<ol type="1">
+<li>Relire les fiches des cas d'utilisation et souligner les
+<strong>noms</strong> : ce sont les classes candidates.</li>
+<li>Les <strong>valeurs</strong> qui décrivent ces noms deviennent des
+attributs.</li>
+<li>Les <strong>verbes</strong> deviennent des opérations.</li>
+<li>Tracer les relations, puis écrire les multiplicités.</li>
+<li>Regrouper ce qui se ressemble dans une classe mère.</li>
+</ol>
+<h3 id="6-erreurs-fréquentes">6. Erreurs fréquentes</h3>
+<ul>
+<li>Confondre classe et objet (« m1 » est un objet, « Mesure » est une
+classe).</li>
+<li>Mettre en attribut ce qui est une classe (« - capteur : Capteur » au
+lieu d'une association).</li>
+<li>Utiliser l'héritage pour « a un » au lieu de « est un ».</li>
+<li>Oublier les multiplicités.</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Trois compartiments (nom, attributs, opérations), - privé / + public,
+triangle creux pour « est un », losange plein pour « contient »,
+multiplicités à chaque bout.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d'exercices élève imprimée, en binôme.</p>
+<p><strong>Exercice 17.1 — Classe, attribut ou opération ? (5
+min)</strong> Classer : Alarme · valeur · acquitter() · Journal · unite
+· enregistrer() · FichePrelevement · flacon · envoyer().</p>
+<p><strong>Exercice 17.2 — Quelle relation ? (5 min)</strong> Pour
+chaque phrase, cocher association, composition, héritage ou dépendance,
+puis écrire les multiplicités si besoin.</p>
+<ol type="1">
+<li>Une sonde RS-485 est un capteur.</li>
+<li>Le journal contient les mesures.</li>
+<li>Un capteur produit des mesures.</li>
+<li>Le rapport utilise le journal pour se construire.</li>
+<li>La gestion des alarmes contient les alarmes.</li>
+</ol>
+<p><strong>Exercice 17.3 — Les classes du tableau de bord (15
+min)</strong> Sur la fiche élève, les classes sont placées avec leur
+nom. Compléter les attributs et opérations manquants, puis tracer les
+relations avec leurs multiplicités.</p>
+</main></body></html>

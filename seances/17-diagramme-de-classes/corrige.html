@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 17 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-17--diagramme-de-classes--corrigé">Séance 17 — Diagramme
+de classes : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 17</a>.</p>
+<h3 id="exercice-171">Exercice 17.1</h3>
+<ul>
+<li><strong>Classes</strong> : Alarme, Journal, FichePrelevement.</li>
+<li><strong>Attributs</strong> : valeur, unite, flacon.</li>
+<li><strong>Opérations</strong> : acquitter(), enregistrer(),
+envoyer().</li>
+</ul>
+<h3 id="exercice-172">Exercice 17.2</h3>
+<ol type="1">
+<li>Héritage (SondeRS485 → Capteur). 2. Composition (Journal ◆— Mesure,
+*). 3. Association « produit », 1 capteur pour * mesures. 4. Dépendance
+«use». 5. Composition (GestionAlarmes ◆— Alarme, *).</li>
+</ol>
+<h3 id="exercice-173">Exercice 17.3</h3>
+<p><img src="img/corrige.png"
+alt="Trois capteurs héritent de Capteur ; le journal contient les mesures et les fiches de prélèvement (corrigé : diagramme de classes du tableau de bord)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>Classe</th>
+<th>Attributs</th>
+<th>Opérations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>Capteur</em> (abstraite)</td>
+<td>- nom : String</td>
+<td>+ lireMesure() : Mesure</td>
+</tr>
+<tr class="even">
+<td>PasserelleNMEA, SondeRS485, MoniteurBatterie</td>
+<td>—</td>
+<td>+ lireMesure()</td>
+</tr>
+<tr class="odd">
+<td>Mesure</td>
+<td>- date, - grandeur, - valeur, - unite</td>
+<td>+ horsSeuil(s : float) : bool</td>
+</tr>
+<tr class="even">
+<td>Journal</td>
+<td>- fichier : String</td>
+<td>+ enregistrer(m), + exporterCSV(debut, fin)</td>
+</tr>
+<tr class="odd">
+<td>GestionAlarmes</td>
+<td>- seuils : Map</td>
+<td>+ verifier(m), + acquitter(a)</td>
+</tr>
+<tr class="even">
+<td>Alarme</td>
+<td>- type, - heure, - etat</td>
+<td>+ acquitter()</td>
+</tr>
+<tr class="odd">
+<td>Rapport</td>
+<td>- date : Date</td>
+<td>+ construire(j), + envoyer()</td>
+</tr>
+<tr class="even">
+<td>FichePrelevement</td>
+<td>- numero, - debut, fin, - positionDebut, positionFin, - flacon</td>
+<td>+ cloturer()</td>
+</tr>
+</tbody>
+</table>
+<p>Relations : héritage des trois capteurs vers Capteur ; Capteur 1
+—produit→ * Mesure ; Journal ◆— * Mesure et ◆— * FichePrelevement ;
+GestionAlarmes ◆— * Alarme ; GestionAlarmes «use» Mesure ; Rapport «use»
+Journal.</p>
+</main></body></html>

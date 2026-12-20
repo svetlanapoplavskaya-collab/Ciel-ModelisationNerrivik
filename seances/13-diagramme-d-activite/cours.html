@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 13 — Diagramme d&#x27;activité</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-13--diagramme-dactivité">Séance 13 — Diagramme
+d'activité</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait dessiner le diagramme d'activité
+d'un cas d'utilisation : actions, flux, décisions avec gardes, actions
+en parallèle et couloirs.</p>
+<p><strong>Prérequis</strong> : description textuelle des cas
+d'utilisation (séance 6). <strong>Matériel</strong> : tableau, fiche
+d'exercices élève imprimée.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–15 min</td>
+<td>Cours</td>
+<td>Rôle, éléments, exemple du distributeur de billets</td>
+</tr>
+<tr class="even">
+<td>15–20 min</td>
+<td>Cours</td>
+<td>Démarche et erreurs fréquentes</td>
+</tr>
+<tr class="odd">
+<td>20–25 min</td>
+<td>Exercice 13.1</td>
+<td>Relier chaque symbole à son nom</td>
+</tr>
+<tr class="even">
+<td>25–30 min</td>
+<td>Exercice 13.2</td>
+<td>Action ou garde ?</td>
+</tr>
+<tr class="odd">
+<td>30–45 min</td>
+<td>Exercice 13.3</td>
+<td>Activité « Saisir un prélèvement » sur la fiche élève</td>
+</tr>
+<tr class="even">
+<td>45–60 min</td>
+<td>Correction</td>
+<td>Au tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-à-quoi-sert-le-diagramme-dactivité-">1. À quoi sert le
+diagramme d'activité ?</h3>
+<p>C'est un diagramme <strong>SysML et UML</strong> de comportement. Il
+montre <strong>l'enchaînement des actions</strong> d'un service ou d'un
+traitement : dans quel ordre, avec quels choix et qui fait quoi. En
+analyse, il dessine un cas d'utilisation ; en conception, il dessine un
+algorithme.</p>
+<h3 id="2-les-éléments">2. Les éléments</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Notation</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nœud initial</td>
+<td>Disque plein</td>
+<td>Début de l'activité (un seul)</td>
+</tr>
+<tr class="even">
+<td>Action</td>
+<td>Rectangle aux coins arrondis, verbe à l'infinitif</td>
+<td>Une étape : « Saisir le code »</td>
+</tr>
+<tr class="odd">
+<td>Flux de contrôle</td>
+<td>Flèche pleine</td>
+<td>Ordre des actions</td>
+</tr>
+<tr class="even">
+<td>Décision</td>
+<td>Losange, une entrée, plusieurs sorties</td>
+<td>Choix entre plusieurs chemins</td>
+</tr>
+<tr class="odd">
+<td>Garde</td>
+<td>Condition entre crochets sur chaque sortie</td>
+<td>[code bon], [3 erreurs]</td>
+</tr>
+<tr class="even">
+<td>Fusion</td>
+<td>Losange, plusieurs entrées, une sortie</td>
+<td>Les chemins se rejoignent</td>
+</tr>
+<tr class="odd">
+<td>Fork / join</td>
+<td>Barre noire épaisse</td>
+<td>Actions en parallèle, puis attente de toutes</td>
+</tr>
+<tr class="even">
+<td>Nœud final</td>
+<td>Disque plein dans un cercle</td>
+<td>Fin de toute l'activité</td>
+</tr>
+<tr class="odd">
+<td>Couloir</td>
+<td>Colonne titrée par un acteur ou un bloc</td>
+<td>Qui réalise l'action</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-exemple--retirer-de-largent-à-un-distributeur">3. Exemple :
+retirer de l'argent à un distributeur</h3>
+<p><img src="img/cours.png"
+alt="Le retrait d&#39;argent avec deux couloirs, une décision et deux actions en parallèle (diagramme d&#39;activité d&#39;un distributeur de billets)" /></p>
+<p>Lire le diagramme : le client insère sa carte et saisit son code ; le
+distributeur vérifie. Si le code est faux, on reboucle tant qu'il reste
+des essais ; après 3 erreurs, la carte est gardée. Si le code est bon,
+le distributeur débite le compte, puis rend la carte et compte les
+billets en même temps.</p>
+<h3 id="4-la-démarche">4. La démarche</h3>
+<ol type="1">
+<li>Partir de la fiche du cas d'utilisation (scénario nominal).</li>
+<li>Un couloir par acteur, un couloir pour le système.</li>
+<li>Chaque étape de la fiche devient une action, dans le couloir de
+celui qui la fait.</li>
+<li>Chaque scénario alternatif devient une décision avec ses gardes et
+un retour dans le flux.</li>
+<li>Chaque exception devient une décision qui mène à un nœud final.</li>
+</ol>
+<h3 id="5-erreurs-fréquentes">5. Erreurs fréquentes</h3>
+<ul>
+<li>Une sortie de décision sans garde, ou deux gardes qui se
+recouvrent.</li>
+<li>Une action nommée par un nom (« Code ») au lieu d'un verbe (« Saisir
+le code »).</li>
+<li>Une action dans le mauvais couloir (le système qui « met le filet à
+l'eau »).</li>
+<li>Oublier le nœud final, ou une flèche qui ne mène nulle part.</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Actions arrondies reliées par des flèches, losanges avec des gardes
+entre crochets, barres noires pour le parallèle, un couloir par
+participant.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d'exercices élève imprimée, en binôme.</p>
+<p><strong>Exercice 13.1 — Relier chaque symbole à son nom (5
+min)</strong> Nœud initial · action · décision · fork · nœud final ·
+couloir.</p>
+<p><strong>Exercice 13.2 — Action ou garde ? (5 min)</strong> Classer :
+Créer la fiche · [vitesse &gt; 3 nœuds] · Enregistrer la fiche · [30 min
+écoulées] · Confirmer la fin du trait · [GPS disponible] · Saisir le n°
+de flacon.</p>
+<p><strong>Exercice 13.3 — Activité « Saisir un prélèvement » (15
+min)</strong> À partir de la fiche UC5 (séance 6), compléter le
+diagramme préparé sur la fiche élève : écrire les actions manquantes
+dans le bon couloir, les deux gardes de la décision, puis tracer les
+flux.</p>
+</main></body></html>

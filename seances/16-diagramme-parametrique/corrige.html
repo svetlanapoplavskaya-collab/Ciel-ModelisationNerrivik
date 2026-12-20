@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 16 — corrigé</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-16--diagramme-paramétrique--corrigé">Séance 16 —
+Diagramme paramétrique : corrigé</h1><div class='dl'><a href='corrige.pdf'>PDF</a><a href='corrige.docx'>Word</a><a href='corrige.md'>Markdown</a><a href='cours.html'>Retour au cours</a></div>
+<p>Corrigé des exercices de la <a href="cours.html">séance 16</a>.</p>
+<h3 id="exercice-161">Exercice 16.1</h3>
+<ul>
+<li><strong>Valeurs</strong> : U : V = 12, C : Ah = 200.</li>
+<li><strong>Contraintes</strong> : {E = P × 24 h}, {part = E / (U ×
+C)}.</li>
+<li><strong>Paramètres</strong> : E, P.</li>
+</ul>
+<h3 id="exercice-162">Exercice 16.2</h3>
+<ol type="1">
+<li>E = 10 × 24 = <strong>240 Wh par jour</strong>.</li>
+<li>U × C = 12 × 200 = <strong>2 400 Wh</strong>.</li>
+<li>part = 240 / 2 400 = <strong>0,10, soit 10 %</strong> par jour.</li>
+<li>2 400 / 240 = <strong>10 jours</strong>.</li>
+<li>P = 14 W : REQ-08 n'est plus tenue ; il faut choisir un écran moins
+gourmand ou réduire une autre consommation.</li>
+</ol>
+<h3 id="exercice-163">Exercice 16.3</h3>
+<p><img src="img/corrige.png"
+alt="La consommation du tableau de bord donne l&#39;énergie par jour, puis la part de la batterie utilisée (corrigé : diagramme paramétrique du tableau de bord)" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>Bloc de contrainte</th>
+<th>Équation</th>
+<th>Paramètres reliés à</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>e : EnergieJournaliere</td>
+<td>E = P × 24 h</td>
+<td>P ← conso de l'unité centrale, de l'écran et du Wi-Fi ; E → bloc
+b</td>
+</tr>
+<tr class="even">
+<td>b : PartBatterie</td>
+<td>part = E / (U × C)</td>
+<td>E ← bloc e ; U ← batteries du bord (12 V) ; C ← capacité ; part →
+partParJour</td>
+</tr>
+</tbody>
+</table>
+<p>Points de vigilance : le paramètre E de e est relié au paramètre E de
+b (même grandeur) ; l'unité est écrite à côté de chaque valeur.</p>
+</main></body></html>

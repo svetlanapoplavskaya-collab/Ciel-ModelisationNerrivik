@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Séance 16 — Diagramme paramétrique</title><link rel='stylesheet' href='../../assets/style.css'></head><body><main><div class='nav'><a href='../../index.html'>← Accueil du cours</a></div><h1 id="séance-16--diagramme-paramétrique">Séance 16 — Diagramme
+paramétrique</h1><div class='dl'><a href='cours.pdf'>PDF</a><a href='cours.docx'>Word</a><a href='cours.md'>Markdown</a><a href='fiche-exercices.pdf'>Fiche d'exercices</a><a href='diaporama.pdf'>Diaporama</a></div>
+<h2 id="objectifs-et-déroulé">Objectifs et déroulé</h2>
+<p>À la fin de l'heure, l'étudiant sait lire et compléter un diagramme
+paramétrique, et l'utiliser pour vérifier une exigence non fonctionnelle
+par le calcul.</p>
+<p><strong>Prérequis</strong> : diagramme des exigences (séance 4), BDD
+avec valeurs (séance 7). <strong>Matériel</strong> : tableau,
+calculatrice, fiche d'exercices élève imprimée.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Phase</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–15 min</td>
+<td>Cours</td>
+<td>Rôle, éléments, exemple de la station météo</td>
+</tr>
+<tr class="even">
+<td>15–20 min</td>
+<td>Cours</td>
+<td>Démarche et erreurs fréquentes</td>
+</tr>
+<tr class="odd">
+<td>20–25 min</td>
+<td>Exercice 16.1</td>
+<td>Valeur, paramètre ou contrainte ?</td>
+</tr>
+<tr class="even">
+<td>25–35 min</td>
+<td>Exercice 16.2</td>
+<td>Calculer le bilan d'énergie</td>
+</tr>
+<tr class="odd">
+<td>35–45 min</td>
+<td>Exercice 16.3</td>
+<td>Diagramme paramétrique sur la fiche élève</td>
+</tr>
+<tr class="even">
+<td>45–60 min</td>
+<td>Correction</td>
+<td>Au tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cours">Cours</h2>
+<h3 id="1-à-quoi-sert-le-diagramme-paramétrique-">1. À quoi sert le
+diagramme paramétrique ?</h3>
+<p>C'est un diagramme <strong>SysML</strong> de structure. Il relie des
+<strong>valeurs</strong> du modèle par des <strong>équations</strong>
+pour vérifier qu'une exigence chiffrée est tenue : consommation,
+autonomie, débit, masse. On fait le calcul <strong>avant</strong>
+d'acheter le matériel.</p>
+<h3 id="2-les-éléments">2. Les éléments</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Notation</th>
+<th>Exemple (station météo)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bloc de contrainte</td>
+<td>Rectangle arrondi «constraint», équation entre accolades</td>
+<td>conso : EnergieConsommee {Ec = P × 24 h}</td>
+</tr>
+<tr class="even">
+<td>Paramètre</td>
+<td>Petit carré sur le bord du bloc de contrainte</td>
+<td>P, Ec</td>
+</tr>
+<tr class="odd">
+<td>Propriété de valeur</td>
+<td>Rectangle « nom : unité = valeur »</td>
+<td>P : W = 2</td>
+</tr>
+<tr class="even">
+<td>Connecteur de liaison</td>
+<td>Trait plein entre un paramètre et une valeur ou un autre
+paramètre</td>
+<td>P relié à la consommation des capteurs</td>
+</tr>
+</tbody>
+</table>
+<p>Les valeurs viennent des blocs du BDD (compartiment values) ; les
+limites viennent des exigences non fonctionnelles.</p>
+<h3 id="3-exemple--une-station-météo-solaire">3. Exemple : une station
+météo solaire</h3>
+<p><img src="img/cours.png"
+alt="L&#39;énergie produite par le panneau (80 Wh) couvre l&#39;énergie consommée (48 Wh) (diagramme paramétrique d&#39;une station météo)" /></p>
+<p>Lire le diagramme : les capteurs et la radio consomment 2 W, soit 2 ×
+24 = 48 Wh par jour. Le panneau de 20 W reçoit 4 h de soleil, soit 20 ×
+4 = 80 Wh par jour. 80 ≥ 48 : la station est autonome.</p>
+<h3 id="4-la-démarche">4. La démarche</h3>
+<ol type="1">
+<li>Choisir l'exigence chiffrée à vérifier (« consommer moins de 10 W
+»).</li>
+<li>Lister les grandeurs utiles et leur unité.</li>
+<li>Écrire une équation par bloc de contrainte.</li>
+<li>Relier chaque paramètre à la valeur qui le fournit.</li>
+<li>Calculer et comparer à l'exigence ; si ça ne tient pas, changer un
+composant.</li>
+</ol>
+<h3 id="5-erreurs-fréquentes">5. Erreurs fréquentes</h3>
+<ul>
+<li>Oublier les unités, ou mélanger W et Wh (puissance et énergie).</li>
+<li>Relier un paramètre à une mauvaise valeur.</li>
+<li>Écrire l'équation à côté du bloc au lieu de la mettre entre
+accolades dedans.</li>
+<li>Calculer sans conclure : il faut toujours comparer à
+l'exigence.</li>
+</ul>
+<h3 id="à-retenir">À retenir</h3>
+<p>Blocs «constraint» avec leur équation, petits carrés pour les
+paramètres, traits vers les valeurs ; on calcule puis on compare à
+l'exigence.</p>
+<h2 id="exercices">Exercices</h2>
+<p>Fiche à imprimer : <a
+href="fiche-exercices.pdf">fiche-exercices.pdf</a></p>
+<p>Sur la fiche d'exercices élève imprimée, en binôme. Hypothèses : le
+tableau de bord consomme P = 10 W ; les batteries du bord sont en U = 12
+V et ont une capacité C = 200 Ah.</p>
+<p><strong>Exercice 16.1 — Valeur, paramètre ou contrainte ? (5
+min)</strong> Classer : U : V = 12 · {E = P × 24 h} · E · C : Ah = 200 ·
+{part = E / (U × C)} · P.</p>
+<p><strong>Exercice 16.2 — Le bilan d'énergie (10 min)</strong></p>
+<ol type="1">
+<li>Calculer l'énergie consommée par jour E.</li>
+<li>Calculer l'énergie stockée dans les batteries U × C.</li>
+<li>Calculer la part de la batterie utilisée chaque jour.</li>
+<li>Combien de jours les batteries tiennent-elles seules, sans recharge
+?</li>
+<li>REQ-08 limite la consommation à 10 W. Que se passe-t-il si on ajoute
+un écran de 4 W ?</li>
+</ol>
+<p><strong>Exercice 16.3 — Le diagramme paramétrique du tableau de bord
+(10 min)</strong> Sur la fiche élève, les valeurs et les deux blocs de
+contrainte sont placés. Écrire les équations et les noms des paramètres,
+puis tracer les connecteurs.</p>
+</main></body></html>
