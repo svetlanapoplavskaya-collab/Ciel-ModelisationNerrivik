@@ -1,0 +1,21 @@
+
+:root{--navy:#12355b;--blue:#1f6feb;--ink:#1d2433;--grey:#5b6475;--line:#d5dbe4;--bg:#f6f8fb}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"DejaVu Sans",Arial,sans-serif;color:var(--ink);line-height:1.55;margin:0;background:#fff}
+main{max-width:920px;margin:0 auto;padding:28px 22px 60px}
+a{color:var(--blue)} h1{color:var(--navy);font-size:1.9em;margin:.2em 0 .4em}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:4px;margin-top:1.8em}
+h3{color:var(--navy);margin-top:1.4em}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef2f8}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block;margin:10px auto}
+code{background:#f1f3f6;padding:1px 4px;border-radius:3px}
+pre{background:#f1f3f6;padding:10px 12px;border-radius:6px;overflow:auto}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+.nav{font-size:.92em;margin-bottom:14px;color:var(--grey)}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.dl a{border:1px solid var(--line);border-radius:6px;padding:4px 10px;text-decoration:none;font-size:.9em;background:var(--bg)}
+figure{margin:10px 0} figcaption{text-align:center;color:var(--grey);font-size:.88em}
+@media print{.nav,.dl{display:none} main{max-width:none;padding:0} h2#exercices{page-break-before:always} img{max-height:120mm;width:auto}
+ table,tr,img,figure{page-break-inside:avoid} body{font-size:10.5pt}}
