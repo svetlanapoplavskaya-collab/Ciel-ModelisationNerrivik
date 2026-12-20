@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Les concepts de la POO</title><link rel='stylesheet' href='../assets/style.css'><style>details{border:1px solid #d5dbe4;border-left:4px solid #2e7d4f;border-radius:6px;padding:8px 12px;margin:12px 0;background:#f4faf6}summary{cursor:pointer;font-weight:600;color:#2e7d4f}details[open] summary{margin-bottom:8px}.astuce{color:#5b6475;font-size:.92em}@media print{details{display:block}}</style></head><body><main><div class='nav'><a href='../index.html'>← Accueil du cours</a></div><h1 id="les-concepts-de-la-poo-bts-ciel-1re-année">Les concepts de la POO – BTS CIEL 1re année</h1><div class='dl'><a href='concepts-poo.pdf'>PDF</a><a href='concepts-poo.docx'>Word</a><a href='concepts-poo.md'>Markdown</a></div><p class='astuce'>Les corrigés sont repliés : clique sur « Corrigé… » pour les afficher.</p>
+
+<h2 id="1-pourquoi-la-programmation-orientée-objet">1. Pourquoi la programmation orientée objet ?</h2>
+<p>La programmation orientée objet (POO) organise un programme autour d’<strong>objets</strong> qui regroupent leurs <strong>données</strong> et les <strong>actions</strong> qui les manipulent. Ce cours présente les concepts sans langage particulier : les exemples sont écrits en pseudo-code et en UML, et s’appliquent ensuite à Python, Java, C# ou PHP.</p>
+<h3 id="programmation-procédurale-ou-objet">Programmation procédurale ou objet</h3>
+<p>En programmation <strong>procédurale</strong>, on écrit une suite de fonctions qui agissent sur des variables séparées. Quand le programme grossit, on ne sait plus quelle fonction modifie quelle donnée.</p>
+<p>En programmation <strong>objet</strong>, on part des « choses » du système réel : un capteur, un routeur, un utilisateur. Chaque objet sait ce qu’il contient et ce qu’il sait faire.</p>
+<table><thead><tr><th>Approche</th><th>On se demande d’abord…</th><th>Exemple : gérer les capteurs d’un bâtiment</th></tr></thead><tbody><tr><td>Procédurale</td><td>Quelles actions faire ?</td><td><code>lireTemperature(capteur1)</code>, <code>afficher(valeur1)</code></td></tr><tr><td>Objet</td><td>Quels objets existent ?</td><td><code>capteur1.mesurer()</code>, <code>capteur1.afficher()</code></td></tr></tbody></table>
+<h3 id="une-analogie-la-télécommande">Une analogie : la télécommande</h3>
+<p>Vous utilisez une télécommande sans savoir comment fonctionne son circuit. Vous appuyez sur des boutons (l’interface), et l’appareil gère lui-même son fonctionnement interne. Un objet fonctionne de la même façon : on lui demande un service, il s’occupe du reste.</p>
+<h3 id="ce-que-la-poo-apporte">Ce que la POO apporte</h3>
+<ul><li><p><strong>Lisibilité</strong> : le code ressemble au système réel (un objet <code>Routeur</code> pour un routeur).</p></li><li><p><strong>Réutilisation</strong> : une classe écrite une fois sert à créer autant d’objets que nécessaire.</p></li><li><p><strong>Maintenance</strong> : une modification reste localisée dans une seule classe.</p></li><li><p><strong>Sécurité des données</strong> : un objet protège ses données contre les modifications incohérentes.</p></li><li><p><strong>Travail en équipe</strong> : chaque développeur peut prendre en charge une ou plusieurs classes.</p></li></ul>
+<h3 id="le-vocabulaire-de-base">Le vocabulaire de base</h3>
+<table><thead><tr><th>Terme</th><th>Définition courte</th></tr></thead><tbody><tr><td>Classe</td><td>Modèle (plan) qui décrit des objets</td></tr><tr><td>Objet (instance)</td><td>Élément concret créé à partir d’une classe</td></tr><tr><td>Attribut</td><td>Donnée d’un objet (son état)</td></tr><tr><td>Méthode</td><td>Action que l’objet sait faire (son comportement)</td></tr><tr><td>Encapsulation</td><td>Protection des données internes de l’objet</td></tr><tr><td>Héritage</td><td>Création d’une classe à partir d’une autre</td></tr><tr><td>Polymorphisme</td><td>Un même appel produit un comportement adapté à chaque objet</td></tr></tbody></table>
+<h2 id="2-classe-et-objet">2. Classe et objet</h2>
+<p>Une <strong>classe</strong> est un modèle qui décrit ce qu’ont et ce que savent faire tous les objets d’un même type. Un <strong>objet</strong> est un exemplaire concret construit à partir de ce modèle.</p>
+<figure><img src='img/poo_1.png' alt='classe et objets · 1 classe, 3 instances'><figcaption>classe et objets · 1 classe, 3 instances</figcaption></figure>
+<p>La classe est écrite une seule fois ; chaque NOUVEAU crée un objet distinct qui garde ses propres valeurs.</p>
+<h3 id="lanalogie-du-plan-et-de-la-maison">L’analogie du plan et de la maison</h3>
+<p>L’architecte dessine <strong>un seul plan</strong> (la classe). À partir de ce plan, on construit <strong>plusieurs maisons</strong> (les objets). Toutes ont la même structure, mais chacune a sa propre couleur de façade, son propre propriétaire et sa propre adresse.</p>
+<table><thead><tr><th>Plan (classe)</th><th>Maisons (objets)</th></tr></thead><tbody><tr><td>Décrit : nombre de pièces, couleur, adresse</td><td>Maison 1 : 4 pièces, blanche, 12 rue des Lilas</td></tr><tr><td>N’existe que sur papier</td><td>Maison 2 : 4 pièces, jaune, 5 avenue Foch</td></tr><tr><td>Ne contient aucune valeur réelle</td><td>Chaque maison a ses propres valeurs</td></tr></tbody></table>
+<h3 id="exemple-un-capteur-de-température">Exemple : un capteur de température</h3>
+<p>Dans une salle de classe connectée, on installe plusieurs capteurs. Ils fonctionnent tous de la même façon : on écrit donc <strong>une classe</strong> <code>CapteurTemperature</code>.</p>
+<pre><code>CLASSE CapteurTemperature
+    ATTRIBUTS
+        nom    : Chaîne
+        valeur : Réel        // température en °C
+    MÉTHODES
+        mesurer()            // lit la température
+        afficher()           // affiche nom et valeur
+FIN CLASSE</code></pre>
+<p>Puis on crée <strong>deux objets</strong> (on dit aussi qu’on <strong>instancie</strong> la classe) :</p>
+<pre><code>capteurSalle  ← NOUVEAU CapteurTemperature(&quot;Salle B12&quot;)
+capteurCouloir ← NOUVEAU CapteurTemperature(&quot;Couloir&quot;)
+
+capteurSalle.mesurer()      // la salle mesure 21,5 °C
+capteurCouloir.mesurer()    // le couloir mesure 17,0 °C
+
+capteurSalle.afficher()     // Salle B12 : 21,5 °C
+capteurCouloir.afficher()   // Couloir : 17,0 °C</code></pre>
+<p>Les deux objets ont la même structure, mais <strong>chacun garde ses propres valeurs</strong>. Mesurer dans la salle ne change pas la valeur du couloir.</p>
+<h3 id="la-notation-pointée">La notation pointée</h3>
+<p>On s’adresse à un objet avec un <strong>point</strong> : <code>objet.méthode()</code> ou <code>objet.attribut</code>. On peut lire <code>capteurSalle.mesurer()</code> comme « capteur de la salle, mesure ! ». On dit qu’on <strong>envoie un message</strong> à l’objet.</p>
+<h3 id="la-représentation-uml">La représentation UML</h3>
+<p>En UML, une classe se dessine comme un rectangle en trois cases : le nom, les attributs, puis les méthodes.</p>
+<table><thead><tr><th>CapteurTemperature</th></tr></thead><tbody><tr><td>- nom : Chaîne &lt;br&gt; - valeur : Réel</td></tr><tr><td>+ mesurer() &lt;br&gt; + afficher()</td></tr></tbody></table>
+<p>Le signe <code>-</code> signifie <strong>privé</strong> et <code>+</code> signifie <strong>public</strong> (voir la partie 4).</p>
+<h3 id="à-retenir">À retenir</h3>
+<ul><li><p>Une classe est écrite <strong>une fois</strong> ; on peut en créer <strong>autant d’objets</strong> que nécessaire.</p></li><li><p>Chaque objet possède <strong>ses propres valeurs</strong> d’attributs.</p></li><li><p>Par convention, le nom d’une classe commence par une majuscule (<code>Routeur</code>), celui d’un objet par une minuscule (<code>routeurPrincipal</code>).</p></li></ul>
+<h2 id="3-attributs-et-méthodes">3. Attributs et méthodes</h2>
+<p>Les <strong>attributs</strong> décrivent l’<strong>état</strong> d’un objet (ce qu’il est, ce qu’il contient) ; les <strong>méthodes</strong> décrivent son <strong>comportement</strong> (ce qu’il sait faire).</p>
+<h3 id="comment-les-trouver">Comment les trouver ?</h3>
+<p>Une astuce simple quand on lit un cahier des charges :</p>
+<ul><li><p>les <strong>noms</strong> et les <strong>adjectifs</strong> donnent souvent des attributs (une couleur, une adresse IP, un état allumé) ;</p></li><li><p>les <strong>verbes</strong> donnent souvent des méthodes (allumer, envoyer, mesurer).</p></li></ul>
+<h3 id="exemple-une-lampe-connectée">Exemple : une lampe connectée</h3>
+<blockquote><p>« Une lampe connectée possède un nom, un état (allumée ou éteinte) et une luminosité de 0 à 100 %. On peut l’allumer, l’éteindre et régler sa luminosité. »</p></blockquote>
+<table><thead><tr><th>Attributs (état)</th><th>Type</th><th>Méthodes (comportement)</th></tr></thead><tbody><tr><td>nom</td><td>Chaîne</td><td>allumer()</td></tr><tr><td>estAllumee</td><td>Booléen</td><td>eteindre()</td></tr><tr><td>luminosite</td><td>Entier (0 à 100)</td><td>reglerLuminosite(niveau)</td></tr></tbody></table>
+<pre><code>CLASSE LampeConnectee
+    ATTRIBUTS
+        nom        : Chaîne
+        estAllumee : Booléen
+        luminosite : Entier
+
+    MÉTHODE allumer()
+        estAllumee ← VRAI
+    FIN MÉTHODE
+
+    MÉTHODE eteindre()
+        estAllumee ← FAUX
+    FIN MÉTHODE
+
+    MÉTHODE reglerLuminosite(niveau : Entier)
+        luminosite ← niveau
+    FIN MÉTHODE
+FIN CLASSE</code></pre>
+<p>Utilisation :</p>
+<pre><code>lampeBureau ← NOUVEAU LampeConnectee(&quot;Bureau&quot;)
+lampeBureau.allumer()
+lampeBureau.reglerLuminosite(60)</code></pre>
+<h3 id="les-méthodes-agissent-sur-lobjet-lui-même">Les méthodes agissent sur l’objet lui-même</h3>
+<p>Dans <code>allumer()</code>, on écrit <code>estAllumee ← VRAI</code> sans préciser de quelle lampe il s’agit. C’est implicite : la méthode agit sur <strong>l’objet qui a reçu l’appel</strong>. Si on appelle <code>lampeSalon.allumer()</code>, seule la lampe du salon s’allume.</p>
+<p>Selon les langages, cet objet courant s’appelle <code>this</code> (Java, C#, PHP) ou <code>self</code> (Python).</p>
+<h3 id="paramètres-et-valeur-de-retour">Paramètres et valeur de retour</h3>
+<p>Une méthode peut :</p>
+<ul><li><p><strong>recevoir des paramètres</strong> : <code>reglerLuminosite(niveau)</code> reçoit le niveau voulu ;</p></li><li><p><strong>renvoyer une valeur</strong> : une méthode <code>estAllumee() : Booléen</code> renvoie VRAI ou FAUX ;</p></li><li><p><strong>ne rien renvoyer</strong> : <code>allumer()</code> modifie l’objet sans rien renvoyer.</p></li></ul>
+<h3 id="à-retenir-1">À retenir</h3>
+<ul><li><p>Attributs = état, méthodes = comportement.</p></li><li><p>Une méthode a accès aux attributs de l’objet sur lequel elle est appelée.</p></li><li><p>Le problème de cet exemple : rien n’empêche <code>reglerLuminosite(250)</code>. La partie suivante règle ce problème.</p></li></ul>
+<h2 id="4-lencapsulation">4. L’encapsulation</h2>
+<p>L’encapsulation consiste à <strong>cacher les attributs</strong> d’un objet et à n’autoriser leur modification <strong>qu’au travers de ses méthodes</strong>. L’objet garantit ainsi que ses données restent toujours cohérentes.</p>
+<figure><img src='img/poo_2.png' alt='encapsulation · l&amp;#39;objet comme une capsule'><figcaption>encapsulation · l&#39;objet comme une capsule</figcaption></figure>
+<p>Le code extérieur passe toujours par une méthode publique ; c’est elle qui vérifie la valeur avant de modifier l’attribut privé.</p>
+<h3 id="le-problème-sans-encapsulation">Le problème sans encapsulation</h3>
+<p>Si l’attribut <code>luminosite</code> est accessible directement, n’importe quel programme peut écrire :</p>
+<pre><code>lampeBureau.luminosite ← 250     // 250 % : valeur impossible !
+lampeBureau.luminosite ← -10     // valeur négative !</code></pre>
+<p>L’objet se retrouve dans un état absurde, et le bug apparaîtra plus tard, loin de sa cause.</p>
+<h3 id="les-niveaux-de-visibilité">Les niveaux de visibilité</h3>
+<table><thead><tr><th>Visibilité</th><th>Symbole UML</th><th>Qui peut y accéder ?</th></tr></thead><tbody><tr><td>Public</td><td><code>+</code></td><td>Tout le programme</td></tr><tr><td>Privé</td><td><code>-</code></td><td>Uniquement les méthodes de la classe elle-même</td></tr><tr><td>Protégé</td><td><code>#</code></td><td>La classe et ses classes filles (voir l’héritage)</td></tr></tbody></table>
+<p><strong>Règle d’usage</strong> : les attributs sont <strong>privés</strong>, les méthodes utiles aux autres sont <strong>publiques</strong>.</p>
+<h3 id="la-solution-attributs-privés-et-accesseurs">La solution : attributs privés et accesseurs</h3>
+<p>On rend <code>luminosite</code> privé, et on fournit deux méthodes publiques appelées <strong>accesseurs</strong> :</p>
+<ul><li><p>un <strong>getter</strong> (accesseur en lecture) : <code>getLuminosite()</code> renvoie la valeur ;</p></li><li><p>un <strong>setter</strong> (mutateur, accesseur en écriture) : <code>setLuminosite(niveau)</code> modifie la valeur <strong>après vérification</strong>.</p></li></ul>
+<pre><code>CLASSE LampeConnectee
+    PRIVÉ
+        nom        : Chaîne
+        estAllumee : Booléen
+        luminosite : Entier
+
+    PUBLIC
+    MÉTHODE getLuminosite() : Entier
+        RETOURNER luminosite
+    FIN MÉTHODE
+
+    MÉTHODE setLuminosite(niveau : Entier)
+        SI niveau &lt; 0 ALORS
+            luminosite ← 0
+        SINON SI niveau &gt; 100 ALORS
+            luminosite ← 100
+        SINON
+            luminosite ← niveau
+        FIN SI
+    FIN MÉTHODE
+FIN CLASSE</code></pre>
+<p>Utilisation :</p>
+<pre><code>lampeBureau.setLuminosite(250)     // la lampe limite à 100
+AFFICHER lampeBureau.getLuminosite()   // affiche 100
+lampeBureau.luminosite ← 50        // ERREUR : attribut privé</code></pre>
+<h3 id="pas-de-setter-pour-tout">Pas de setter pour tout</h3>
+<p>On ne crée un setter que si la modification a un sens. Exemple : l’adresse MAC d’une carte réseau ne change pas ; elle aura un getter <code>getAdresseMac()</code> mais <strong>pas de setter</strong>. On dit que l’attribut est en <strong>lecture seule</strong>.</p>
+<h3 id="exemple-ciel-le-mot-de-passe">Exemple CIEL : le mot de passe</h3>
+<p>Une classe <code>CompteUtilisateur</code> ne doit jamais exposer le mot de passe. Elle propose plutôt une méthode qui vérifie :</p>
+<pre><code>CLASSE CompteUtilisateur
+    PRIVÉ
+        identifiant  : Chaîne
+        motDePasse   : Chaîne     // stocké sous forme hachée en réalité
+        tentatives   : Entier
+
+    PUBLIC
+    MÉTHODE verifier(saisie : Chaîne) : Booléen
+        SI tentatives ≥ 3 ALORS
+            RETOURNER FAUX            // compte bloqué
+        FIN SI
+        SI saisie = motDePasse ALORS
+            tentatives ← 0
+            RETOURNER VRAI
+        SINON
+            tentatives ← tentatives + 1
+            RETOURNER FAUX
+        FIN SI
+    FIN MÉTHODE
+FIN CLASSE</code></pre>
+<p>Personne ne peut lire le mot de passe ni remettre le compteur de tentatives à zéro de l’extérieur : c’est l’objet qui applique la règle de sécurité.</p>
+<h3 id="à-retenir-2">À retenir</h3>
+<ul><li><p>Attributs <strong>privés</strong>, méthodes utiles <strong>publiques</strong>.</p></li><li><p>Le setter <strong>contrôle</strong> la valeur avant de la stocker.</p></li><li><p>L’encapsulation protège l’objet contre les états incohérents et contre les accès non autorisés.</p></li></ul>
+<h2 id="5-constructeur-et-destructeur">5. Constructeur et destructeur</h2>
+<p>Le <strong>constructeur</strong> est une méthode spéciale appelée automatiquement à la création d’un objet pour lui donner un état initial valide. Le <strong>destructeur</strong> est appelé automatiquement à sa destruction pour libérer ce qu’il utilisait.</p>
+<h3 id="pourquoi-un-constructeur">Pourquoi un constructeur ?</h3>
+<p>Sans constructeur, un objet peut naître « vide » : une lampe sans nom, avec une luminosité inconnue. Le constructeur garantit qu’<strong>un objet est correct dès sa naissance</strong>.</p>
+<h3 id="écrire-un-constructeur">Écrire un constructeur</h3>
+<pre><code>CLASSE LampeConnectee
+    PRIVÉ
+        nom        : Chaîne
+        estAllumee : Booléen
+        luminosite : Entier
+
+    PUBLIC
+    CONSTRUCTEUR LampeConnectee(nomLampe : Chaîne)
+        nom        ← nomLampe
+        estAllumee ← FAUX          // une lampe neuve est éteinte
+        luminosite ← 100
+    FIN CONSTRUCTEUR
+FIN CLASSE</code></pre>
+<pre><code>lampeBureau ← NOUVEAU LampeConnectee(&quot;Bureau&quot;)
+// à cet instant : nom = &quot;Bureau&quot;, éteinte, luminosité 100</code></pre>
+<p>Le mot <code>NOUVEAU</code> réserve la mémoire <strong>puis</strong> appelle le constructeur avec les paramètres donnés.</p>
+<h3 id="plusieurs-constructeurs">Plusieurs constructeurs</h3>
+<p>Une classe peut proposer plusieurs constructeurs, avec des paramètres différents :</p>
+<table><thead><tr><th>Constructeur</th><th>Utilisation</th><th>Résultat</th></tr></thead><tbody><tr><td>Par défaut, sans paramètre</td><td><code>NOUVEAU LampeConnectee()</code></td><td>nom « Sans nom », luminosité 100</td></tr><tr><td>Avec le nom</td><td><code>NOUVEAU LampeConnectee(&quot;Salon&quot;)</code></td><td>nom « Salon », luminosité 100</td></tr><tr><td>Avec nom et luminosité</td><td><code>NOUVEAU LampeConnectee(&quot;Salon&quot;, 40)</code></td><td>nom « Salon », luminosité 40</td></tr></tbody></table>
+<p>Un bon constructeur <strong>utilise les setters</strong> ou les mêmes contrôles qu’eux : <code>NOUVEAU LampeConnectee(&quot;Salon&quot;, 300)</code> doit donner une luminosité de 100, pas de 300.</p>
+<h3 id="le-destructeur">Le destructeur</h3>
+<p>Le destructeur sert à <strong>libérer les ressources</strong> que l’objet a ouvertes : un fichier, une connexion réseau, un port série. Il ne prend pas de paramètre et ne s’appelle pas directement.</p>
+<pre><code>CLASSE ConnexionReseau
+    PRIVÉ
+        adresseIP : Chaîne
+        port      : Entier
+        estOuverte : Booléen
+
+    PUBLIC
+    CONSTRUCTEUR ConnexionReseau(ip : Chaîne, p : Entier)
+        adresseIP  ← ip
+        port       ← p
+        estOuverte ← ouvrirSocket(ip, p)
+    FIN CONSTRUCTEUR
+
+    DESTRUCTEUR
+        SI estOuverte ALORS
+            fermerSocket()
+        FIN SI
+    FIN DESTRUCTEUR
+FIN CLASSE</code></pre>
+<p>Selon les langages, le destructeur est appelé à la fin du bloc où l’objet a été créé dans certains langages, ou plus tard par un <strong>ramasse-miettes</strong> qui supprime les objets inutilisés (Java, Python, C#). Dans ce second cas, on ferme souvent les ressources avec une méthode explicite comme <code>fermer()</code>.</p>
+<h3 id="le-cycle-de-vie-dun-objet">Le cycle de vie d’un objet</h3>
+<ol><li><p><strong>Création</strong> : <code>NOUVEAU</code> réserve la mémoire.</p></li><li><p><strong>Initialisation</strong> : le constructeur donne les valeurs de départ.</p></li><li><p><strong>Utilisation</strong> : on appelle ses méthodes.</p></li><li><p><strong>Destruction</strong> : le destructeur libère les ressources, puis la mémoire est rendue.</p></li></ol>
+<h3 id="à-retenir-3">À retenir</h3>
+<ul><li><p>Le constructeur porte le <strong>nom de la classe</strong> et ne renvoie rien.</p></li><li><p>Il garantit un <strong>état initial valide</strong>.</p></li><li><p>Le destructeur <strong>libère les ressources</strong> (fichiers, connexions).</p></li></ul>
+<h2 id="6-lhéritage">6. L’héritage</h2>
+<p>L’héritage permet de créer une nouvelle classe (la <strong>classe fille</strong>) à partir d’une classe existante (la <strong>classe mère</strong>). La classe fille récupère automatiquement les attributs et les méthodes de la mère, puis ajoute ce qui lui est propre.</p>
+<figure><img src='img/poo_3.png' alt='héritage · diagramme de classes UML, 1 mère et 3 filles'><figcaption>héritage · diagramme de classes UML, 1 mère et 3 filles</figcaption></figure>
+<p>Chaque fille possède nom, adresseIP, pinguer() et afficherInfos() sans les réécrire, et n’ajoute que ce qui lui est propre. Le triangle vide pointe vers la classe mère.</p>
+<h3 id="la-relation-est-un">La relation « est un »</h3>
+<p>On utilise l’héritage seulement si la phrase <strong>« B est un A »</strong> est vraie :</p>
+<ul><li><p>un routeur <strong>est un</strong> équipement réseau → héritage correct ;</p></li><li><p>un switch <strong>est un</strong> équipement réseau → héritage correct ;</p></li><li><p>un routeur <strong>est une</strong> adresse IP → faux : le routeur <strong>a</strong> une adresse IP (c’est un attribut, pas de l’héritage).</p></li></ul>
+<h3 id="exemple-les-équipements-dun-réseau">Exemple : les équipements d’un réseau</h3>
+<p>Tous les équipements réseau ont un nom, une adresse IP et un état (en ligne ou non). Chacun a aussi ses particularités.</p>
+<pre><code>CLASSE EquipementReseau
+    PROTÉGÉ
+        nom       : Chaîne
+        adresseIP : Chaîne
+        enLigne   : Booléen
+
+    PUBLIC
+    CONSTRUCTEUR EquipementReseau(n : Chaîne, ip : Chaîne)
+        nom       ← n
+        adresseIP ← ip
+        enLigne   ← FAUX
+    FIN CONSTRUCTEUR
+
+    MÉTHODE pinguer() : Booléen
+        // envoie un ping à adresseIP et renvoie le résultat
+    FIN MÉTHODE
+
+    MÉTHODE afficherInfos()
+        AFFICHER nom, &quot; - &quot;, adresseIP
+    FIN MÉTHODE
+FIN CLASSE</code></pre>
+<pre><code>CLASSE Routeur HÉRITE DE EquipementReseau
+    PRIVÉ
+        tableRoutage : Liste de Route
+
+    PUBLIC
+    CONSTRUCTEUR Routeur(n : Chaîne, ip : Chaîne)
+        APPELER CONSTRUCTEUR EquipementReseau(n, ip)   // d&#39;abord la mère
+        tableRoutage ← liste vide
+    FIN CONSTRUCTEUR
+
+    MÉTHODE ajouterRoute(r : Route)
+        ajouter r à tableRoutage
+    FIN MÉTHODE
+FIN CLASSE
+
+CLASSE Switch HÉRITE DE EquipementReseau
+    PRIVÉ
+        nbPorts : Entier
+    PUBLIC
+    MÉTHODE creerVLAN(numero : Entier)
+FIN CLASSE</code></pre>
+<p>Utilisation :</p>
+<pre><code>r1 ← NOUVEAU Routeur(&quot;R1&quot;, &quot;192.168.1.1&quot;)
+r1.pinguer()          // méthode héritée de EquipementReseau
+r1.afficherInfos()    // méthode héritée
+r1.ajouterRoute(...)  // méthode propre au routeur</code></pre>
+<h3 id="ce-que-la-fille-hérite-ou-pas">Ce que la fille hérite… ou pas</h3>
+<table><thead><tr><th>Élément de la classe mère</th><th>Accessible dans la classe fille ?</th></tr></thead><tbody><tr><td>Attribut ou méthode <strong>public</strong> (<code>+</code>)</td><td>Oui, et aussi depuis l’extérieur</td></tr><tr><td>Attribut ou méthode <strong>protégé</strong> (<code>#</code>)</td><td>Oui, mais pas depuis l’extérieur</td></tr><tr><td>Attribut ou méthode <strong>privé</strong> (<code>-</code>)</td><td>Non : la fille doit passer par les getters et setters</td></tr><tr><td>Constructeur</td><td>Non hérité : la fille appelle celui de la mère au début du sien</td></tr></tbody></table>
+<h3 id="redéfinir-une-méthode">Redéfinir une méthode</h3>
+<p>La fille peut <strong>redéfinir</strong> une méthode de la mère pour l’adapter. Le switch affiche en plus son nombre de ports :</p>
+<pre><code>CLASSE Switch HÉRITE DE EquipementReseau
+    MÉTHODE afficherInfos()          // redéfinition
+        APPELER afficherInfos() DE EquipementReseau   // réutilise la version mère
+        AFFICHER &quot; - &quot;, nbPorts, &quot; ports&quot;
+    FIN MÉTHODE
+FIN CLASSE</code></pre>
+<h3 id="le-vocabulaire-équivalent">Le vocabulaire équivalent</h3>
+<table><thead><tr><th>Classe mère</th><th>Classe fille</th></tr></thead><tbody><tr><td>Classe parente</td><td>Classe enfant</td></tr><tr><td>Super-classe</td><td>Sous-classe</td></tr><tr><td>Classe de base</td><td>Classe dérivée</td></tr><tr><td>Généralisation</td><td>Spécialisation</td></tr></tbody></table>
+<p>En UML, l’héritage se dessine avec une <strong>flèche à triangle vide</strong> qui part de la fille et pointe vers la mère.</p>
+<h3 id="à-retenir-4">À retenir</h3>
+<ul><li><p>L’héritage évite de <strong>réécrire</strong> le code commun.</p></li><li><p>Il ne s’utilise que pour une relation <strong>« est un »</strong>.</p></li><li><p>La fille <strong>ajoute</strong> ou <strong>redéfinit</strong>, elle ne retire rien.</p></li></ul>
+<h2 id="7-le-polymorphisme">7. Le polymorphisme</h2>
+<p>Le polymorphisme (« plusieurs formes ») permet d’envoyer <strong>le même message</strong> à des objets différents, chacun réagissant <strong>à sa façon</strong>. Le programme manipule des équipements « en général », et c’est chaque objet qui choisit la bonne version de la méthode.</p>
+<figure><img src='img/poo_4.png' alt='polymorphisme · le même message envoyé à 3 objets'><figcaption>polymorphisme · le même message envoyé à 3 objets</figcaption></figure>
+<p>La boucle envoie le même message à chaque équipement ; chacun exécute sa propre version de afficherInfos().</p>
+<h3 id="une-analogie-fais-ton-bruit">Une analogie : « Fais ton bruit ! »</h3>
+<p>Un enfant dit à chaque animal de la ferme « fais ton bruit ». Il utilise la même phrase pour tous, mais le chien aboie, le chat miaule et la vache meugle. L’enfant n’a pas besoin de savoir quel animal il a devant lui.</p>
+<h3 id="exemple-superviser-le-réseau">Exemple : superviser le réseau</h3>
+<p>Chaque classe fille redéfinit <code>afficherInfos()</code> :</p>
+<table><thead><tr><th>Classe</th><th>Ce qu’affiche <code>afficherInfos()</code></th></tr></thead><tbody><tr><td>EquipementReseau</td><td>nom et adresse IP</td></tr><tr><td>Routeur</td><td>nom, IP et nombre de routes</td></tr><tr><td>Switch</td><td>nom, IP et nombre de ports</td></tr><tr><td>PointAcces</td><td>nom, IP et nom du réseau Wi-Fi (SSID)</td></tr></tbody></table>
+<p>Le programme de supervision range tous les équipements dans <strong>une seule liste</strong> de type <code>EquipementReseau</code> :</p>
+<pre><code>reseau : Liste de EquipementReseau
+
+ajouter NOUVEAU Routeur(&quot;R1&quot;, &quot;192.168.1.1&quot;)    à reseau
+ajouter NOUVEAU Switch(&quot;SW1&quot;, &quot;192.168.1.2&quot;)    à reseau
+ajouter NOUVEAU PointAcces(&quot;AP1&quot;, &quot;192.168.1.3&quot;) à reseau
+
+POUR CHAQUE equipement DANS reseau FAIRE
+    equipement.afficherInfos()     // même appel pour tous
+FIN POUR</code></pre>
+<p>Résultat :</p>
+<pre><code>R1 - 192.168.1.1 - 4 routes
+SW1 - 192.168.1.2 - 24 ports
+AP1 - 192.168.1.3 - SSID : Lycee-Wifi</code></pre>
+<p>La boucle ne contient <strong>aucun test</strong> du type « si c’est un routeur alors… ». Si demain on ajoute une classe <code>PareFeu</code>, la boucle reste identique : il suffit d’écrire la classe.</p>
+<h3 id="pourquoi-cest-utile">Pourquoi c’est utile</h3>
+<ul><li><p><strong>Moins de SI / SINON</strong> : chaque classe porte son propre comportement.</p></li><li><p><strong>Extensible</strong> : ajouter un nouveau type ne modifie pas le code existant.</p></li><li><p><strong>Lisible</strong> : le programme principal décrit le « quoi », les classes gèrent le « comment ».</p></li></ul>
+<h3 id="ne-pas-confondre-redéfinition-et-surcharge">Ne pas confondre redéfinition et surcharge</h3>
+<table><thead><tr><th></th><th>Redéfinition</th><th>Surcharge</th></tr></thead><tbody><tr><td>Où ?</td><td>Dans une classe fille</td><td>Dans la même classe</td></tr><tr><td>Nom de la méthode</td><td>Identique</td><td>Identique</td></tr><tr><td>Paramètres</td><td>Identiques</td><td>Différents</td></tr><tr><td>But</td><td>Adapter le comportement hérité</td><td>Proposer plusieurs façons d’appeler</td></tr><tr><td>Exemple</td><td><code>afficherInfos()</code> dans <code>Switch</code></td><td><code>envoyer(texte)</code> et <code>envoyer(texte, port)</code></td></tr></tbody></table>
+<p>C’est la <strong>redéfinition</strong> qui rend le polymorphisme possible.</p>
+<h3 id="remarque-pour-la-suite">Remarque pour la suite</h3>
+<p>Dans certains langages (C# par exemple), il faut indiquer explicitement qu’une méthode peut être redéfinie (mot-clé <code>virtual</code>). Dans d’autres (Java, Python), c’est automatique. Le principe reste le même.</p>
+<h3 id="à-retenir-5">À retenir</h3>
+<ul><li><p>Un même appel, des comportements différents selon l’objet réel.</p></li><li><p>On manipule les objets à travers leur <strong>classe mère</strong>.</p></li><li><p>Le polymorphisme repose sur l’<strong>héritage</strong> et la <strong>redéfinition</strong>.</p></li></ul>
+<h2 id="8-classes-abstraites-et-interfaces">8. Classes abstraites et interfaces</h2>
+<p>Une <strong>classe abstraite</strong> est une classe mère qu’on ne peut pas instancier : elle sert uniquement de modèle commun à ses filles. Elle peut contenir des <strong>méthodes abstraites</strong>, déclarées sans code, que chaque fille est <strong>obligée</strong> d’écrire.</p>
+<h3 id="le-problème">Le problème</h3>
+<p>Dans une station météo, on a des capteurs de température, d’humidité et de pression. Tous savent <code>lire()</code> une valeur, mais chacun le fait différemment (registre, protocole, unité). Un « capteur en général » ne sait rien lire : créer un objet <code>Capteur</code> n’aurait aucun sens.</p>
+<h3 id="la-solution-une-classe-abstraite">La solution : une classe abstraite</h3>
+<pre><code>CLASSE ABSTRAITE Capteur
+    PROTÉGÉ
+        nom   : Chaîne
+        unite : Chaîne
+
+    PUBLIC
+    MÉTHODE ABSTRAITE lire() : Réel          // pas de code ici
+
+    MÉTHODE afficher()                       // méthode normale, commune
+        AFFICHER nom, &quot; : &quot;, lire(), &quot; &quot;, unite
+    FIN MÉTHODE
+FIN CLASSE
+
+CLASSE CapteurTemperature HÉRITE DE Capteur
+    MÉTHODE lire() : Réel
+        RETOURNER valeur lue sur la sonde, convertie en °C
+    FIN MÉTHODE
+FIN CLASSE
+
+CLASSE CapteurHumidite HÉRITE DE Capteur
+    MÉTHODE lire() : Réel
+        RETOURNER valeur lue sur le bus I2C, en %
+    FIN MÉTHODE
+FIN CLASSE</code></pre>
+<pre><code>c ← NOUVEAU Capteur()               // ERREUR : classe abstraite
+t ← NOUVEAU CapteurTemperature()    // correct
+t.afficher()                         // Extérieur : 8,5 °C</code></pre>
+<p>Remarquez que <code>afficher()</code> est écrite <strong>une seule fois</strong> dans la classe mère, et qu’elle appelle <code>lire()</code> : grâce au polymorphisme, c’est la version de la fille qui s’exécute.</p>
+<h3 id="ce-quapporte-une-classe-abstraite">Ce qu’apporte une classe abstraite</h3>
+<ul><li><p>Elle <strong>impose un contrat</strong> : toute fille doit fournir <code>lire()</code>, sinon le programme est refusé.</p></li><li><p>Elle <strong>partage le code commun</strong> (<code>afficher()</code>, les attributs).</p></li><li><p>Elle <strong>interdit</strong> de créer un objet qui ne correspond à rien de concret.</p></li></ul>
+<p>En UML, le nom d’une classe abstraite et ses méthodes abstraites s’écrivent en <em>italique</em>.</p>
+<h3 id="et-une-interface">Et une interface ?</h3>
+<p>Une <strong>interface</strong> va plus loin : elle ne contient <strong>que</strong> des méthodes à fournir, sans attributs ni code. Elle décrit une <strong>capacité</strong> (« sait faire ») plutôt qu’une nature (« est un »).</p>
+<pre><code>INTERFACE Connectable
+    MÉTHODE connecter(adresse : Chaîne) : Booléen
+    MÉTHODE deconnecter()
+FIN INTERFACE
+
+CLASSE CapteurWifi HÉRITE DE Capteur IMPLÉMENTE Connectable
+    ...
+FIN CLASSE</code></pre>
+<table><thead><tr><th></th><th>Classe abstraite</th><th>Interface</th></tr></thead><tbody><tr><td>Relation exprimée</td><td>« est un »</td><td>« sait faire »</td></tr><tr><td>Attributs</td><td>Oui</td><td>Non</td></tr><tr><td>Méthodes avec code</td><td>Oui</td><td>Non (en principe)</td></tr><tr><td>Instanciable</td><td>Non</td><td>Non</td></tr><tr><td>Exemple</td><td><code>Capteur</code></td><td><code>Connectable</code>, <code>Imprimable</code></td></tr></tbody></table>
+<h3 id="à-retenir-6">À retenir</h3>
+<ul><li><p>Classe abstraite = modèle <strong>non instanciable</strong> avec au moins une méthode à compléter.</p></li><li><p>Les filles <strong>doivent</strong> écrire les méthodes abstraites.</p></li><li><p>Une interface = un <strong>contrat</strong> de méthodes, sans code.</p></li></ul>
+<h2 id="9-les-relations-entre-classes">9. Les relations entre classes</h2>
+<p>Les objets d’un programme travaillent ensemble : ils se <strong>connaissent</strong>, se <strong>regroupent</strong> ou se <strong>composent</strong>. UML distingue trois relations principales, en plus de l’héritage.</p>
+<figure><img src='img/poo_5.png' alt='relations UML · héritage, association, agrégation, composition'><figcaption>relations UML · héritage, association, agrégation, composition</figcaption></figure>
+<p>Le losange se place toujours du côté du tout (la baie, le switch) ; les nombres aux extrémités sont les multiplicités.</p>
+<h3 id="association-utilise-ou-connaît">Association : « utilise » ou « connaît »</h3>
+<p>Deux classes sont liées, mais chacune existe indépendamment de l’autre.</p>
+<p><em>Exemple</em> : un <code>Technicien</code> intervient sur des <code>EquipementReseau</code>. Si le technicien quitte l’entreprise, les équipements existent toujours.</p>
+<pre><code>CLASSE Technicien
+    PRIVÉ
+        nom : Chaîne
+    PUBLIC
+    MÉTHODE redemarrer(e : EquipementReseau)
+        e.redemarrer()
+    FIN MÉTHODE
+FIN CLASSE</code></pre>
+<h3 id="agrégation-contient-lien-faible">Agrégation : « contient » (lien faible)</h3>
+<p>Un objet regroupe d’autres objets, mais ceux-ci <strong>peuvent vivre sans lui</strong> et être déplacés ailleurs.</p>
+<p><em>Exemple</em> : une <code>Baie</code> (armoire réseau) contient des <code>Switch</code>. Si on démonte la baie, les switchs peuvent être installés dans une autre baie.</p>
+<pre><code>CLASSE Baie
+    PRIVÉ
+        switchs : Liste de Switch     // reçus de l&#39;extérieur
+    PUBLIC
+    MÉTHODE installer(s : Switch)
+        ajouter s à switchs
+    FIN MÉTHODE
+FIN CLASSE</code></pre>
+<h3 id="composition-est-composé-de-lien-fort">Composition : « est composé de » (lien fort)</h3>
+<p>Un objet est fait de parties qui <strong>n’existent pas sans lui</strong> : quand le tout est détruit, ses parties le sont aussi.</p>
+<p><em>Exemple</em> : un <code>Switch</code> est composé de <code>Port</code>. Un port n’a pas d’existence hors de son switch : il est créé par le constructeur du switch et détruit avec lui.</p>
+<pre><code>CLASSE Switch
+    PRIVÉ
+        ports : Liste de Port
+    PUBLIC
+    CONSTRUCTEUR Switch(nbPorts : Entier)
+        POUR i DE 1 À nbPorts FAIRE
+            ajouter NOUVEAU Port(i) à ports    // créés PAR le switch
+        FIN POUR
+    FIN CONSTRUCTEUR
+FIN CLASSE</code></pre>
+<h3 id="tableau-de-synthèse">Tableau de synthèse</h3>
+<table><thead><tr><th>Relation</th><th>Phrase test</th><th>Durée de vie des parties</th><th>Symbole UML</th><th>Exemple</th></tr></thead><tbody><tr><td>Héritage</td><td>B <strong>est un</strong> A</td><td>—</td><td>flèche à triangle vide vers la mère</td><td>Routeur → EquipementReseau</td></tr><tr><td>Association</td><td>A <strong>utilise</strong> B</td><td>Indépendante</td><td>trait simple</td><td>Technicien — Equipement</td></tr><tr><td>Agrégation</td><td>A <strong>contient</strong> B</td><td>Indépendante</td><td>losange <strong>vide</strong> côté conteneur</td><td>Baie ◇— Switch</td></tr><tr><td>Composition</td><td>A <strong>est composé de</strong> B</td><td>Liée au tout</td><td>losange <strong>plein</strong> côté composé</td><td>Switch ◆— Port</td></tr></tbody></table>
+<h3 id="les-multiplicités">Les multiplicités</h3>
+<p>Sur chaque extrémité d’un lien, UML indique <strong>combien</strong> d’objets sont concernés :</p>
+<table><thead><tr><th>Notation</th><th>Signification</th><th>Exemple</th></tr></thead><tbody><tr><td><code>1</code></td><td>exactement un</td><td>un port appartient à 1 switch</td></tr><tr><td><code>0..1</code></td><td>zéro ou un</td><td>une baie a 0 ou 1 onduleur</td></tr><tr><td><code>*</code> ou <code>0..*</code></td><td>zéro ou plusieurs</td><td>un technicien gère 0..* équipements</td></tr><tr><td><code>1..*</code></td><td>au moins un</td><td>un switch a 1..* ports</td></tr><tr><td><code>8..48</code></td><td>entre 8 et 48</td><td>un switch a 8 à 48 ports</td></tr></tbody></table>
+<h3 id="comment-choisir">Comment choisir ?</h3>
+<ol><li><p>La phrase « B <strong>est un</strong> A » est vraie ? → <strong>héritage</strong>.</p></li><li><p>Sinon, la partie peut-elle exister sans le tout ?</p><ul><li><p>Non → <strong>composition</strong>.</p></li><li><p>Oui, et l’un regroupe l’autre → <strong>agrégation</strong>.</p></li><li><p>Oui, et ils collaborent seulement → <strong>association</strong>.</p></li></ul></li></ol>
+<h3 id="à-retenir-7">À retenir</h3>
+<ul><li><p><strong>Préférer la composition à l’héritage</strong> quand la relation est « a un » et non « est un ».</p></li><li><p>Composition = losange plein, les parties meurent avec le tout.</p></li><li><p>Agrégation = losange vide, les parties survivent.</p></li></ul>
+<h2 id="10-les-piliers-de-la-poo-et-les-règles-de-conception">10. Les piliers de la POO et les règles de conception</h2>
+<p>La POO repose sur <strong>quatre piliers</strong> : l’abstraction, l’encapsulation, l’héritage et le polymorphisme. Des <strong>règles de conception</strong> indiquent ensuite comment les utiliser pour obtenir des classes simples, solides et faciles à faire évoluer.</p>
+<figure><img src='img/poo_6.png' alt='les piliers de la POO · 4 piliers sur 2 socles'><figcaption>les piliers de la POO · 4 piliers sur 2 socles</figcaption></figure>
+<p>Les piliers reposent sur les notions de base (classes et objets) et sont guidés par les règles de conception présentées plus bas.</p>
+<h3 id="pilier-1-labstraction">Pilier 1 — L’abstraction</h3>
+<p><strong>Idée</strong> : on ne garde d’un objet réel que ce qui est utile au programme, et on cache les détails compliqués derrière des méthodes simples.</p>
+<p><strong>Exemple</strong> : pour le logiciel de gestion du parc informatique du lycée, un ordinateur se résume à un numéro d’inventaire, une salle, une adresse IP et un système d’exploitation. Sa couleur ou son poids ne servent à rien : on ne les met pas dans la classe. De même, l’utilisateur appelle <code>capteur.lire()</code> sans savoir s’il y a un bus I2C ou une liaison série derrière.</p>
+<p><strong>Règles de conception</strong> :</p>
+<ul><li><p>ne mettre dans une classe que les attributs et méthodes dont le <strong>cahier des charges</strong> a besoin ;</p></li><li><p>montrer <strong>ce que fait</strong> l’objet (ses méthodes), cacher <strong>comment</strong> il le fait ;</p></li><li><p>quand plusieurs classes partagent un même rôle, le décrire dans une <strong>classe abstraite</strong> ou une <strong>interface</strong> (partie 8).</p></li></ul>
+<h3 id="pilier-2-lencapsulation">Pilier 2 — L’encapsulation</h3>
+<p><strong>Idée</strong> : l’objet protège ses données ; on ne les modifie qu’en passant par ses méthodes, qui vérifient les valeurs (partie 4).</p>
+<p><strong>Exemple</strong> : <code>setLuminosite(250)</code> ramène la valeur à 100 ; le compteur de tentatives d’un compte utilisateur ne peut pas être remis à zéro de l’extérieur.</p>
+<p><strong>Règles de conception</strong> :</p>
+<ul><li><p>tous les attributs sont <strong>privés</strong> par défaut ;</p></li><li><p>on n’ajoute un getter que si l’extérieur a besoin de la valeur, et un setter que si la modification a un sens ;</p></li><li><p>chaque setter et chaque constructeur <strong>contrôle</strong> les valeurs reçues ;</p></li><li><p>une donnée sensible (mot de passe, clé) n’a <strong>jamais</strong> de getter.</p></li></ul>
+<h3 id="pilier-3-lhéritage">Pilier 3 — L’héritage</h3>
+<p><strong>Idée</strong> : une classe fille reprend tout ce que fait sa classe mère et y ajoute ses particularités (partie 6).</p>
+<p><strong>Exemple</strong> : <code>Routeur</code>, <code>Switch</code> et <code>PointAcces</code> héritent de <code>EquipementReseau</code> le nom, l’adresse IP et <code>pinguer()</code>.</p>
+<p><strong>Règles de conception</strong> :</p>
+<ul><li><p>n’hériter que si la phrase <strong>« la fille est une sorte de mère »</strong> est vraie ;</p></li><li><p>une fille doit pouvoir <strong>remplacer</strong> sa mère partout sans provoquer de surprise ;</p></li><li><p>limiter la profondeur à <strong>2 ou 3 niveaux</strong> : au-delà, le code devient difficile à suivre ;</p></li><li><p>en cas de doute, préférer la <strong>composition</strong> (« a un ») à l’héritage (« est un »).</p></li></ul>
+<h3 id="pilier-4-le-polymorphisme">Pilier 4 — Le polymorphisme</h3>
+<p><strong>Idée</strong> : un même appel déclenche le comportement adapté à l’objet réel (partie 7).</p>
+<p><strong>Exemple</strong> : <code>equipement.afficherInfos()</code> affiche les routes pour un routeur, les ports pour un switch, le SSID pour un point d’accès.</p>
+<p><strong>Règles de conception</strong> :</p>
+<ul><li><p>manipuler les objets à travers leur <strong>classe mère</strong> ou leur <strong>interface</strong> ;</p></li><li><p>remplacer les longues suites de « SI c’est un routeur… SINON SI c’est un switch… » par une <strong>méthode redéfinie</strong> dans chaque classe ;</p></li><li><p>une méthode redéfinie garde le <strong>même sens</strong> que la méthode de la mère : <code>afficherInfos()</code> affiche, elle ne supprime rien.</p></li></ul>
+<h3 id="les-autres-notions-importantes">Les autres notions importantes</h3>
+<table><thead><tr><th>Notion</th><th>Idée</th><th>Exemple</th></tr></thead><tbody><tr><td>Composition</td><td>Un objet est construit à partir d’autres objets</td><td>Un <code>Switch</code> a des <code>Port</code></td></tr><tr><td>Cohésion forte</td><td>Une classe s’occupe d’<strong>une seule chose</strong></td><td><code>Journal</code> ne fait qu’enregistrer des évènements</td></tr><tr><td>Couplage faible</td><td>Les classes dépendent le moins possible les unes des autres</td><td><code>Superviseur</code> connaît <code>Capteur</code>, pas le détail de chaque capteur</td></tr><tr><td>Interface (contrat)</td><td>Liste des méthodes qu’une classe s’engage à fournir</td><td><code>Connectable</code> : <code>connecter()</code>, <code>deconnecter()</code></td></tr><tr><td>Surcharge</td><td>Même nom de méthode, paramètres différents</td><td><code>envoyer(texte)</code> et <code>envoyer(texte, port)</code></td></tr><tr><td>Modularité</td><td>Le programme est découpé en classes indépendantes</td><td>Un étudiant code <code>Journal</code>, un autre <code>Capteur</code></td></tr><tr><td>Réutilisation</td><td>Une classe écrite une fois sert dans plusieurs programmes</td><td><code>CompteUtilisateur</code> réutilisé dans plusieurs projets</td></tr></tbody></table>
+<h3 id="les-principes-solid">Les principes SOLID</h3>
+<p>SOLID regroupe cinq règles de conception très utilisées en entreprise. Chaque lettre correspond à un principe.</p>
+<table><thead><tr><th>Lettre</th><th>Principe</th><th>En clair</th><th>Exemple CIEL</th></tr></thead><tbody><tr><td>S</td><td>Responsabilité unique</td><td>Une classe = une seule raison de changer</td><td><code>CapteurTemperature</code> mesure ; <code>Journal</code> enregistre ; <code>Alerte</code> prévient le technicien</td></tr><tr><td>O</td><td>Ouvert / fermé</td><td>On ajoute des classes sans modifier le code qui marche</td><td>Ajouter <code>PareFeu</code> ne modifie pas la boucle de supervision</td></tr><tr><td>L</td><td>Substitution (Liskov)</td><td>Une fille peut remplacer sa mère sans surprise</td><td>Tout <code>Routeur</code> fonctionne là où un <code>EquipementReseau</code> est attendu</td></tr><tr><td>I</td><td>Ségrégation des interfaces</td><td>Plusieurs petites interfaces plutôt qu’une énorme</td><td><code>Connectable</code> et <code>Configurable</code> plutôt qu’une interface à 15 méthodes</td></tr><tr><td>D</td><td>Inversion des dépendances</td><td>Dépendre d’une abstraction, pas d’une classe précise</td><td><code>Superviseur</code> utilise <code>Capteur</code>, pas <code>CapteurTemperature</code></td></tr></tbody></table>
+<h3 id="les-règles-de-bon-sens">Les règles de bon sens</h3>
+<table><thead><tr><th>Règle</th><th>Signification</th><th>À éviter</th><th>À faire</th></tr></thead><tbody><tr><td>DRY (<em>Don’t Repeat Yourself</em>)</td><td>Ne pas écrire deux fois le même code</td><td>Le même contrôle de 0 à 100 copié dans 3 méthodes</td><td>Un seul setter qui contrôle, réutilisé partout</td></tr><tr><td>KISS (<em>Keep It Simple</em>)</td><td>Rester simple</td><td>Une hiérarchie de 5 niveaux pour 3 capteurs</td><td>Une classe abstraite et ses filles</td></tr><tr><td>YAGNI (<em>You Aren’t Gonna Need It</em>)</td><td>Ne coder que ce qui est demandé</td><td>Une méthode <code>exporterEnPDF()</code> que personne n’a demandée</td><td>Attendre que le besoin apparaisse</td></tr><tr><td>Loi de Déméter</td><td>Ne parler qu’à ses voisins directs</td><td><code>baie.getSwitch(2).getPort(5).desactiver()</code></td><td><code>baie.desactiverPort(2, 5)</code></td></tr></tbody></table>
+<h3 id="les-règles-de-nommage">Les règles de nommage</h3>
+<ul><li><p><strong>Classes</strong> : un nom commun au singulier, avec une majuscule (<code>Capteur</code>, <code>CompteUtilisateur</code>).</p></li><li><p><strong>Objets et attributs</strong> : un nom en minuscule (<code>capteurSalle</code>, <code>adresseIP</code>).</p></li><li><p><strong>Méthodes</strong> : un verbe à l’infinitif (<code>mesurer()</code>, <code>envoyerAlerte()</code>).</p></li><li><p><strong>Booléens</strong> : une question (<code>estAllume</code>, <code>estConnecte</code>).</p></li><li><p><strong>Pas d’abréviation obscure</strong> : <code>nbTentatives</code> plutôt que <code>nt</code>.</p></li></ul>
+<h3 id="ma-check-list-avant-de-valider-une-classe">Ma check-list avant de valider une classe</h3>
+<ol><li><p>Ma classe a-t-elle <strong>une seule responsabilité</strong> que je peux résumer en une phrase ?</p></li><li><p>Tous mes attributs sont-ils <strong>privés</strong> ?</p></li><li><p>Mes setters et mon constructeur <strong>vérifient-ils</strong> les valeurs ?</p></li><li><p>Mon héritage passe-t-il le test <strong>« est un »</strong> ?</p></li><li><p>Ai-je évité les <strong>SI / SINON</strong> sur le type des objets ?</p></li><li><p>Ai-je du <strong>code copié-collé</strong> que je pourrais regrouper ?</p></li><li><p>Mes noms de classes, d’attributs et de méthodes sont-ils <strong>clairs</strong> ?</p></li></ol>
+<h3 id="exercice-dapplication-repérer-les-règles-non-respectées">Exercice d’application — Repérer les règles non respectées</h3>
+<p>Voici la classe écrite par un étudiant :</p>
+<pre><code>CLASSE Station
+    PUBLIC
+        temperature : Réel
+        motDePasseAdmin : Chaîne
+
+    MÉTHODE lireTemperature()
+    MÉTHODE envoyerEmail(destinataire : Chaîne)
+    MÉTHODE imprimerRapportPDF()
+    MÉTHODE traiter(objet)
+        SI objet est un CapteurTemperature ALORS ...
+        SINON SI objet est un CapteurHumidite ALORS ...
+        FIN SI
+    FIN MÉTHODE
+FIN CLASSE</code></pre>
+<p>Indiquer au moins quatre règles non respectées et proposer une correction.</p>
+<ul><li style="list-style:none"><details><summary>Corrigé de l&#39;exercice d&#39;application</summary><ol><li><p><strong>Encapsulation</strong> : <code>temperature</code> et <code>motDePasseAdmin</code> sont publics. Il faut les rendre privés, avec un getter contrôlé pour la température et aucun getter pour le mot de passe.</p></li><li><p><strong>Responsabilité unique (S)</strong> : la classe mesure, envoie des e-mails et imprime des rapports. On sépare en <code>Station</code>, <code>Notificateur</code> et <code>Rapport</code>.</p></li><li><p><strong>Polymorphisme (O)</strong> : la méthode <code>traiter()</code> teste le type des capteurs. On crée une classe abstraite <code>Capteur</code> avec <code>lire()</code>, et on appelle simplement <code>capteur.lire()</code>.</p></li><li><p><strong>YAGNI</strong> : <code>imprimerRapportPDF()</code> n’est pas demandée par le cahier des charges ; on ne l’écrit pas maintenant.</p></li><li><p><strong>Nommage</strong> : <code>traiter(objet)</code> ne dit pas ce qu’elle fait ; un nom comme <code>relever(capteur)</code> est plus clair.</p></li></ol></details></li></ul>
+<h2 id="11-synthèse-et-exercices-corrigés">11. Synthèse et exercices corrigés</h2>
+<h3 id="récapitulatif-des-quatre-piliers">Récapitulatif des quatre piliers</h3>
+<table><thead><tr><th>Pilier</th><th>En une phrase</th><th>Mot-clé à retenir</th></tr></thead><tbody><tr><td>Abstraction</td><td>On ne garde d’un objet réel que ce qui est utile au programme</td><td>Classe</td></tr><tr><td>Encapsulation</td><td>L’objet cache ses données et contrôle leur modification</td><td>Privé / public</td></tr><tr><td>Héritage</td><td>Une classe fille reprend et complète une classe mère</td><td>« est un »</td></tr><tr><td>Polymorphisme</td><td>Un même appel s’adapte à l’objet réel</td><td>Redéfinition</td></tr></tbody></table>
+<h3 id="les-erreurs-fréquentes">Les erreurs fréquentes</h3>
+<ul><li><p><strong>Confondre classe et objet</strong> : <code>CapteurTemperature</code> est le modèle, <code>capteurSalle</code> est l’objet.</p></li><li><p><strong>Mettre les attributs en public</strong> : n’importe qui peut alors casser l’objet.</p></li><li><p><strong>Un setter qui ne vérifie rien</strong> : il n’apporte alors aucune protection.</p></li><li><p><strong>Hériter pour « récupérer du code »</strong> : si la phrase « est un » est fausse, il faut une association ou une composition.</p></li><li><p><strong>Oublier d’appeler le constructeur de la mère</strong> dans celui de la fille.</p></li><li><p><strong>Tester le type des objets</strong> (« si c’est un routeur alors… ») au lieu d’utiliser le polymorphisme.</p></li></ul>
+<h3 id="exercice-1-classe-et-encapsulation">Exercice 1 — Classe et encapsulation</h3>
+<p>Écrire en pseudo-code la classe <code>Thermostat</code> : il possède une température de consigne comprise entre 5 °C et 30 °C (19 °C à la création). On peut lire la consigne, la modifier, l’augmenter ou la diminuer de 0,5 °C.</p>
+<ul><li style="list-style:none"><details><summary>Corrigé de l&#39;exercice 1</summary><pre><code>CLASSE Thermostat
+    PRIVÉ
+        consigne : Réel
+
+    PUBLIC
+    CONSTRUCTEUR Thermostat()
+        consigne ← 19
+    FIN CONSTRUCTEUR
+
+    MÉTHODE getConsigne() : Réel
+        RETOURNER consigne
+    FIN MÉTHODE
+
+    MÉTHODE setConsigne(t : Réel)
+        SI t &lt; 5 ALORS consigne ← 5
+        SINON SI t &gt; 30 ALORS consigne ← 30
+        SINON consigne ← t
+        FIN SI
+    FIN MÉTHODE
+
+    MÉTHODE augmenter()
+        setConsigne(consigne + 0,5)
+    FIN MÉTHODE
+
+    MÉTHODE diminuer()
+        setConsigne(consigne - 0,5)
+    FIN MÉTHODE
+FIN CLASSE</code></pre><p>Points de correction : attribut privé ; constructeur à 19 °C ; contrôle des bornes dans le setter ; <code>augmenter()</code> et <code>diminuer()</code> réutilisent le setter, donc les bornes sont respectées partout.</p></details></li></ul>
+<h3 id="exercice-2-trouver-la-bonne-relation">Exercice 2 — Trouver la bonne relation</h3>
+<p>Pour chaque couple, indiquer : héritage, association, agrégation ou composition.</p>
+<ol><li><p><code>Smartphone</code> et <code>Batterie</code> (non amovible)</p></li><li><p><code>Imprimante</code> et <code>EquipementReseau</code></p></li><li><p><code>Salle</code> et <code>Ordinateur</code></p></li><li><p><code>Utilisateur</code> et <code>Imprimante</code> (il lance une impression)</p></li><li><p><code>Ticket</code> (d’incident) et <code>Commentaire</code></p></li></ol>
+<ul><li style="list-style:none"><details><summary>Corrigé de l&#39;exercice 2</summary><ol><li><p><strong>Composition</strong> : la batterie intégrée fait partie du smartphone et n’a pas de vie propre dans le système.</p></li><li><p><strong>Héritage</strong> : une imprimante réseau <strong>est un</strong> équipement réseau.</p></li><li><p><strong>Agrégation</strong> : une salle contient des ordinateurs, qui peuvent être déplacés dans une autre salle.</p></li><li><p><strong>Association</strong> : l’utilisateur se sert de l’imprimante, chacun existe sans l’autre.</p></li><li><p><strong>Composition</strong> : si on supprime le ticket, ses commentaires disparaissent avec lui.</p></li></ol></details></li></ul>
+<h3 id="exercice-3-héritage-et-polymorphisme">Exercice 3 — Héritage et polymorphisme</h3>
+<p>Une application gère les alarmes d’un bâtiment. Toutes les alarmes ont un nom et une méthode <code>declencher()</code>. Une <code>AlarmeSonore</code> déclenche une sirène, une <code>AlarmeSMS</code> envoie un SMS au gardien, une <code>AlarmeLumineuse</code> fait clignoter un gyrophare.</p>
+<ol><li><p>Écrire la classe mère. Doit-elle être abstraite ? Justifier.</p></li><li><p>Écrire la classe <code>AlarmeSMS</code>.</p></li><li><p>Écrire le code qui déclenche toutes les alarmes d’une liste.</p></li></ol>
+<ul><li style="list-style:none"><details><summary>Corrigé de l&#39;exercice 3</summary><ol><li><p>Oui, <code>Alarme</code> est <strong>abstraite</strong> : une alarme « en général » ne sait pas se déclencher, et chaque fille doit fournir <code>declencher()</code>.</p></li></ol><pre><code>CLASSE ABSTRAITE Alarme
+    PROTÉGÉ
+        nom : Chaîne
+    PUBLIC
+    CONSTRUCTEUR Alarme(n : Chaîne)
+        nom ← n
+    FIN CONSTRUCTEUR
+    MÉTHODE ABSTRAITE declencher()
+FIN CLASSE</code></pre><ol start="2"><li></li></ol><pre><code>CLASSE AlarmeSMS HÉRITE DE Alarme
+    PRIVÉ
+        numero : Chaîne
+    PUBLIC
+    CONSTRUCTEUR AlarmeSMS(n : Chaîne, num : Chaîne)
+        APPELER CONSTRUCTEUR Alarme(n)
+        numero ← num
+    FIN CONSTRUCTEUR
+    MÉTHODE declencher()
+        envoyerSMS(numero, &quot;Alarme : &quot; + nom)
+    FIN MÉTHODE
+FIN CLASSE</code></pre><ol start="3"><li></li></ol><pre><code>alarmes : Liste de Alarme
+POUR CHAQUE a DANS alarmes FAIRE
+    a.declencher()       // polymorphisme : sirène, SMS ou gyrophare
+FIN POUR</code></pre><p>Points de correction : appel du constructeur de la mère ; aucun test de type dans la boucle ; ajouter une <code>AlarmeMail</code> ne modifierait pas la boucle.</p></details></li></ul>
+<h3 id="exercice-4-lire-un-diagramme-de-classes">Exercice 4 — Lire un diagramme de classes</h3>
+<p>À partir de la notation UML ci-dessous, répondre aux questions.</p>
+<table><thead><tr><th><em>Capteur</em> (abstraite)</th></tr></thead><tbody><tr><td># nom : Chaîne &lt;br&gt; - valeur : Réel</td></tr><tr><td>+ getValeur() : Réel &lt;br&gt; + <em>lire()</em></td></tr></tbody></table>
+<ol><li><p>Que signifient <code>#</code>, <code>-</code> et <code>+</code> ?</p></li><li><p>Pourquoi <code>lire()</code> est-elle en italique ?</p></li><li><p>Peut-on écrire <code>c ← NOUVEAU Capteur()</code> ?</p></li><li><p>Une classe fille peut-elle modifier directement <code>valeur</code> ?</p></li></ol>
+<ul><li style="list-style:none"><details><summary>Corrigé de l&#39;exercice 4</summary><ol><li><p><code>#</code> protégé (classe et filles), <code>-</code> privé (classe seule), <code>+</code> public (tout le monde).</p></li><li><p>Elle est <strong>abstraite</strong> : sans code, chaque fille doit l’écrire.</p></li><li><p>Non : la classe est abstraite, on ne peut pas l’instancier.</p></li><li><p>Non : <code>valeur</code> est privé. La fille ne peut que la lire avec <code>getValeur()</code>. Pour la modifier, il faudrait un setter ou passer l’attribut en protégé.</p></li></ol></details></li></ul>
+</main></body></html>

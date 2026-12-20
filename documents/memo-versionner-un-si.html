@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Mémo — Versionner un système d&#x27;information</title><link rel='stylesheet' href='../assets/style.css'></head><body><main><div class='nav'><a href='../index.html'>← Accueil du cours</a></div><h1 id="mémo-étudiant--versionner-un-système-dinformation">Mémo étudiant
+— Versionner un système d'information</h1><div class='dl'><a href='memo-versionner-un-si.pdf'>PDF</a><a href='memo-versionner-un-si.docx'>Word</a><a href='memo-versionner-un-si.md'>Markdown</a></div>
+<h2 id="1-un-système-dinformation-cest-quoi-">1. Un système
+d'information, c'est quoi ?</h2>
+<p>Un <strong>système d'information (SI)</strong> est l'ensemble des
+moyens qui permettent à une organisation de collecter, stocker, traiter
+et transmettre ses informations : les <strong>applications</strong>, les
+<strong>serveurs</strong>, le <strong>réseau</strong> (switchs,
+routeurs, pare-feu, Wi-Fi), les <strong>bases de données</strong>, les
+<strong>configurations</strong>, la <strong>documentation</strong> et
+les <strong>procédures</strong>.</p>
+<p>Chaque élément évolue à son rythme : on met à jour un serveur, on
+change une règle de pare-feu, on livre une nouvelle version d'une
+application. Un SI n'est jamais « terminé » : il vit pendant des
+années.</p>
+<p><strong>Versionner un SI</strong>, c'est pouvoir répondre à tout
+moment à quatre questions :</p>
+<ol type="1">
+<li><strong>Quoi ?</strong> Quel est l'état exact de chaque élément en
+production ?</li>
+<li><strong>Quand et qui ?</strong> Qui a changé quoi, et à quelle date
+?</li>
+<li><strong>Pourquoi ?</strong> Quelle demande ou quel incident a
+provoqué ce changement ?</li>
+<li><strong>Comment revenir en arrière ?</strong> Quelle était la
+version précédente qui fonctionnait ?</li>
+</ol>
+<p>Sans versionnage, une panne après une modification devient une
+enquête : personne ne sait ce qui a changé.</p>
+<h2 id="2-quoi-versionner-et-avec-quoi-">2. Quoi versionner, et avec
+quoi ?</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Élément du SI</th>
+<th>Comment on le versionne</th>
+<th>Exemple d'outil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Code des applications</td>
+<td>Commits, branches, un tag par version livrée</td>
+<td>Git, GitHub</td>
+</tr>
+<tr class="even">
+<td>Serveurs et machines virtuelles</td>
+<td>« Infrastructure as code » : l'état voulu est décrit dans des
+fichiers rangés dans Git</td>
+<td>Ansible, Terraform</td>
+</tr>
+<tr class="odd">
+<td>Équipements réseau (switch, routeur, pare-feu)</td>
+<td>Sauvegarde automatique des configurations dans Git, comparaison
+avant / après</td>
+<td>Oxidized, RANCID, scripts</td>
+</tr>
+<tr class="even">
+<td>Structure des bases de données</td>
+<td>Scripts de migration numérotés (V1, V2, V3…) rangés avec le
+code</td>
+<td>Flyway, Liquibase</td>
+</tr>
+<tr class="odd">
+<td>Données</td>
+<td><strong>Pas avec Git</strong> : sauvegardes et instantanés
+datés</td>
+<td>Outil de sauvegarde, snapshots</td>
+</tr>
+<tr class="even">
+<td>Conteneurs, paquets</td>
+<td>Chaque image porte un numéro de version dans un registre</td>
+<td>Docker Hub, GitHub Packages</td>
+</tr>
+<tr class="odd">
+<td>Documents, schémas, procédures</td>
+<td>Fichiers dans Git, ou numéro de version et historique des révisions
+sur chaque document</td>
+<td>Git, gestion documentaire</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Numéro de version</strong> : MAJEUR.MINEUR.CORRECTIF. v1.0.1
+= correction, v1.1.0 = nouvelle fonction compatible, v2.0.0 = changement
+incompatible. Un SI entier peut aussi porter une version d'ensemble
+(exemple : « SI 2026.2 »), qui regroupe les versions de tous ses
+éléments.</p>
+<h3 id="le-parcours-dun-changement">Le parcours d'un changement</h3>
+<p><img src="img/memo_si_1.png"
+alt="Tout changement passe par les environnements avant la production (le parcours d&#39;un changement, de la demande à la production)" /></p>
+<p><strong>Lire le schéma.</strong> On ne modifie jamais directement la
+production. Une <strong>demande de changement</strong> décrit ce qu'on
+veut faire, pourquoi, les risques et la façon de revenir en arrière ;
+elle est validée avant d'agir. La modification est préparée et
+versionnée, testée en recette puis en préproduction, et seulement
+ensuite mise en production. La <strong>base de configuration
+(CMDB)</strong> est mise à jour : on sait toujours quelle version tourne
+où. En cas de problème, on revient à la version précédente.</p>
+<h2 id="3-exemple--la-configuration-dun-switch">3. Exemple : la
+configuration d'un switch</h2>
+<p>Lundi matin, les postes de la salle B12 n'ont plus accès au réseau.
+Vendredi, quelqu'un a modifié le switch de la salle. Grâce à la
+sauvegarde automatique des configurations dans Git, on compare la
+version d'avant et celle d'après :</p>
+<pre><code>$ git log --oneline -- switch-B12.cfg
+a41c9e2 Sauvegarde automatique du vendredi 18 h
+7d03b15 Sauvegarde automatique du jeudi 18 h
+
+$ git diff 7d03b15 a41c9e2 -- switch-B12.cfg
+ interface GigabitEthernet0/5
+- switchport access vlan 10
++ switchport access vlan 20</code></pre>
+<p>En une minute, on voit la ligne fautive : le port 5 est passé du VLAN
+10 au VLAN 20. On remet la configuration de jeudi, on vérifie que la
+salle fonctionne, puis on enregistre une demande de changement pour
+comprendre pourquoi cette modification avait été faite.</p>
+<h2 id="4-vocabulaire">4. Vocabulaire</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Terme</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Version</td>
+<td>État d'un élément à un moment donné, identifié par un numéro</td>
+</tr>
+<tr class="even">
+<td>Commit</td>
+<td>Version enregistrée dans Git, avec auteur, date et message</td>
+</tr>
+<tr class="odd">
+<td>Tag (étiquette)</td>
+<td>Nom donné à une version livrée : v1.0, v2.3.1</td>
+</tr>
+<tr class="even">
+<td>Release</td>
+<td>Version d'ensemble livrée en production, qui regroupe plusieurs
+éléments</td>
+</tr>
+<tr class="odd">
+<td>Environnement</td>
+<td>Lieu où tourne une version : développement, recette, préproduction,
+production</td>
+</tr>
+<tr class="even">
+<td>Demande de changement</td>
+<td>Fiche qui décrit, justifie et fait valider une modification avant de
+la faire</td>
+</tr>
+<tr class="odd">
+<td>CMDB</td>
+<td>Base de configuration : la liste des éléments du SI, leurs versions
+et leurs liens</td>
+</tr>
+<tr class="even">
+<td>Retour arrière (rollback)</td>
+<td>Remise en service de la version précédente après un problème</td>
+</tr>
+<tr class="odd">
+<td>Infrastructure as code</td>
+<td>Décrire serveurs et réseau dans des fichiers versionnés plutôt que
+par des clics</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-les-règles-dor">5. Les règles d'or</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Je ne modifie jamais la production
+directement : je passe par une demande de changement.</label></li>
+<li><label><input type="checkbox" />Tout ce qui se décrit dans un
+fichier (code, configuration, script, documentation) va dans
+Git.</label></li>
+<li><label><input type="checkbox" />Chaque modification a un message
+clair : quoi et pourquoi.</label></li>
+<li><label><input type="checkbox" />Chaque version mise en production
+porte un numéro ou un tag.</label></li>
+<li><label><input type="checkbox" />Je prévois le retour arrière
+<strong>avant</strong> de faire le changement.</label></li>
+<li><label><input type="checkbox" />Les données se sauvegardent, elles
+ne se versionnent pas dans Git.</label></li>
+<li><label><input type="checkbox" />Aucun mot de passe ni clé dans un
+dépôt Git.</label></li>
+</ul>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<ul>
+<li>Le livre <strong>Pro Git</strong>, gratuit et en français : <a
+href="https://git-scm.com/book/fr/v2">git-scm.com/book/fr/v2</a></li>
+<li>La <strong>documentation GitHub</strong> en français : <a
+href="https://docs.github.com/fr">docs.github.com/fr</a></li>
+<li><strong>GitHub</strong> : <a
+href="https://github.com">github.com</a></li>
+</ul>
+</main></body></html>
